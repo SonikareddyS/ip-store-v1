@@ -84,11 +84,11 @@ export function BrokerCheck() {
     <section id="brokers" className="scroll-mt-[88px] border-b border-line bg-white py-14 sm:py-16">
       <div className="shell">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-14">
-          <div>
+          <div className="min-w-0">
             <h2 className="h2">{brokerCheck.label}</h2>
           </div>
 
-          <div className="card p-5 sm:p-6">
+          <div className="card min-w-0 max-w-full p-5 sm:p-6">
             <label htmlFor="broker-search" className="mb-1.5 block text-[14px] font-medium text-ink-700">
               Broker
             </label>

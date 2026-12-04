@@ -42,41 +42,43 @@ export function SebiRulePage() {
           <h2 className="h2">{sebiPage.sources.title}</h2>
           <p className="mt-3 max-w-2xl body">{sebiPage.sources.intro}</p>
 
-          <div className="table-wrap mt-7">
-            <table className="doc-table">
-              <thead>
-                <tr>
-                  {sebiPage.sources.columns.map((column) => (
-                    <th key={column} scope="col">
-                      {column}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sebiPage.sources.rows.map((row) => (
-                  <tr key={row.document}>
-                    <td className="font-medium text-ink">
-                      {row.url ? (
-                        <a
-                          href={row.url}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="link-underline"
-                        >
-                          {row.document}
-                        </a>
-                      ) : (
-                        row.document
-                      )}
-                    </td>
-                    <td className="whitespace-nowrap">{row.issuer}</td>
-                    <td className="whitespace-nowrap num">{row.date}</td>
-                    <td>{row.summary}</td>
+          <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-card">
+            <div className="table-scroll-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr>
+                    {sebiPage.sources.columns.map((column) => (
+                      <th key={column} scope="col">
+                        {column}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {sebiPage.sources.rows.map((row) => (
+                    <tr key={row.document}>
+                      <td className="break-anywhere font-medium text-ink">
+                        {row.url ? (
+                          <a
+                            href={row.url}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="link-underline break-anywhere"
+                          >
+                            {row.document}
+                          </a>
+                        ) : (
+                          row.document
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap">{row.issuer}</td>
+                      <td className="whitespace-nowrap num">{row.date}</td>
+                      <td>{row.summary}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -138,7 +140,7 @@ export function SebiRulePage() {
                 >
                   {item.verdict === 'yes' ? 'Yes' : 'No'}
                 </Badge>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[16px] font-medium leading-snug text-ink">{item.condition}</p>
                   <p className="mt-1 body-sm">{item.answer}</p>
                 </div>
@@ -152,27 +154,29 @@ export function SebiRulePage() {
       <section className="border-b border-line bg-paper py-14 sm:py-16">
         <div className="shell">
           <h2 className="h2">{sebiPage.mapping.title}</h2>
-          <div className="table-wrap mt-7">
-            <table className="doc-table">
-              <thead>
-                <tr>
-                  {sebiPage.mapping.columns.map((column) => (
-                    <th key={column} scope="col">
-                      {column}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sebiPage.mapping.rows.map((row) => (
-                  <tr key={row.asks}>
-                    <th scope="row">{row.asks}</th>
-                    <td>{row.meets}</td>
-                    <td className="whitespace-nowrap small">{row.reference}</td>
+          <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-card">
+            <div className="table-scroll-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr>
+                    {sebiPage.mapping.columns.map((column) => (
+                      <th key={column} scope="col">
+                        {column}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {sebiPage.mapping.rows.map((row) => (
+                    <tr key={row.asks}>
+                      <th scope="row">{row.asks}</th>
+                      <td>{row.meets}</td>
+                      <td className="whitespace-nowrap small">{row.reference}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -180,7 +184,7 @@ export function SebiRulePage() {
       {/* What we are / aren't */}
       <section className="border-b border-line bg-white py-14 sm:py-16">
         <div className="shell">
-          <div className="rounded-2xl border border-line bg-paper/60 p-6 sm:p-9">
+          <div className="max-w-full rounded-2xl border border-line bg-paper/60 p-5 sm:p-9">
             <h2 className="h2">{sebiPage.disclaimer.title}</h2>
             <div className="mt-5 space-y-3.5">
               {sebiPage.disclaimer.paragraphs.map((paragraph) => (

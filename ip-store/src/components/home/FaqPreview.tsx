@@ -8,7 +8,7 @@ export function FaqPreview() {
     <section id="help" className="scroll-mt-[88px] border-b border-line bg-paper py-16 sm:py-20">
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
-          <div>
+          <div className="min-w-0">
             <p className="eyebrow">{helpSection.eyebrow}</p>
             <h2 className="mt-3 h2">{helpSection.h2}</h2>
             <SmartLink to={helpSection.allQuestionsLink.to} className="link-underline mt-5 inline-flex text-base">
@@ -16,7 +16,7 @@ export function FaqPreview() {
             </SmartLink>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Accordion
               items={faqs.map((faq) => ({
                 id: faq.id,

@@ -35,34 +35,36 @@ export function ComparePage() {
         <div className="shell">
           <h2 className="h2">{comparePage.table.title}</h2>
 
-          <div className="table-wrap mt-7">
-            <table className="doc-table min-w-[900px]">
-              <thead>
-                <tr>
-                  <th scope="col" className="w-[190px]" />
-                  <th scope="col" className="bg-mint/60 text-green-700">
-                    {comparePage.table.columns.product}
-                  </th>
-                  <th scope="col">{comparePage.table.columns.cloud}</th>
-                  <th scope="col">{comparePage.table.columns.isp}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparePage.table.rows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row" className="text-sm font-semibold text-slate-700 sm:text-[15px]">
-                      {row.label}
+          <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-card">
+            <div className="table-scroll-wrap">
+              <table className="doc-table min-w-[900px]">
+                <thead>
+                  <tr>
+                    <th scope="col" className="w-[190px]" />
+                    <th scope="col" className="bg-mint/60 text-green-700">
+                      {comparePage.table.columns.product}
                     </th>
-                    <td className="bg-mint/40 font-medium text-slate-900 num">{row.product}</td>
-                    <td className="num">{row.cloud}</td>
-                    <td className="num">{row.isp}</td>
+                    <th scope="col">{comparePage.table.columns.cloud}</th>
+                    <th scope="col">{comparePage.table.columns.isp}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {comparePage.table.rows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row" className="text-sm font-semibold text-slate-700 sm:text-[15px]">
+                        {row.label}
+                      </th>
+                      <td className="bg-mint/40 font-medium text-slate-900 num">{row.product}</td>
+                      <td className="num">{row.cloud}</td>
+                      <td className="num">{row.isp}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <p className="mt-6 max-w-4xl rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3.5 text-base leading-relaxed text-amber-900">
+          <p className="mt-6 w-full max-w-full rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3.5 text-base leading-relaxed text-amber-900 sm:max-w-4xl">
             {comparePage.costNote}
           </p>
         </div>

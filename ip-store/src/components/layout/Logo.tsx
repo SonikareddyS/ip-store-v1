@@ -32,9 +32,9 @@ export function Logo({ tone = 'dark', size = 'md', showTagline = true, className
       {showTagline ? (
         <span
           className={cn(
-            'mt-1 whitespace-nowrap font-semibold uppercase tracking-[0.12em]',
-            size === 'md' ? 'text-[9.5px] sm:text-[10px]' : 'text-[8.5px]',
-            tone === 'dark' ? 'text-green-700' : 'text-green-300',
+            'mt-1 whitespace-nowrap font-bold uppercase tracking-[0.11em]',
+            size === 'md' ? 'text-[10px] sm:text-[10.5px]' : 'text-[9px]',
+            tone === 'dark' ? 'text-emerald-800' : 'text-emerald-200',
           )}
         >
           {brand.tagline}

@@ -7,19 +7,19 @@ export function WhyYouNeed() {
   return (
     <section id="why-you-need-one" className="scroll-mt-[88px] border-b border-line bg-paper py-16 sm:py-20">
       <div className="shell">
-        <div className="max-w-3xl">
+        <div className="min-w-0 max-w-3xl">
           <p className="eyebrow">{whyYouNeed.eyebrow}</p>
           <h2 className="mt-3 h2">
             {whyYouNeed.h2}
           </h2>
           <p className="mt-5 body-lg">{whyYouNeed.sub}</p>
-          <p className="mt-3 footnote">
+          <p className="mt-3 footnote break-anywhere">
             {whyYouNeed.sourcePrefix}{' '}
             <a
               href={officialDocuments.sebiCircular2025.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="underline decoration-ink/20 underline-offset-2 transition-colors duration-200 ease-smooth hover:text-green-700 hover:decoration-green-700"
+              className="break-anywhere underline decoration-ink/20 underline-offset-2 transition-colors duration-200 ease-smooth hover:text-green-700 hover:decoration-green-700"
             >
               {whyYouNeed.sourceCitation}
             </a>

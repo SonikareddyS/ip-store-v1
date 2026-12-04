@@ -73,7 +73,7 @@ export function Hero() {
       />
 
       <div className="shell relative grid grid-cols-1 items-center gap-10 pb-12 pt-8 sm:pb-16 sm:pt-12 lg:grid-cols-2 lg:gap-12 lg:pb-20 lg:pt-14">
-        <Reveal className="overflow-visible">
+        <Reveal className="min-w-0 overflow-visible">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
             {hero.eyebrow.map((word, index) => (
               <span key={word.label} className="flex items-center gap-2.5">
@@ -115,7 +115,7 @@ export function Hero() {
           <a
             href="#pricing"
             onClick={(event) => scrollToAndHighlight(event, 'pricing')}
-            className="group -mx-2.5 mt-6 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-all duration-200 ease-out hover:border-emerald-500/35 hover:bg-mint/60 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+            className="group mt-6 inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-all duration-200 ease-out hover:border-emerald-500/35 hover:bg-mint/60 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:-mx-2.5"
           >
             {hero.trustStrip.map((item, index) => (
               <span key={item} className="flex items-center gap-2.5">
@@ -130,7 +130,7 @@ export function Hero() {
           </a>
         </Reveal>
 
-        <Reveal delay={120} className="overflow-visible lg:pl-4">
+        <Reveal delay={120} className="min-w-0 overflow-visible lg:pl-4">
           <IpCard />
         </Reveal>
       </div>

@@ -23,12 +23,12 @@ export function PageHeader({ eyebrow, title, intro, aside, className }: PageHead
       />
       <div className="shell relative pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pt-14">
         <div className={cn('grid gap-10 lg:items-start', aside ? 'lg:grid-cols-[1.25fr_0.75fr]' : '')}>
-          <div>
+          <div className="min-w-0">
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
             <h1 className="h1 mt-3 max-w-[22ch]">{title}</h1>
             <div className="body-lg mt-5 max-w-3xl">{intro}</div>
           </div>
-          {aside ? <div className="lg:pt-2">{aside}</div> : null}
+          {aside ? <div className="min-w-0 max-w-full lg:pt-2">{aside}</div> : null}
         </div>
       </div>
     </section>

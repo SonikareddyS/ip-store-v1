@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="border-t border-line bg-white">
       <div className="shell py-14">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))]">
-          <div className="max-w-sm">
+          <div className="min-w-0 max-w-sm">
             <Logo tone="dark" />
             <p className="mt-5 body-sm">{brand.brandLine}</p>
           </div>
@@ -36,7 +36,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-line pt-6">
-          <p className="small">{footer.legalLine}</p>
+          <p className="small break-anywhere">{footer.legalLine}</p>
           <p className="mt-3 max-w-4xl footnote">{footer.disclaimer}</p>
         </div>
       </div>

@@ -34,7 +34,7 @@ function TermSelector({
       <div
         role="radiogroup"
         aria-label={pricingCopy.termLabel}
-        className="inline-flex flex-wrap gap-1 rounded-xl border border-line bg-white p-1"
+        className="inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-line bg-white p-1"
       >
         {terms.map((term) => {
           const active = term.months === value;
@@ -232,16 +232,16 @@ function OrderCalculator({ months }: { months: TermMonths }) {
   }`;
 
   return (
-    <div className="card mt-10 overflow-hidden transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md hover:ring-1 hover:ring-emerald-600/15">
+    <div className="card mt-10 max-w-full overflow-hidden transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md hover:ring-1 hover:ring-emerald-600/15">
       <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="border-b border-line p-6 sm:p-7 lg:border-b-0 lg:border-r">
+        <div className="min-w-0 border-b border-line p-5 sm:p-7 lg:border-b-0 lg:border-r">
           <h3 className="h3">{pricingCopy.calculator.title}</h3>
 
           <div className="mt-5">
             <p className="mb-1.5 text-[14px] font-medium text-ink-700">
               {pricingCopy.calculator.protocolLabel}
             </p>
-            <div className="inline-flex rounded-lg border border-line bg-paper p-1">
+            <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-line bg-paper p-1 sm:inline-flex sm:w-auto">
               {plans.map((plan) => (
                 <button
                   key={plan.id}
@@ -249,7 +249,7 @@ function OrderCalculator({ months }: { months: TermMonths }) {
                   onClick={() => setProtocol(plan.id)}
                   aria-pressed={protocol === plan.id}
                   className={cn(
-                    'rounded-md px-4 py-2 text-[14px] font-medium transition-all duration-200 ease-smooth active:scale-[0.98]',
+                    'rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 ease-smooth active:scale-[0.98] sm:px-4',
                     protocol === plan.id ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink',
                   )}
                 >
@@ -315,7 +315,7 @@ function OrderCalculator({ months }: { months: TermMonths }) {
           </p>
         </div>
 
-        <div className="flex flex-col justify-between bg-paper/60 p-6 sm:p-7">
+        <div className="flex min-w-0 flex-col justify-between bg-paper/60 p-5 sm:p-7">
           <div>
             <p className="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-slate-600">
               {pricingCopy.calculator.totalLabel}

@@ -13,9 +13,9 @@ export function ComparePreview() {
           <p className="mt-4 body">{comparePreview.sub}</p>
         </div>
 
-        <div className="mt-9 overflow-hidden rounded-xl border border-line shadow-card">
-          <div className="table-wrap">
-            <table className="w-full min-w-[720px] border-collapse text-left text-[15px] sm:text-base">
+        <div className="mt-9 max-w-full overflow-hidden rounded-xl border border-line shadow-card">
+          <div className="table-scroll-wrap">
+            <table className="compare-table w-full min-w-[720px] border-collapse text-left text-[15px] sm:text-base">
               <thead>
                 <tr className="bg-paper/70">
                   <th scope="col" className="w-[180px] px-4 py-3.5" />

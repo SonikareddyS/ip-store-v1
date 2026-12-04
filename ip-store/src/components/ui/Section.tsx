@@ -28,7 +28,7 @@ export function Section({ id, children, className, tone = 'paper', size = 'md', 
   return (
     <section
       id={id}
-      className={cn('scroll-mt-24', tones[tone], sizes[size], divider && 'border-b border-line', className)}
+      className={cn('scroll-mt-[88px]', tones[tone], sizes[size], divider && 'border-b border-line', className)}
     >
       <div className="shell">{children}</div>
     </section>
