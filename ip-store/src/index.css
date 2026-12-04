@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Type roles follow the labels used in the copy deck itself: Eyebrow, H1, H2,
+ * H3, Sub, Label, small print, footnote. The document sets no font family,
+ * size or colour (every paragraph is Normal + bold labels), so the stack is a
+ * neutral system sans and the hierarchy below is the deck's own hierarchy.
+ */
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-paper text-slate-700 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv05' 1, 'ss01' 1;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-mint-300 text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.green.DEFAULT');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Long strings (IPs, GSTINs, emails) must never force a horizontal scroll. */
+  .break-anywhere {
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1280px] px-6 text-left sm:px-8 lg:px-10;
+  }
+
+  /* ---------------- type roles ---------------- */
+
+  .h1 {
+    @apply text-[44px] font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl lg:text-[54px];
+    text-wrap: balance;
+  }
+
+  .h2 {
+    @apply text-3xl font-bold leading-tight tracking-tight text-slate-900 lg:text-[36px];
+    text-wrap: balance;
+  }
+
+  .h3 {
+    @apply text-lg font-semibold leading-snug text-slate-900 sm:text-xl;
+  }
+
+  .h4 {
+    @apply text-lg font-semibold leading-snug text-slate-900 sm:text-[19px];
+  }
+
+  .eyebrow {
+    @apply text-[12.5px] font-semibold uppercase tracking-[0.08em] text-green-700 sm:text-[13px];
+  }
+
+  /* Bold label, as the copy deck marks them ("Label:", "Sub:", "Small print:"). */
+  .label {
+    @apply text-sm font-semibold text-slate-800;
+  }
+
+  .body-lg {
+    @apply text-base leading-relaxed text-slate-700 sm:text-[17px];
+  }
+
+  .body {
+    @apply text-base leading-relaxed text-slate-700;
+  }
+
+  .body-sm {
+    @apply text-base leading-relaxed text-slate-700;
+  }
+
+  .small {
+    @apply text-sm leading-relaxed text-slate-600;
+  }
+
+  .footnote {
+    @apply text-sm leading-relaxed text-slate-600;
+  }
+
+  /* ---------------- surfaces ---------------- */
+
+  .card {
+    @apply rounded-2xl border border-line bg-white text-left shadow-card transition-all duration-200 ease-out;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .link-underline {
+    @apply inline-flex items-center gap-1.5 font-medium text-green-700 underline decoration-green-300 decoration-1 underline-offset-4 transition-all duration-200 ease-out hover:text-green-700 hover:decoration-green-700;
+  }
+
+  .nav-link {
+    @apply rounded-md px-2.5 py-1.5 text-[15px] font-medium text-slate-800 transition-all duration-200 ease-out hover:bg-ink/5 hover:text-slate-900;
+  }
+
+  .table-wrap {
+    @apply w-full overflow-x-auto;
+  }
+
+  .doc-table {
+    @apply w-full min-w-[720px] border-collapse text-left text-base leading-relaxed;
+  }
+
+  .doc-table thead th {
+    @apply border-b border-ink/15 bg-paper/70 px-4 py-3.5 align-bottom text-sm font-semibold uppercase tracking-[0.06em] text-slate-700;
+  }
+
+  .doc-table tbody th {
+    @apply border-b border-line px-4 py-4 align-top text-sm font-semibold text-slate-900 sm:text-[15px];
+  }
+
+  .doc-table tbody td {
+    @apply border-b border-line px-4 py-4 align-top text-sm text-slate-700 sm:text-base;
+  }
+
+  .doc-table tbody tr:last-child th,
+  .doc-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .doc-table tbody tr {
+    @apply transition-colors duration-200 ease-out hover:bg-mint/40;
+  }
+}
+
+@layer utilities {
+  .grid-noise {
+    background-image: radial-gradient(rgba(11, 18, 32, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Scroll reveal: elements start hidden only when JS marks them. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .fade-in {
+    animation: fade-slide-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fade-slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .route-enter {
+    animation: route-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes route-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .accordion-panel[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .accordion-panel > div {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
