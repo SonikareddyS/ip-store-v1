@@ -16,12 +16,13 @@ export default {
           700: '#253B82',
           600: '#334B96',
         },
-        /* Text tokens. High-contrast slate scale across white, paper (#F7F8F5), and mint (#E7F4EB). */
+        /* Text tokens. High-contrast slate scale across white, slate (#F8FAFC), stone (#F4F5F7), and mint (#E7F4EB). */
         body: '#334155',
         muted: '#334155',
         subtle: '#475569',
-        paper: '#F7F8F5',
-        line: '#DEE3DE',
+        paper: '#F8FAFC',
+        stone: '#F4F5F7',
+        line: '#E2E8F0',
         green: {
           DEFAULT: '#059669',
           600: '#059669',

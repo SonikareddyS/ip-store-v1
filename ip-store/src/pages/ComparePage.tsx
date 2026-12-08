@@ -2,6 +2,8 @@ import { comparePage, seo, withPlaceholder } from '@/config/siteConfig';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
+import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
+import { ScrollableRail } from '@/components/ui/ScrollableRail';
 
 /** /compare — the honest three-way comparison. */
 export function ComparePage() {
@@ -10,6 +12,12 @@ export function ComparePage() {
   return (
     <>
       <PageHeader eyebrow="Compare" title={comparePage.h1} intro={<p>{comparePage.intro}</p>} />
+
+      <section className="border-b border-line bg-[#F8FAFC] py-8 sm:py-10">
+        <div className="shell">
+          <RoutingDiagram variant="tinted" />
+        </div>
+      </section>
 
       <section className="border-b border-line bg-white py-14 sm:py-16">
         <div className="shell">
@@ -36,16 +44,33 @@ export function ComparePage() {
           <h2 className="h2">{comparePage.table.title}</h2>
 
           <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-card">
-            <div className="table-scroll-wrap">
+            <ScrollableRail
+              ariaLabel="Full comparison table"
+              hint="Scroll table horizontally"
+              controlsClassName="mb-0 border-b border-line bg-paper/80 px-4 py-2"
+            >
               <table className="doc-table min-w-[900px]">
                 <thead>
                   <tr>
                     <th scope="col" className="w-[190px]" />
                     <th scope="col" className="bg-mint/60 text-green-700">
-                      {comparePage.table.columns.product}
+                      <span className="block">{comparePage.table.columns.product}</span>
+                      <span className="mt-1 inline-flex rounded-full border border-emerald-200 bg-white px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal text-green-700">
+                        Dedicated
+                      </span>
                     </th>
-                    <th scope="col">{comparePage.table.columns.cloud}</th>
-                    <th scope="col">{comparePage.table.columns.isp}</th>
+                    <th scope="col">
+                      <span className="block">{comparePage.table.columns.cloud}</span>
+                      <span className="mt-1 inline-flex rounded-full border border-line bg-white px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal text-slate-600">
+                        Self-managed
+                      </span>
+                    </th>
+                    <th scope="col">
+                      <span className="block">{comparePage.table.columns.isp}</span>
+                      <span className="mt-1 inline-flex rounded-full border border-line bg-white px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal text-slate-600">
+                        Router dependent
+                      </span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -61,7 +86,7 @@ export function ComparePage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollableRail>
           </div>
 
           <p className="mt-6 w-full max-w-full rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3.5 text-base leading-relaxed text-amber-900 sm:max-w-4xl">

@@ -190,6 +190,116 @@
   .doc-table tbody tr {
     @apply transition-colors duration-200 ease-out hover:bg-mint/40;
   }
+
+  /* ---------------- fintech surfaces ----------------
+   * Layered light gradients: cool indigo #EEF4FF, mint #EBFBF5, off-white
+   * #F8FAFC alternating with #FFFFFF. Dark product surfaces run
+   * #0B1324 -> #0F2429. Text on light: #0F172A / #334155; on dark: #FFFFFF / #E2E8F0.
+   */
+  .bg-fintech-hero {
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(60% 55% at 8% 12%, rgba(235, 251, 245, 0.95) 0%, rgba(235, 251, 245, 0) 70%),
+      radial-gradient(55% 60% at 92% 8%, rgba(238, 244, 255, 1) 0%, rgba(238, 244, 255, 0) 70%),
+      linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    color: #334155;
+  }
+
+  .bg-fintech-indigo {
+    background-color: #eef4ff;
+    background-image:
+      radial-gradient(50% 60% at 100% 0%, rgba(235, 251, 245, 0.7) 0%, rgba(235, 251, 245, 0) 70%),
+      linear-gradient(180deg, #eef4ff 0%, #f8fafc 100%);
+    color: #334155;
+  }
+
+  .bg-fintech-mint {
+    background-color: #ebfbf5;
+    background-image:
+      radial-gradient(55% 55% at 0% 100%, rgba(238, 244, 255, 0.9) 0%, rgba(238, 244, 255, 0) 70%),
+      linear-gradient(180deg, #ebfbf5 0%, #ffffff 100%);
+    color: #334155;
+  }
+
+  .bg-fintech-paper {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    color: #334155;
+  }
+
+  .surface-dark {
+    position: relative;
+    isolation: isolate;
+    background-color: #0b1324;
+    background-image:
+      radial-gradient(55% 70% at 100% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 70%),
+      radial-gradient(45% 60% at 0% 100%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 70%),
+      linear-gradient(135deg, #0b1324 0%, #0d1b2a 55%, #0f2429 100%);
+    border: 1px solid rgba(226, 232, 240, 0.12);
+    color: #e2e8f0;
+  }
+
+  /* Hairline-bordered card with smooth surface + lift transitions. */
+  .fx-card {
+    @apply max-w-full rounded-2xl bg-white text-left;
+    border: 1px solid #e2e8f0;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 12px 32px -22px rgba(15, 23, 42, 0.28);
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      background-color 220ms ease,
+      opacity 260ms ease;
+  }
+
+  .fx-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.05),
+      0 22px 44px -26px rgba(15, 23, 42, 0.38);
+  }
+
+  .fx-card-dark {
+    @apply max-w-full rounded-2xl text-left;
+    border: 1px solid rgba(226, 232, 240, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .fx-card-dark:hover {
+    transform: translateY(-2px);
+    border-color: rgba(110, 231, 183, 0.45);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Soft radial ambient glow, clipped by its (overflow-hidden) parent. */
+  .ambient-glow {
+    pointer-events: none;
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    opacity: 0.9;
+  }
+
+  /* Designated horizontal strip: scrolls inside itself, never the page. */
+  .h-strip {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .h-strip > * {
+    scroll-snap-align: start;
+  }
 }
 
 @layer utilities {
@@ -201,10 +311,10 @@
   /* Scroll reveal: elements start hidden only when JS marks them. */
   .reveal {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
     transition:
-      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
   }
 
@@ -213,8 +323,26 @@
     transform: none;
   }
 
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible.reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal.is-visible.reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(2) { transition-delay: 65ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(3) { transition-delay: 130ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(4) { transition-delay: 195ms; }
+
   .fade-in {
-    animation: fade-slide-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fade-slide-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes fade-slide-in {
@@ -225,6 +353,79 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  /* Animated SVG packet stream along dashed connectors. */
+  .packet-flow {
+    stroke-dasharray: 7 9;
+    animation: packet-stream 1.6s linear infinite;
+  }
+
+  @keyframes packet-stream {
+    from {
+      stroke-dashoffset: 32;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Subtle drifting ambient glow behind focal product frames. */
+  .drift-aura {
+    animation: drift-aura 12s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes drift-aura {
+    0% {
+      transform: translate3d(-8px, -4px, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(10px, 6px, 0) scale(1.06);
+    }
+  }
+
+  /* Pause-on-hover horizontal marquee with soft side edge fade. */
+  .marquee-mask {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-mask:hover .marquee-track,
+  .marquee-mask:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  /* Moving-frame timer bar animation (pauses cleanly via inline style when needed). */
+  .stage-progress-fill {
+    animation: stage-progress 4.6s linear forwards;
+    transform-origin: left center;
+  }
+
+  @keyframes stage-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 
@@ -294,8 +495,18 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .reveal {
-    opacity: 1;
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .fx-card:hover,
+  .fx-card-dark:hover {
     transform: none;
+  }
+  .drift-aura,
+  .marquee-track,
+  .packet-flow {
+    animation: none !important;
   }
 }

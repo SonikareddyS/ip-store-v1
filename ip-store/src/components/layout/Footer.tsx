@@ -6,11 +6,15 @@ import { SmartLink } from '@/components/ui/SmartLink';
 export function Footer() {
   return (
     <footer className="border-t border-line bg-white">
-      <div className="shell py-14">
+      <div className="shell py-14 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))]">
           <div className="min-w-0 max-w-sm">
             <Logo tone="dark" />
             <p className="mt-5 body-sm">{brand.brandLine}</p>
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-[#F8FAFC] px-3 py-1 text-xs font-medium text-slate-600">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-700" />
+              Static IP Proxy Infrastructure
+            </div>
           </div>
 
           {footer.groups.map((group) => (

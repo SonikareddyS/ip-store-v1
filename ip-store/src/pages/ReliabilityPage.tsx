@@ -1,6 +1,7 @@
 import { reliabilityPage, seo } from '@/config/siteConfig';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
 
 /** /reliability-and-security — the five failures and the seven guarantees. */
 export function ReliabilityPage() {
@@ -9,6 +10,12 @@ export function ReliabilityPage() {
   return (
     <>
       <PageHeader eyebrow="Reliability and security" title={reliabilityPage.h1} intro={<p>{reliabilityPage.intro}</p>} />
+
+      <section className="border-b border-line bg-[#F8FAFC] py-8 sm:py-10">
+        <div className="shell">
+          <RoutingDiagram variant="tinted" />
+        </div>
+      </section>
 
       <section className="border-b border-line bg-white py-14 sm:py-16">
         <div className="shell">

@@ -122,7 +122,7 @@ export interface NavItem {
 
 export const header = {
   nav: [
-    { label: 'Pricing', to: `${routes.home}#pricing` },
+    { label: 'Pricing', to: routes.pricing },
     { label: 'Brokers', to: routes.brokers },
     { label: 'Setup guides', to: routes.setupGuides },
     { label: 'SEBI rules', to: routes.sebiRule },
@@ -560,7 +560,7 @@ export const footer = {
     {
       title: 'Product',
       items: [
-        { label: 'Pricing', to: `${routes.home}#pricing` },
+        { label: 'Pricing', to: routes.pricing },
         { label: 'Brokers', to: routes.brokers },
         { label: 'IPv6 guide', to: routes.brokers },
         { label: 'Business accounts', to: `${routes.getIp}?business=1` },

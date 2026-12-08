@@ -3,6 +3,8 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
+import { ScrollableRail } from '@/components/ui/ScrollableRail';
 
 /** /sebi-static-ip-rule — the full rule explainer. */
 export function SebiRulePage() {
@@ -36,6 +38,12 @@ export function SebiRulePage() {
         }
       />
 
+      <section className="border-b border-line bg-[#F8FAFC] py-8 sm:py-10">
+        <div className="shell">
+          <RoutingDiagram variant="tinted" />
+        </div>
+      </section>
+
       {/* Where the rule comes from */}
       <section className="border-b border-line bg-white py-14 sm:py-16">
         <div className="shell">
@@ -43,7 +51,11 @@ export function SebiRulePage() {
           <p className="mt-3 max-w-2xl body">{sebiPage.sources.intro}</p>
 
           <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-card">
-            <div className="table-scroll-wrap">
+            <ScrollableRail
+              ariaLabel="SEBI and NSE source documents table"
+              hint="Scroll table horizontally"
+              controlsClassName="mb-0 border-b border-line bg-paper/80 px-4 py-2"
+            >
               <table className="doc-table">
                 <thead>
                   <tr>
@@ -78,7 +90,7 @@ export function SebiRulePage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollableRail>
           </div>
         </div>
       </section>
@@ -151,11 +163,15 @@ export function SebiRulePage() {
       </section>
 
       {/* Mapping */}
-      <section className="border-b border-line bg-paper py-14 sm:py-16">
+      <section className="border-b border-line bg-[#F8FAFC] py-14 sm:py-16">
         <div className="shell">
           <h2 className="h2">{sebiPage.mapping.title}</h2>
           <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-card">
-            <div className="table-scroll-wrap">
+            <ScrollableRail
+              ariaLabel="SEBI rule to setup mapping table"
+              hint="Scroll table horizontally"
+              controlsClassName="mb-0 border-b border-line bg-paper/80 px-4 py-2"
+            >
               <table className="doc-table">
                 <thead>
                   <tr>
@@ -176,7 +192,7 @@ export function SebiRulePage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollableRail>
           </div>
         </div>
       </section>

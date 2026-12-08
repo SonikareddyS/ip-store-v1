@@ -13,9 +13,15 @@ import type { IpProtocol, TermMonths } from '@/types';
 
 function Check() {
   return (
-    <span className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full bg-mint">
+    <span className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full bg-emerald-100 ring-1 ring-emerald-500/20">
       <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-        <path d="M1.5 6.5 4.5 9.5 10.5 3" stroke="#0E7A4E" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M1.5 6.5 4.5 9.5 10.5 3"
+          stroke="#059669"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </span>
   );
@@ -34,7 +40,7 @@ function TermSelector({
       <div
         role="radiogroup"
         aria-label={pricingCopy.termLabel}
-        className="inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-line bg-white p-1"
+        className="inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-slate-200/90 bg-white/90 p-1 shadow-xs backdrop-blur-xs"
       >
         {terms.map((term) => {
           const active = term.months === value;
@@ -47,15 +53,19 @@ function TermSelector({
               onClick={() => onChange(term.months)}
               className={cn(
                 'relative rounded-lg px-3.5 py-2 text-[15px] font-medium transition-all duration-200 ease-out active:scale-[0.98]',
-                active ? 'bg-ink text-white shadow-sm' : 'text-slate-800 hover:bg-paper',
+                active
+                  ? 'bg-slate-950 text-white shadow-sm'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950',
               )}
             >
               {term.label}
               {term.discountPercent > 0 ? (
                 <span
                   className={cn(
-                    'ml-1.5 rounded px-1.5 py-0.5 text-sm font-semibold',
-                    active ? 'bg-white/15 text-green-300' : 'bg-mint text-green-700',
+                    'ml-1.5 rounded px-1.5 py-0.5 text-xs font-semibold transition-colors duration-200',
+                    active
+                      ? 'bg-emerald-400/20 text-emerald-200'
+                      : 'bg-emerald-100 text-emerald-800',
                   )}
                 >
                   Save {term.discountPercent}%
@@ -89,35 +99,37 @@ function PlanCard({
   return (
     <article
       className={cn(
-        'flex flex-col rounded-2xl border p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md sm:p-7',
+        'flex flex-col rounded-2xl border p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg sm:p-7',
         isMint
-          ? 'border-mint-300 bg-mint hover:ring-1 hover:ring-emerald-600/20'
-          : 'border-line bg-white hover:ring-1 hover:ring-emerald-600/15',
-        highlighted && 'ring-2 ring-emerald-500/50 -translate-y-0.5 shadow-md',
+          ? 'border-emerald-200/90 bg-gradient-to-b from-emerald-50/85 via-white to-white shadow-sm hover:border-emerald-400/80'
+          : 'border-slate-200/90 bg-gradient-to-b from-white via-white to-slate-50/60 shadow-sm hover:border-indigo-300/80',
+        highlighted && 'ring-2 ring-emerald-500/60 -translate-y-0.5 shadow-lg',
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="h3">{plan.name}</h3>
+        <h3 className="h3 text-slate-950">{plan.name}</h3>
         {isMint ? <Badge tone="green">IPv6</Badge> : null}
       </div>
 
       <p className="mt-4 flex items-baseline gap-1.5">
-        <span className="text-[36px] font-semibold tracking-[-0.02em] text-ink num">{formatInr(monthly)}</span>
-        <span className="small">/month + GST</span>
+        <span className="text-[36px] font-semibold tracking-[-0.02em] text-slate-950 num">
+          {formatInr(monthly)}
+        </span>
+        <span className="small text-slate-600">/month + GST</span>
       </p>
       {months > 1 ? (
-        <p key={`${months}-${plan.id}`} className="mt-1 footnote num fade-in">
+        <p key={`${months}-${plan.id}`} className="mt-1 footnote num fade-in text-slate-600">
           {formatInr(termTotal)} for {months} months, before GST
         </p>
       ) : null}
 
       <p className="mt-3 text-base leading-relaxed text-slate-700">{plan.tagline}</p>
 
-      <ul className="mt-5 space-y-2.5 border-t border-ink/10 pt-5">
+      <ul className="mt-5 space-y-2.5 border-t border-slate-200/80 pt-5">
         {plan.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2.5 body-sm text-slate-700">
             <Check />
-            {feature}
+            <span>{feature}</span>
           </li>
         ))}
       </ul>
@@ -131,7 +143,10 @@ function PlanCard({
           {plan.cta}
         </ButtonLink>
         {isMint ? (
-          <SmartLink to={pricingCopy.ipv6SupportLink.to} className="link-underline w-fit text-[15px]">
+          <SmartLink
+            to={pricingCopy.ipv6SupportLink.to}
+            className="link-underline w-fit text-[15px] text-emerald-700 hover:text-emerald-900"
+          >
             {pricingCopy.ipv6SupportLink.label}
           </SmartLink>
         ) : null}
@@ -158,20 +173,20 @@ function Stepper({
   disabled?: boolean;
 }) {
   return (
-    <div>
+    <div className="rounded-xl border border-slate-200/80 bg-slate-50/75 p-4">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[14px] font-medium text-ink-700">{label}</span>
-        <span className="text-[13px] text-muted num">
+        <span className="text-[14px] font-medium text-slate-800">{label}</span>
+        <span className="text-[13px] font-medium text-slate-500 num">
           {value} / {max}
         </span>
       </div>
-      <div className="mt-2 flex items-center gap-2">
+      <div className="mt-3 flex items-center gap-2">
         <button
           type="button"
           aria-label={`Decrease ${label}`}
           onClick={() => onChange(Math.max(min, value - 1))}
           disabled={disabled || value <= min}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white text-ink transition-all duration-200 ease-out hover:border-emerald-500/60 hover:text-green-700 active:scale-[0.96] disabled:opacity-40"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-slate-900 transition-all duration-150 ease-out hover:border-emerald-500/70 hover:bg-emerald-50/50 hover:text-emerald-700 active:scale-[0.96] disabled:opacity-40"
         >
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2 6h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -187,21 +202,21 @@ function Stepper({
             if (Number.isFinite(next)) onChange(Math.min(max, Math.max(min, Math.trunc(next))));
           }}
           aria-label={label}
-          className="h-10 w-14 rounded-lg border border-line bg-white text-center text-[15px] text-ink transition-colors duration-200 ease-out num focus:border-green-700/60 focus:outline-none focus:ring-4 focus:ring-green/10"
+          className="h-10 w-14 rounded-lg border border-slate-300 bg-white text-center text-[15px] font-semibold text-slate-950 transition-colors duration-150 ease-out num focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/15"
         />
         <button
           type="button"
           aria-label={`Increase ${label}`}
           onClick={() => onChange(Math.min(max, value + 1))}
           disabled={disabled || value >= max}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white text-ink transition-all duration-200 ease-out hover:border-emerald-500/60 hover:text-green-700 active:scale-[0.96] disabled:opacity-40"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-slate-900 transition-all duration-150 ease-out hover:border-emerald-500/70 hover:bg-emerald-50/50 hover:text-emerald-700 active:scale-[0.96] disabled:opacity-40"
         >
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M6 2v8M2 6h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
           </svg>
         </button>
       </div>
-      {help ? <p className="mt-2 text-sm leading-relaxed text-slate-600">{help}</p> : null}
+      {help ? <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{help}</p> : null}
     </div>
   );
 }
@@ -227,21 +242,20 @@ function OrderCalculator({ months }: { months: TermMonths }) {
     [protocol, months, quantity, brokerCount],
   );
 
-  const checkoutHref = `/get-ip/${protocol}?months=${months}&quantity=${quantity}&brokers=${brokerCount}${
-    business ? '&business=1' : ''
-  }`;
+  const checkoutHref = `/get-ip/${protocol}?months=${months}&quantity=${quantity}&brokers=${brokerCount}${business ? '&business=1' : ''
+    }`;
 
   return (
-    <div className="card mt-10 max-w-full overflow-hidden transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md hover:ring-1 hover:ring-emerald-600/15">
+    <div className="mt-10 max-w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 shadow-sm transition-all duration-200 ease-out hover:border-indigo-200 hover:shadow-md">
       <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="min-w-0 border-b border-line p-5 sm:p-7 lg:border-b-0 lg:border-r">
-          <h3 className="h3">{pricingCopy.calculator.title}</h3>
+        <div className="min-w-0 border-b border-slate-200/80 p-5 sm:p-7 lg:border-b-0 lg:border-r">
+          <h3 className="h3 text-slate-950">{pricingCopy.calculator.title}</h3>
 
           <div className="mt-5">
-            <p className="mb-1.5 text-[14px] font-medium text-ink-700">
+            <p className="mb-2 text-[14px] font-medium text-slate-700">
               {pricingCopy.calculator.protocolLabel}
             </p>
-            <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-line bg-paper p-1 sm:inline-flex sm:w-auto">
+            <div className="grid w-full grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100/90 p-1 sm:inline-flex sm:w-auto">
               {plans.map((plan) => (
                 <button
                   key={plan.id}
@@ -249,8 +263,10 @@ function OrderCalculator({ months }: { months: TermMonths }) {
                   onClick={() => setProtocol(plan.id)}
                   aria-pressed={protocol === plan.id}
                   className={cn(
-                    'rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 ease-smooth active:scale-[0.98] sm:px-4',
-                    protocol === plan.id ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink',
+                    'rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 ease-out active:scale-[0.98] sm:px-4',
+                    protocol === plan.id
+                      ? 'bg-white text-slate-950 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-950',
                   )}
                 >
                   {plan.name}
@@ -259,7 +275,7 @@ function OrderCalculator({ months }: { months: TermMonths }) {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Stepper
               label={pricingCopy.calculator.brokerLabel}
               value={brokerCount}
@@ -278,7 +294,7 @@ function OrderCalculator({ months }: { months: TermMonths }) {
             />
           </div>
 
-          <label className="mt-6 flex cursor-pointer items-start gap-2.5 text-[14px] text-ink-700">
+          <label className="mt-6 flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200/75 bg-slate-50/60 p-3.5 text-[14px] text-slate-700 transition-colors duration-150 hover:bg-slate-100/60">
             <input
               type="checkbox"
               checked={business}
@@ -286,9 +302,9 @@ function OrderCalculator({ months }: { months: TermMonths }) {
                 setBusiness(event.target.checked);
                 if (!event.target.checked) setQuantity((q) => Math.min(q, 5));
               }}
-              className="mt-1 h-4 w-4 rounded border-line text-green-700 focus:ring-green/20"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/25"
             />
-            {pricingCopy.calculator.businessToggleLabel}
+            <span>{pricingCopy.calculator.businessToggleLabel}</span>
           </label>
 
           {business ? (
@@ -309,47 +325,47 @@ function OrderCalculator({ months }: { months: TermMonths }) {
             </div>
           ) : null}
 
-          <p className="mt-5 rounded-lg bg-paper px-4 py-3 text-sm leading-relaxed text-slate-700">
-            <span className="font-semibold text-slate-900">{pricingCopy.exampleLabel}: </span>
+          <p className="mt-5 rounded-xl border border-indigo-100 bg-gradient-to-r from-indigo-50/75 via-sky-50/55 to-emerald-50/55 px-4 py-3 text-sm leading-relaxed text-slate-700">
+            <span className="font-semibold text-slate-950">{pricingCopy.exampleLabel}: </span>
             {pricingCopy.example}
           </p>
         </div>
 
-        <div className="flex min-w-0 flex-col justify-between bg-paper/60 p-5 sm:p-7">
+        <div className="flex min-w-0 flex-col justify-between bg-gradient-to-b from-slate-50/90 via-indigo-50/35 to-emerald-50/40 p-5 sm:p-7">
           <div>
-            <p className="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-slate-600">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-indigo-700">
               {pricingCopy.calculator.totalLabel}
             </p>
             <p className="mt-2 flex items-baseline gap-2">
               <span
                 key={`${quote.totalInr}-${months}-${protocol}-${brokerCount}-${quantity}`}
-                className="text-[34px] font-semibold tracking-[-0.02em] text-slate-900 num fade-in"
+                className="text-[34px] font-semibold tracking-[-0.02em] text-slate-950 num fade-in"
               >
                 {formatInr(quote.totalInr)}
               </span>
-              <span className="footnote">incl. GST</span>
+              <span className="footnote text-slate-600">incl. GST</span>
             </p>
-            <p className="mt-1 footnote num">
+            <p className="mt-1 footnote num text-slate-600">
               {formatInr(quote.monthlyPerIpWithBrokersInr * quote.quantity)}{' '}
               {pricingCopy.calculator.perMonthLabel}
             </p>
 
-            <dl className="mt-5 space-y-2.5 border-t border-line pt-4 text-[15px]">
+            <dl className="mt-5 space-y-2.5 border-t border-slate-200/80 pt-4 text-[15px]">
               <div className="flex items-center justify-between">
                 <dt className="text-slate-600">Term</dt>
-                <dd className="text-slate-900 num">
+                <dd className="font-medium text-slate-900 num">
                   {months} {months === 1 ? 'month' : 'months'}
                 </dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-slate-600">{pricingCopy.calculator.subtotalLabel}</dt>
-                <dd className="text-slate-900 num">{formatInr(quote.subtotalInr)}</dd>
+                <dd className="font-medium text-slate-900 num">{formatInr(quote.subtotalInr)}</dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-slate-600">{pricingCopy.calculator.gstLabel}</dt>
-                <dd className="text-slate-900 num">{formatInr(quote.gstInr)}</dd>
+                <dd className="font-medium text-slate-900 num">{formatInr(quote.gstInr)}</dd>
               </div>
-              <div className="flex items-center justify-between border-t border-line pt-2.5 font-semibold text-slate-900">
+              <div className="flex items-center justify-between border-t border-slate-200/80 pt-2.5 font-semibold text-slate-950">
                 <dt>{pricingCopy.calculator.totalLabel}</dt>
                 <dd className="num">{formatInr(quote.totalInr)}</dd>
               </div>
@@ -417,31 +433,40 @@ export function PricingSection({
   }, [triggerHighlight]);
 
   return (
-    <section id="pricing" className="scroll-mt-[88px] border-b border-line bg-paper py-16 sm:py-20">
-      <div className="shell">
+    <section
+      id="pricing"
+      className="relative scroll-mt-[88px] overflow-x-clip border-b border-slate-200/80 bg-gradient-to-br from-slate-100 via-indigo-50/55 to-emerald-50/55 py-16 sm:py-20"
+    >
+      {/* Subtle decorative gradient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-200/40 via-sky-200/35 to-emerald-200/40 blur-3xl"
+      />
+
+      <div className="shell relative">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           {showHeading ? (
             <div className="max-w-2xl">
-              <p className="eyebrow">{pricingCopy.eyebrow}</p>
-              <h2 className="mt-3 h2">{pricingCopy.h2}</h2>
-              <p className="mt-4 body">{pricingCopy.sub}</p>
+              <p className="eyebrow text-indigo-700">{pricingCopy.eyebrow}</p>
+              <h2 className="mt-3 h2 text-slate-950">{pricingCopy.h2}</h2>
+              <p className="mt-4 body text-slate-700">{pricingCopy.sub}</p>
             </div>
           ) : (
             <div className="max-w-2xl">
-              <p className="body">{pricingCopy.sub}</p>
+              <p className="body text-slate-700">{pricingCopy.sub}</p>
             </div>
           )}
           <TermSelector value={months} onChange={setMonths} />
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
           <PlanCard protocol="ipv4" months={months} highlighted={highlighted} />
           <PlanCard protocol="ipv6" months={months} highlighted={highlighted} />
         </div>
 
         <OrderCalculator months={months} />
 
-        <div className="mt-6 grid gap-4 text-[14px] leading-relaxed text-muted sm:grid-cols-2 sm:gap-8">
+        <div className="mt-6 grid gap-4 rounded-xl border border-slate-200/80 bg-white/80 p-4 text-[14px] leading-relaxed text-slate-600 backdrop-blur-xs sm:grid-cols-2 sm:gap-8 sm:px-5">
           <p>{pricingCopy.moreBrokers}</p>
           <p>{pricingCopy.smallPrint}</p>
         </div>

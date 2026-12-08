@@ -1,5 +1,6 @@
 import { comparePreview, withPlaceholder } from '@/config/siteConfig';
 import { ButtonLink } from '@/components/ui/Button';
+import { ScrollableRail } from '@/components/ui/ScrollableRail';
 import { SmartLink } from '@/components/ui/SmartLink';
 
 /** Section 9: side-by-side preview of the three options. */
@@ -14,19 +15,32 @@ export function ComparePreview() {
         </div>
 
         <div className="mt-9 max-w-full overflow-hidden rounded-xl border border-line shadow-card">
-          <div className="table-scroll-wrap">
+          <ScrollableRail
+            ariaLabel="Compare options table"
+            hint="Scroll table horizontally"
+            controlsClassName="mb-0 border-b border-line bg-paper/80 px-4 py-2"
+          >
             <table className="compare-table w-full min-w-[720px] border-collapse text-left text-[15px] sm:text-base">
               <thead>
                 <tr className="bg-paper/70">
                   <th scope="col" className="w-[180px] px-4 py-3.5" />
                   <th scope="col" className="border-l border-line px-4 py-3.5 text-sm font-semibold text-green-700 sm:text-[15px]">
-                    {comparePreview.columns.product}
+                    <span className="block">{comparePreview.columns.product}</span>
+                    <span className="mt-1 inline-flex rounded-full border border-emerald-200 bg-mint/70 px-2 py-0.5 text-[11px] font-medium text-green-700">
+                      Dedicated
+                    </span>
                   </th>
                   <th scope="col" className="border-l border-line px-4 py-3.5 text-sm font-semibold text-slate-800 sm:text-[15px]">
-                    {comparePreview.columns.cloud}
+                    <span className="block">{comparePreview.columns.cloud}</span>
+                    <span className="mt-1 inline-flex rounded-full border border-line bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                      Self-managed
+                    </span>
                   </th>
                   <th scope="col" className="border-l border-line px-4 py-3.5 text-sm font-semibold text-slate-800 sm:text-[15px]">
-                    {comparePreview.columns.isp}
+                    <span className="block">{comparePreview.columns.isp}</span>
+                    <span className="mt-1 inline-flex rounded-full border border-line bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                      Router dependent
+                    </span>
                   </th>
                 </tr>
               </thead>
@@ -45,7 +59,7 @@ export function ComparePreview() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollableRail>
         </div>
 
         <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">

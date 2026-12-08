@@ -5,7 +5,7 @@ import { SmartLink } from '@/components/ui/SmartLink';
 /** Section 11: the eight homepage questions, then "See all questions →". */
 export function FaqPreview() {
   return (
-    <section id="help" className="scroll-mt-[88px] border-b border-line bg-paper py-16 sm:py-20">
+    <section id="help" className="scroll-mt-[88px] border-b border-line bg-[#F8FAFC] py-16 sm:py-20">
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
           <div className="min-w-0">

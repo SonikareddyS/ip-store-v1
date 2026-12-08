@@ -12,8 +12,12 @@ const calloutIcons = [
 /** Section 10: what the dashboard does, illustrated with a real-looking row. */
 export function DashboardPreview() {
   return (
-    <section id="dashboard-preview" className="scroll-mt-[88px] overflow-x-clip overflow-y-visible bg-navy py-16 text-white sm:py-20">
-      <div className="shell">
+    <section id="dashboard-preview" className="relative scroll-mt-[88px] overflow-x-clip overflow-y-visible bg-navy py-16 text-white sm:py-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-emerald-500/15 blur-[100px]"
+      />
+      <div className="shell relative">
         <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <div className="min-w-0">
             <p className="eyebrow text-green-300">{dashboardPreview.eyebrow}</p>

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { cn } from '@/lib/cn';
+import { ScrollableRail } from '@/components/ui/ScrollableRail';
 import { ApiError, type Broker } from '@/types';
 
 type LookupState =
@@ -88,10 +89,16 @@ export function BrokerCheck() {
             <h2 className="h2">{brokerCheck.label}</h2>
           </div>
 
-          <div className="card min-w-0 max-w-full p-5 sm:p-6">
-            <label htmlFor="broker-search" className="mb-1.5 block text-[14px] font-medium text-ink-700">
-              Broker
-            </label>
+          <div className="card min-w-0 max-w-full overflow-hidden p-5 sm:p-6">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="broker-search" className="text-[14px] font-semibold text-ink">
+                Broker lookup
+              </label>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-mint/70 px-2.5 py-0.5 text-xs font-medium text-green-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-green-700" />
+                Instant check
+              </span>
+            </div>
             <div className="relative">
               <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-subtle">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -110,23 +117,29 @@ export function BrokerCheck() {
               />
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              {brokers.map((broker) => (
-                <button
-                  key={broker.id}
-                  type="button"
-                  onClick={() => setQuery(broker.name)}
-                  aria-pressed={query.trim().toLowerCase() === broker.name.toLowerCase()}
-                  className={cn(
-                    'rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:bg-mint hover:text-green-700 hover:shadow-sm active:translate-y-0 active:scale-[0.98]',
-                    query.trim().toLowerCase() === broker.name.toLowerCase() &&
-                      'border-emerald-500/60 bg-mint text-green-700 shadow-sm',
-                  )}
-                >
-                  {broker.name}
-                </button>
-              ))}
-            </div>
+            <ScrollableRail
+              className="mt-4 pb-1 sm:overflow-visible"
+              ariaLabel="Popular brokers"
+              hint="Quick pick broker"
+            >
+              <div className="flex flex-nowrap gap-2 sm:flex-wrap">
+                {brokers.map((broker) => (
+                  <button
+                    key={broker.id}
+                    type="button"
+                    onClick={() => setQuery(broker.name)}
+                    aria-pressed={query.trim().toLowerCase() === broker.name.toLowerCase()}
+                    className={cn(
+                      'shrink-0 whitespace-nowrap rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:bg-mint hover:text-green-700 hover:shadow-sm active:translate-y-0 active:scale-[0.98]',
+                      query.trim().toLowerCase() === broker.name.toLowerCase() &&
+                        'border-emerald-500/60 bg-mint text-green-700 shadow-sm',
+                    )}
+                  >
+                    {broker.name}
+                  </button>
+                ))}
+              </div>
+            </ScrollableRail>
 
             <div className="mt-4" aria-live="polite">
               {state.status === 'searching' ? (
@@ -185,6 +198,43 @@ export function BrokerCheck() {
                 </div>
               ) : null}
 
+            </div>
+          </div>
+        </div>
+
+        {/* Pause-on-hover flowable marquee strip of supported brokers */}
+        <div className="mt-10 border-t border-line/80 pt-7">
+          <div className="mb-3 flex items-center justify-between gap-2 text-xs font-medium text-slate-500">
+            <span className="uppercase tracking-[0.08em]">Supported broker routing</span>
+            <span className="hidden sm:inline">Hover to pause · Click any broker to check</span>
+          </div>
+          <div className="marquee-mask max-w-full">
+            <div className="marquee-track flex items-center gap-3 py-1">
+              {[0, 1].map((dupIndex) => (
+                <div
+                  key={dupIndex}
+                  aria-hidden={dupIndex === 1}
+                  className="flex shrink-0 items-center gap-3 pr-3"
+                >
+                  {brokers.map((broker) => (
+                    <button
+                      key={`${dupIndex}-${broker.id}`}
+                      type="button"
+                      tabIndex={dupIndex === 1 ? -1 : 0}
+                      onClick={() => setQuery(broker.name)}
+                      className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-[#F8FAFC] px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:bg-mint hover:text-green-700 hover:shadow-sm"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                      <span>{broker.name}</span>
+                      {broker.protocols ? (
+                        <span className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-green-700">
+                          IPv4/IPv6
+                        </span>
+                      ) : null}
+                    </button>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>
