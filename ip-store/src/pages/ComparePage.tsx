@@ -64,7 +64,6 @@ export function ComparePage() {
       <PageHeader
         eyebrow="Compare"
         title={comparePage.h1}
-        className="bg-fintech-pricing"
         intro={<p>{comparePage.intro}</p>}
       />
 
@@ -74,14 +73,14 @@ export function ComparePage() {
         </Reveal>
       </section>
 
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whichIsRight.title}</h2>
           </Reveal>
           <Reveal className="reveal-stagger mt-7 grid gap-5 md:grid-cols-3">
             {comparePage.whichIsRight.scenarios.map((scenario, index) => (
-              <TiltCard key={scenario.title} maxTilt={2.5}>
+              <TiltCard key={scenario.title} maxTilt={3.2}>
                 <article className="group fx-card h-full p-5 sm:p-6">
                   <span className="mb-3 grid h-8 w-8 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
                     {String(index + 1).padStart(2, '0')}
@@ -141,11 +140,13 @@ export function ComparePage() {
         </div>
       </section>
 
-      <section className="bg-fintech-indigo border-b border-slate-200 py-14 sm:py-16">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-14 sm:py-16">
         <div className="shell">
-          <h2 className="h2">{comparePage.table.title}</h2>
+          <Reveal>
+            <h2 className="h2">{comparePage.table.title}</h2>
+          </Reveal>
 
-          <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card transition-shadow duration-300 ease-smooth hover:shadow-md">
+          <Reveal delay={70} className="fx-card mt-7 max-w-full overflow-hidden">
             <ScrollableRail
               ariaLabel="Full comparison table"
               hint="Scroll table horizontally"
@@ -195,15 +196,15 @@ export function ComparePage() {
                 </tbody>
               </table>
             </ScrollableRail>
-          </div>
+          </Reveal>
 
-          <p className="mt-6 w-full max-w-full rounded-xl border border-indigo-200 bg-[#EEF2FF]/85 px-4 py-3.5 text-base leading-relaxed text-indigo-950 sm:max-w-4xl">
+          <p className="mt-6 w-full max-w-full rounded-xl border border-indigo-200 bg-[#EEF2FF]/90 px-4 py-3.5 text-base leading-relaxed text-indigo-950 sm:max-w-4xl">
             {comparePage.costNote}
           </p>
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
+      <section className="bg-fintech-sky border-b border-slate-200/80 py-14 sm:py-16">
         <div className="shell">
           <Reveal>
             <h2 className="h2">{comparePage.whatEachInvolves.title}</h2>
@@ -213,11 +214,11 @@ export function ComparePage() {
               const isFlipped = Boolean(flippedOptions[option.title]);
               const colKey = optIdx === 0 ? 'product' : optIdx === 1 ? 'cloud' : 'isp';
               return (
-                <TiltCard key={option.title} maxTilt={2.3} className="h-full">
+                <TiltCard key={option.title} maxTilt={3.2} className="h-full">
                   <FlipCard3D
                     flipped={isFlipped}
                     front={
-                      <div className="fx-card flex h-full flex-col justify-between bg-white p-6">
+                      <div className="fx-card flex h-full flex-col justify-between p-6">
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <h3 className="h4">{option.title}</h3>

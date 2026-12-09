@@ -122,7 +122,6 @@ export function HelpPage() {
       <PageHeader
         eyebrow="Help"
         title="Questions before you start"
-        className="bg-fintech-pricing"
         intro={<p>{withPlaceholder.supportHours()}</p>}
       />
 
@@ -154,18 +153,18 @@ export function HelpPage() {
             {helpTopics.map((topic) => {
               const selected = activeTopic === topic.id;
               return (
-                <button
-                  key={topic.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => handleSelectTopic(selected ? 'all' : topic.id)}
-                  className={cn(
-                    'group fx-card flex h-full flex-col justify-between p-6 text-left transition-all duration-200 ease-smooth',
-                    selected
-                      ? 'border-emerald-600 bg-white ring-2 ring-emerald-500'
-                      : 'bg-white hover:border-emerald-500/40',
-                  )}
-                >
+                <TiltCard key={topic.id} maxTilt={3} className="h-full">
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => handleSelectTopic(selected ? 'all' : topic.id)}
+                    className={cn(
+                      'group fx-card flex h-full w-full flex-col justify-between p-6 text-left transition-all duration-200 ease-smooth',
+                      selected
+                        ? 'border-emerald-600 bg-white ring-2 ring-emerald-500'
+                        : 'hover:border-emerald-500/40',
+                    )}
+                  >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
@@ -206,8 +205,9 @@ export function HelpPage() {
                     >
                       {selected ? 'Selected ✓' : 'Filter →'}
                     </span>
-                  </div>
-                </button>
+                    </div>
+                  </button>
+                </TiltCard>
               );
             })}
           </Reveal>
@@ -259,11 +259,11 @@ export function HelpPage() {
         </div>
       </section>
 
-      <section id="faq-list" className="scroll-mt-[84px] bg-fintech-paper py-14 sm:py-16">
+      <section id="faq-list" className="bg-fintech-indigo scroll-mt-[84px] py-14 sm:py-16">
         <div className="shell grid items-start gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-10">
           <div key={`${activeTopic}-${searchQuery}-${selectedFaqId ?? ''}`} className="pop-in min-w-0">
             {filteredFaqs.length > 0 ? (
-              <div className="fx-card bg-white px-5 py-1 sm:px-7">
+              <div className="fx-card px-5 py-1 sm:px-7">
                 <Accordion
                   defaultOpenId={selectedFaqId ?? filteredFaqs[0]?.id ?? null}
                   className="border-y-0"
@@ -302,11 +302,15 @@ export function HelpPage() {
             )}
           </div>
 
-          <TiltCard maxTilt={2.8} className="lg:sticky lg:top-24">
+          <TiltCard maxTilt={3.2} float className="lg:sticky lg:top-24">
             <aside className="surface-dark relative overflow-hidden rounded-2xl p-6 text-white">
               <div
                 aria-hidden="true"
-                className="ambient-glow -right-8 -top-8 h-36 w-36 bg-emerald-400/20"
+                className="ambient-glow drift-aura -right-8 -top-8 h-36 w-36 bg-emerald-400/25"
+              />
+              <div
+                aria-hidden="true"
+                className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
               />
               <div
                 aria-hidden="true"

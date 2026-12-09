@@ -14,6 +14,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { BrokerIcon, CheckIcon, CopyIcon, DownloadIcon, EyeIcon, EyeOffIcon, RenewIcon } from '@/components/ui/icons';
 import { Badge, Dot } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
+import { Reveal } from '@/components/ui/Reveal';
 import { SelectField } from '@/components/ui/Field';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/cn';
@@ -276,8 +277,8 @@ export function DashboardPage() {
 
   if (status === 'loading') {
     return (
-      <section className="bg-fintech-paper py-16">
-        <div className="shell">
+      <section className="bg-fintech-indigo bg-fintech-grid-light relative overflow-hidden py-16">
+        <div className="shell relative">
           <div className="h-8 w-56 animate-pulse rounded bg-ink/10" />
           <div className="mt-6 h-40 animate-pulse rounded-xl bg-ink/5" />
         </div>
@@ -287,22 +288,37 @@ export function DashboardPage() {
 
   if (status === 'anonymous') {
     return (
-      <section className="bg-fintech-paper py-16 sm:py-20">
-        <div className="shell">
-          <h1 className="h1">{dashboardCopy.h1}</h1>
-          <p className="body mt-3 max-w-2xl">{dashboardCopy.intro}</p>
-          <ButtonLink to={`${routes.login}?redirect=${routes.dashboard}`} size="lg" className="mt-6">
-            Log in
-          </ButtonLink>
-        </div>
+      <section className="bg-fintech-indigo bg-fintech-grid-light relative overflow-hidden py-16 sm:py-20">
+        <div
+          aria-hidden="true"
+          className="ambient-glow drift-aura -left-20 -top-20 h-72 w-72 bg-emerald-400/20"
+        />
+        <Reveal className="shell relative">
+          <div className="fx-card max-w-2xl p-7 sm:p-9">
+            <h1 className="h1">{dashboardCopy.h1}</h1>
+            <p className="body mt-3">{dashboardCopy.intro}</p>
+            <ButtonLink to={`${routes.login}?redirect=${routes.dashboard}`} size="lg" className="mt-6">
+              Log in
+            </ButtonLink>
+          </div>
+        </Reveal>
       </section>
     );
   }
 
   return (
-    <section className="bg-fintech-paper py-12 sm:py-16">
-      <div className="shell">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section className="bg-fintech-indigo bg-fintech-grid-light relative overflow-hidden py-12 sm:py-16">
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura -right-24 -top-20 h-80 w-80 bg-emerald-400/20"
+      />
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura bottom-0 left-10 h-72 w-72 bg-sky-400/15"
+        style={{ animationDelay: '-10s' }}
+      />
+      <div className="shell relative">
+        <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="h1">{dashboardCopy.h1}</h1>
             <p className="body mt-2">{dashboardCopy.intro}</p>
@@ -313,7 +329,7 @@ export function DashboardPage() {
               Log out
             </Button>
           </div>
-        </div>
+        </Reveal>
 
         {needsAttention > 0 ? (
           <div className="mt-6 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -338,7 +354,7 @@ export function DashboardPage() {
           </div>
         ) : null}
 
-        <div className="card mt-6 overflow-hidden">
+        <Reveal delay={70} className="fx-card mt-6 overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
             <label className="flex items-center gap-2 text-[14px] text-ink-700">
               <input
@@ -531,7 +547,7 @@ export function DashboardPage() {
               </ul>
             </>
           )}
-        </div>
+        </Reveal>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <p className="small">{dashboardCopy.broker.feeNote}</p>

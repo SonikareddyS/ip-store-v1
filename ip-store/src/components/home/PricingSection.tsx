@@ -648,8 +648,12 @@ export function PricingSection({
     <>
       <section
         id="pricing"
-        className="relative scroll-mt-[84px] overflow-x-clip border-b border-slate-200 bg-white py-14 sm:py-20"
+        className="bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[84px] overflow-hidden border-b border-slate-200/80 py-14 sm:py-20"
       >
+        <div
+          aria-hidden="true"
+          className="ambient-glow drift-aura -left-20 top-8 h-72 w-72 bg-emerald-400/18"
+        />
         <div className="shell relative">
           <div className="flex flex-col justify-between gap-6 border-b border-slate-200/80 pb-8 sm:flex-row sm:items-end">
             {showHeading ? (
@@ -730,8 +734,8 @@ export function PricingSection({
         </div>
       </section>
 
-      {/* Clean Off-White Studio Section for Interactive Order Configurator */}
-      <section className="border-b border-slate-200 bg-[#F8FAFC] py-14 sm:py-20">
+      {/* Cool Atmospheric Studio Section for Interactive Order Configurator */}
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-20">
         <div className="shell">
           <Reveal>
             <OrderCalculator months={months} />

@@ -15,7 +15,21 @@ interface PageHeaderProps {
  */
 export function PageHeader({ eyebrow, title, intro, aside, className }: PageHeaderProps) {
   return (
-    <section className={cn('bg-fintech-hero relative overflow-x-clip border-b border-slate-200', className)}>
+    <section
+      className={cn(
+        'bg-fintech-hero bg-fintech-grid-light relative overflow-hidden border-b border-slate-200/80',
+        className,
+      )}
+    >
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura -left-20 -top-24 h-72 w-72 bg-emerald-400/20"
+      />
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura -bottom-24 right-4 h-72 w-72 bg-sky-400/20"
+        style={{ animationDelay: '-9s' }}
+      />
       <div className="shell relative pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pt-16">
         <div className={cn('grid gap-10 lg:items-start', aside ? 'lg:grid-cols-[1.25fr_0.75fr]' : '')}>
           <div className="min-w-0 animate-rise-in">
@@ -26,7 +40,7 @@ export function PageHeader({ eyebrow, title, intro, aside, className }: PageHead
           {aside ? (
             <div
               className="min-w-0 max-w-full animate-rise-in lg:pt-2"
-              style={{ animationDelay: '90ms' }}
+              style={{ animationDelay: '140ms' }}
             >
               {aside}
             </div>

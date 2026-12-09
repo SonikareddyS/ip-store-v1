@@ -300,7 +300,7 @@ export function PickSetup() {
   return (
     <section
       id="pick-your-setup"
-      className="scroll-mt-[84px] border-b border-slate-200 bg-white py-16 sm:py-24"
+      className="bg-fintech-warm scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24"
     >
       <div className="shell">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -391,7 +391,7 @@ export function PickSetup() {
           </div>
 
           {/* Right animated UI Stage Frame */}
-          <TiltCard maxTilt={2.2} className="min-w-0">
+          <TiltCard maxTilt={3.2} float className="min-w-0">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
@@ -399,11 +399,15 @@ export function PickSetup() {
             >
               <div
                 aria-hidden="true"
-                className="ambient-glow -right-10 -top-10 h-44 w-44 bg-emerald-400/20"
+                className="ambient-glow drift-aura -right-10 -top-10 h-48 w-48 bg-emerald-400/25"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
+                className="flow-beam pointer-events-none absolute -top-24 left-0 h-48 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
               />
               <div className="relative flex h-full flex-col justify-between gap-6">
                 <div>

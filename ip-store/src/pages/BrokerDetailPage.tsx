@@ -44,9 +44,9 @@ export function BrokerDetailPage() {
             <p className="small">{brokerCheck.label}</p>
           </div>
         }
-        className="bg-fintech-pricing"
+        className=""
         aside={
-          <TiltCard maxTilt={2.8}>
+          <TiltCard maxTilt={3.2} float>
             <div className="fx-card p-5">
               <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
                 Protocols
@@ -76,11 +76,13 @@ export function BrokerDetailPage() {
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
         <div className="shell grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
           <div className="min-w-0">
-            <h2 className="h2">{howItWorks.steps[3].title}</h2>
-            <p className="body mt-3">{howItWorks.steps[3].body}</p>
+            <Reveal>
+              <h2 className="h2">{howItWorks.steps[3].title}</h2>
+              <p className="body mt-3">{howItWorks.steps[3].body}</p>
+            </Reveal>
 
             <Reveal as="ol" className="reveal-stagger mt-6 space-y-3">
               {howItWorks.steps.map((step, index) => (
@@ -101,13 +103,15 @@ export function BrokerDetailPage() {
             </p>
           </div>
 
-          <div className="min-w-0">
-            <CodeBlock
-              code={howItWorks.developerTab.code}
-              label="python"
-              copyLabel={howItWorks.developerTab.copyLabel}
-              copiedLabel={howItWorks.developerTab.copiedLabel}
-            />
+          <Reveal delay={80} className="min-w-0">
+            <TiltCard maxTilt={2.2}>
+              <CodeBlock
+                code={howItWorks.developerTab.code}
+                label="python"
+                copyLabel={howItWorks.developerTab.copyLabel}
+                copiedLabel={howItWorks.developerTab.copiedLabel}
+              />
+            </TiltCard>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink to={broker.guidePath} variant="outline">
                 {broker.name} setup guide
@@ -119,12 +123,12 @@ export function BrokerDetailPage() {
                 </span>
               </ButtonLink>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-fintech-paper py-12">
-        <div className="shell">
+      <section className="bg-fintech-indigo py-12 sm:py-14">
+        <Reveal className="shell">
           <p className="eyebrow">Other supported brokers</p>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {brokers
@@ -145,7 +149,7 @@ export function BrokerDetailPage() {
                 </li>
               ))}
           </ul>
-        </div>
+        </Reveal>
       </section>
     </>
   );

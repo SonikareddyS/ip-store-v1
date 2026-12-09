@@ -154,7 +154,6 @@ export function SebiRulePage() {
       <PageHeader
         eyebrow="SEBI rules"
         title={sebiPage.h1}
-        className="bg-[#F4F8FB]"
         intro={
           <>
             <p>{sebiPage.intro}</p>
@@ -162,11 +161,15 @@ export function SebiRulePage() {
           </>
         }
         aside={
-          <TiltCard maxTilt={2.6}>
+          <TiltCard maxTilt={3.2} float>
             <div className="surface-dark relative overflow-hidden rounded-2xl p-6 text-white">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="flow-beam pointer-events-none absolute -top-20 left-0 h-44 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
               />
               <div className="depth-layer-1">
                 <p className="font-display text-[11.5px] font-semibold uppercase tracking-[0.09em] text-emerald-400">
@@ -189,8 +192,8 @@ export function SebiRulePage() {
         }
       />
 
-      {/* Chapter 2: Sage-Emerald compliance canvas — 3D stacked deck + hairline numbered list + connected timeline */}
-      <section className="border-b border-slate-200/80 bg-[#F1F7F4] py-14 sm:py-20">
+      {/* Chapter 2: Mint-emerald compliance canvas — 3D stacked deck + hairline numbered list + connected timeline */}
+      <section className="bg-fintech-mint border-b border-slate-200/80 py-14 sm:py-20">
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
@@ -336,8 +339,8 @@ export function SebiRulePage() {
         </div>
       </section>
 
-      {/* Chapter 3: Clean White Band — Live Network Routing Pipeline & Official Circulars */}
-      <section id="official-circulars" className="scroll-mt-[84px] border-b border-slate-200 bg-white py-14 sm:py-20">
+      {/* Chapter 3: Indigo-slate Band — Live Network Routing Pipeline & Official Circulars */}
+      <section id="official-circulars" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-14 sm:py-20">
         <div className="shell space-y-12">
           <Reveal>
             <RoutingDiagram variant="light" />
@@ -350,7 +353,7 @@ export function SebiRulePage() {
               <p className="mt-3 body">{sebiPage.sources.intro}</p>
             </div>
 
-            <div className="mt-7 max-w-full overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div className="fx-card mt-7 max-w-full overflow-hidden">
               <ScrollableRail
                 ariaLabel="SEBI and NSE source documents table"
                 hint="Scroll table horizontally"
@@ -408,7 +411,16 @@ export function SebiRulePage() {
       </section>
 
       {/* Chapter 4: Deep Obsidian Compliance Stage — Interactive Point-by-Point Visual Explorer (replaces 10-card grid) */}
-      <section className="surface-dark bg-fintech-grid-dark relative overflow-x-clip border-y border-white/10 py-16 text-white sm:py-24">
+      <section className="surface-dark bg-fintech-grid-dark relative overflow-hidden border-y border-white/10 py-16 text-white sm:py-24">
+        <div
+          aria-hidden="true"
+          className="ambient-glow drift-aura -left-24 top-10 h-80 w-80 bg-emerald-400/20"
+        />
+        <div
+          aria-hidden="true"
+          className="ambient-glow drift-aura -bottom-16 right-8 h-72 w-72 bg-sky-400/15"
+          style={{ animationDelay: '-10s' }}
+        />
         <div className="shell relative">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
@@ -526,10 +538,10 @@ export function SebiRulePage() {
             {/* Right: Sticky 3D-tilted Visual Compliance Stage (Desktop) */}
             {activePoint ? (
               <div className="hidden lg:sticky lg:top-24 lg:block">
-                <TiltCard maxTilt={2.2}>
+                <TiltCard maxTilt={2.8}>
                   <div
                     key={activePoint.originalIndex}
-                    className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-7 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] fade-in"
+                    className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 p-7 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] backdrop-blur-sm fade-in"
                   >
                     <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
                       <div className="flex items-center gap-2.5">
@@ -620,8 +632,8 @@ export function SebiRulePage() {
         </div>
       </section>
 
-      {/* Chapter 5: Cool Banking Slate — Morph-Expanding Decision Matrix (no checklist card grid) */}
-      <section className="border-b border-slate-200 bg-[#F4F7FB] py-14 sm:py-20">
+      {/* Chapter 5: Warm Slate — Morph-Expanding Decision Matrix (no checklist card grid) */}
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-20">
         <div className="shell">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -646,7 +658,7 @@ export function SebiRulePage() {
           </Reveal>
 
           {/* Hairline-separated decision rows with smooth morph-expand detail */}
-          <ul key={checklistFilter} className="fade-in mt-8 divide-y divide-slate-200 border-y border-slate-200 bg-white/80">
+          <ul key={checklistFilter} className="fx-card fade-in mt-8 divide-y divide-slate-200/80 overflow-hidden">
             {filteredChecklist.map((item) => {
               const isRequired = item.verdict === 'yes';
               const isOpen = expandedCheck === item.condition;
@@ -717,8 +729,8 @@ export function SebiRulePage() {
         </div>
       </section>
 
-      {/* Chapter 6: Crisp White Compliance Mapping & Open Architectural Boundaries (no box-in-box) */}
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-20">
+      {/* Chapter 6: Sky Blue Compliance Mapping & Open Architectural Boundaries (no box-in-box) */}
+      <section className="bg-fintech-sky border-b border-slate-200/80 py-14 sm:py-20">
         <div className="shell space-y-16">
           <div>
             <Reveal>
@@ -726,7 +738,7 @@ export function SebiRulePage() {
               <h2 className="mt-2 h2">{sebiPage.mapping.title}</h2>
             </Reveal>
             <Reveal delay={80}>
-              <div className="mt-7 max-w-full overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <div className="fx-card mt-7 max-w-full overflow-hidden">
                 <ScrollableRail
                   ariaLabel="SEBI rule to setup mapping table"
                   hint="Scroll table horizontally"

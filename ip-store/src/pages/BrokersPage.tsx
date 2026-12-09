@@ -76,10 +76,13 @@ export function BrokersPage() {
         eyebrow="Brokers"
         title={brokerCheck.label}
         intro={<p>Search your broker below to check protocol support and open its step-by-step setup guide.</p>}
-        className="bg-fintech-warm"
         aside={
-          <TiltCard maxTilt={2.5}>
-            <div className="surface-dark rounded-xl p-5 text-white">
+          <TiltCard maxTilt={3.2} float>
+            <div className="surface-dark relative overflow-hidden rounded-xl p-5 text-white">
+              <div
+                aria-hidden="true"
+                className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
+              />
               <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
                 How brokers verify your orders
               </p>
@@ -131,13 +134,15 @@ export function BrokersPage() {
                 body: 'Paste the IP in your broker portal. Switch or add brokers for ₹50.',
               },
             ].map((step) => (
-              <div key={step.num} className="fx-card flex h-full flex-col justify-between bg-white p-6">
-                <div>
-                  <span className="font-mono text-xs font-semibold text-emerald-700 num">{step.num}</span>
-                  <h2 className="h4 mt-2.5 text-ink">{step.title}</h2>
-                  <p className="body-sm mt-2">{step.body}</p>
+              <TiltCard key={step.num} maxTilt={3} className="h-full">
+                <div className="fx-card flex h-full flex-col justify-between p-6">
+                  <div>
+                    <span className="font-mono text-xs font-semibold text-emerald-700 num">{step.num}</span>
+                    <h2 className="h4 mt-2.5 text-ink">{step.title}</h2>
+                    <p className="body-sm mt-2">{step.body}</p>
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             ))}
           </Reveal>
 
@@ -290,9 +295,9 @@ export function BrokersPage() {
 
       <BrokerCheck />
 
-      <section className="bg-fintech-indigo border-b border-slate-200 py-14 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
         <div className="shell">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="eyebrow">Directory</p>
               <h2 className="h3 mt-2">Supported brokers ({filteredBrokers.length})</h2>
@@ -309,15 +314,16 @@ export function BrokersPage() {
                 { id: 'check', label: 'Broker-specific check' },
               ]}
             />
-          </div>
+          </Reveal>
 
           <ul key={filter} className="pop-in mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredBrokers.map((broker) => (
                 <li key={broker.id} className="h-full">
-                  <Link
-                    to={`${routes.brokers}/${broker.id}`}
-                    className="group fx-card flex h-full flex-col justify-between bg-white p-6"
-                  >
+                  <TiltCard maxTilt={3} className="h-full">
+                    <Link
+                      to={`${routes.brokers}/${broker.id}`}
+                      className="group fx-card flex h-full flex-col justify-between p-6"
+                    >
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
@@ -357,7 +363,8 @@ export function BrokersPage() {
                         →
                       </span>
                     </div>
-                  </Link>
+                    </Link>
+                  </TiltCard>
                 </li>
             ))}
           </ul>

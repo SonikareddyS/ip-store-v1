@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { dashboardCopy, dashboardPreview } from '@/config/siteConfig';
 import { ButtonLink } from '@/components/ui/Button';
 import { TiltCard } from '@/components/ui/Card3D';
+import { Reveal } from '@/components/ui/Reveal';
 import { Badge, Dot } from '@/components/ui/Badge';
 import { SlidingTabs } from '@/components/ui/SlidingTabs';
 
@@ -36,7 +37,7 @@ export function DashboardPreview() {
     >
       <div className="shell relative">
         <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-          <div className="min-w-0">
+          <Reveal className="min-w-0">
             <p className="eyebrow text-emerald-400">{dashboardPreview.eyebrow}</p>
             <h2 className="mt-3 h2 text-white">
               {dashboardPreview.h2}
@@ -70,18 +71,22 @@ export function DashboardPreview() {
             <ButtonLink to={dashboardPreview.cta.to} variant="accent" size="lg" className="mt-8">
               {dashboardPreview.cta.label}
             </ButtonLink>
-          </div>
+          </Reveal>
 
-          <div className="relative min-w-0">
+          <Reveal delay={120} className="relative min-w-0">
             <div
               aria-hidden="true"
-              className="ambient-glow drift-aura -right-8 -top-8 h-56 w-56 bg-emerald-400/20"
+              className="ambient-glow drift-aura -right-8 -top-8 h-60 w-60 bg-emerald-400/25"
             />
-            <TiltCard maxTilt={2.5} className="min-w-0">
+            <TiltCard maxTilt={3.5} float className="min-w-0">
               <div className="surface-dark relative min-w-0 max-w-full overflow-hidden rounded-2xl bg-[#0B1215] p-5 sm:p-6">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/45 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="flow-beam pointer-events-none absolute -top-24 left-0 h-48 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
                   <span className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-300">
@@ -136,7 +141,7 @@ export function DashboardPreview() {
                 </div>
               </div>
             </TiltCard>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

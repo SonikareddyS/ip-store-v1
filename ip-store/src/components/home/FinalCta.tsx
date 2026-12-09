@@ -6,18 +6,22 @@ import { Reveal } from '@/components/ui/Reveal';
 /** Section 12: high-contrast obsidian closing call to action, left-aligned. */
 export function FinalCta() {
   return (
-    <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
+    <section className="bg-fintech-indigo border-b border-slate-200/80 py-16 sm:py-20">
       <div className="shell">
         <Reveal>
-          <TiltCard maxTilt={1.6}>
+          <TiltCard maxTilt={2.5} float>
             <div className="surface-dark bg-fintech-grid-dark relative overflow-hidden rounded-2xl px-6 py-12 text-white sm:px-12 sm:py-14">
               <div
                 aria-hidden="true"
-                className="ambient-glow -right-12 -top-12 h-56 w-56 bg-emerald-400/20"
+                className="ambient-glow drift-aura -right-12 -top-12 h-60 w-60 bg-emerald-400/25"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
+                className="flow-beam pointer-events-none absolute -top-24 left-0 h-48 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
               />
 
               <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">

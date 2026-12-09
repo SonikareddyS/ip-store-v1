@@ -157,17 +157,16 @@ export function ReliabilityPage() {
       <PageHeader
         eyebrow="Reliability and security"
         title={reliabilityPage.h1}
-        className="bg-fintech-pricing"
         intro={<p>{reliabilityPage.intro}</p>}
       />
 
-      <section className="bg-fintech-indigo border-b border-slate-200 py-8 sm:py-10">
+      <section className="bg-fintech-indigo border-b border-slate-200/80 py-8 sm:py-10">
         <Reveal className="shell">
           <RoutingDiagram variant="light" />
         </Reveal>
       </section>
 
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
+      <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
         <div className="shell">
           <Reveal>
             <p className="eyebrow">Failure safeguards</p>
@@ -235,15 +234,19 @@ export function ReliabilityPage() {
               })}
             </div>
 
-            {/* Right morphing obsidian safeguard architecture detail panel */}
-            <TiltCard maxTilt={2.2} className="lg:sticky lg:top-24">
+            {/* Right: Morphing obsidian safeguard architecture detail panel */}
+            <TiltCard maxTilt={3.2} className="lg:sticky lg:top-24">
               <div
                 key={currentSafeguard.title}
-                className="surface-dark fade-in relative overflow-hidden rounded-2xl bg-[#0B1215] p-6 text-white sm:p-7"
+                className="surface-dark fade-in relative overflow-hidden rounded-2xl p-6 text-white sm:p-7"
               >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="flow-beam pointer-events-none absolute -top-20 left-0 h-44 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
                 />
                 <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
                   <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
@@ -309,8 +312,8 @@ export function ReliabilityPage() {
 
           <Reveal className="reveal-stagger mt-8 grid items-stretch gap-4 md:grid-cols-2">
             {reliabilityPage.security.items.map((item, index) => (
-              <TiltCard key={item.title} maxTilt={2.2} className="h-full">
-                <article className="group fx-card flex h-full flex-col justify-between bg-white p-6">
+              <TiltCard key={item.title} maxTilt={3} className="h-full">
+                <article className="group fx-card flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center gap-3">
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-200 bg-[#ECFDF5] text-emerald-700 transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">

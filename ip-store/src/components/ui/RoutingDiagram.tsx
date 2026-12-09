@@ -14,11 +14,15 @@ export function RoutingDiagram({
   return (
     <div
       className={cn(
-        'fx-card p-6 sm:p-7',
-        variant === 'tinted' ? 'bg-slate-50/90' : 'bg-white',
+        'fx-card relative overflow-hidden p-6 sm:p-7',
+        variant === 'tinted' ? 'bg-white/90' : 'bg-white/95',
         className,
       )}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/45 to-transparent"
+      />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="eyebrow text-slate-600">How orders reach your broker</span>
         <span className="font-mono text-xs font-semibold text-emerald-700">

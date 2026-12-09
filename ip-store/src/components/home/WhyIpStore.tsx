@@ -181,13 +181,13 @@ export function WhyIpStore() {
   }, [triggerHighlight]);
 
   return (
-    <section id="why-ip-store" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200 py-16 sm:py-24">
+    <section id="why-ip-store" className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
       <div className="shell">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="eyebrow">{whyIpStore.eyebrow}</p>
           <h2 className="mt-3 h2">{whyIpStore.h2}</h2>
           <p className="mt-4 body-lg">{whyIpStore.sub}</p>
-        </div>
+        </Reveal>
 
         <ScrollableRail
           className="mt-10 pb-1 sm:overflow-visible"
@@ -200,7 +200,7 @@ export function WhyIpStore() {
               return (
                 <TiltCard
                   key={card.id}
-                  maxTilt={2.5}
+                  maxTilt={3.2}
                   className="w-[84%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none"
                 >
                   <article

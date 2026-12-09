@@ -6,16 +6,24 @@ interface TiltCardProps {
   className?: string;
   maxTilt?: number;
   disabled?: boolean;
+  float?: boolean;
 }
 
 /**
- * Cursor-reactive 3D tilt container using GPU-only transforms.
- * Automatically disables on coarse pointers and when prefers-reduced-motion is active.
+ * Cursor-reactive 3D tilt container using GPU-only transforms and a subtle
+ * pointer-tracked specular light sheen. Automatically disables on coarse
+ * pointers and when prefers-reduced-motion is active.
  */
-export function TiltCard({ children, className, maxTilt = 3.5, disabled = false }: TiltCardProps) {
+export function TiltCard({
+  children,
+  className,
+  maxTilt = 4,
+  disabled = false,
+  float = false,
+}: TiltCardProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<number | null>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
   const [canTilt, setCanTilt] = useState(false);
 
   useEffect(() => {
@@ -34,18 +42,21 @@ export function TiltCard({ children, className, maxTilt = 3.5, disabled = false 
     (event: React.MouseEvent<HTMLDivElement>) => {
       if (!canTilt || !ref.current) return;
       const target = event.target as HTMLElement | null;
-      // Stabilize hit targets: flatten slightly when hovering interactive buttons/inputs/links
       const overInteractive = Boolean(target?.closest('button, a, input, select, label'));
       const rect = ref.current.getBoundingClientRect();
-      const px = (event.clientX - rect.left) / rect.width - 0.5;
-      const py = (event.clientY - rect.top) / rect.height - 0.5;
-      const scale = overInteractive ? 0.35 : 1;
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = (event.clientY - rect.top) / rect.height;
+      const px = nx - 0.5;
+      const py = ny - 0.5;
+      const scale = overInteractive ? 0.4 : 1;
       const nextRx = Number((-py * maxTilt * 2 * scale).toFixed(2));
       const nextRy = Number((px * maxTilt * 2 * scale).toFixed(2));
+      const gx = Number((nx * 100).toFixed(1));
+      const gy = Number((ny * 100).toFixed(1));
 
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
       frameRef.current = requestAnimationFrame(() => {
-        setTilt({ rx: nextRx, ry: nextRy, active: true });
+        setTilt({ rx: nextRx, ry: nextRy, gx, gy, active: true });
       });
     },
     [canTilt, maxTilt],
@@ -53,7 +64,7 @@ export function TiltCard({ children, className, maxTilt = 3.5, disabled = false 
 
   const handleMouseLeave = useCallback(() => {
     if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
-    setTilt({ rx: 0, ry: 0, active: false });
+    setTilt((prev) => ({ ...prev, rx: 0, ry: 0, active: false }));
   }, []);
 
   return (
@@ -61,22 +72,33 @@ export function TiltCard({ children, className, maxTilt = 3.5, disabled = false 
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={cn('perspective-1200', className)}
+      className={cn('perspective-1200', float && 'float-subtle', className)}
     >
       <div
-        className="tilt-surface h-full"
+        className="tilt-surface relative h-full"
         style={
           canTilt && tilt.active
             ? {
-                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translate3d(0, -2px, 0)`,
-                transitionDuration: '120ms',
+                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translate3d(0, -4px, 10px)`,
+                transitionDuration: '160ms',
               }
             : {
                 transform: 'rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)',
+                transitionDuration: '480ms',
               }
         }
       >
         {children}
+        {canTilt ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
+            style={{
+              opacity: tilt.active ? 1 : 0,
+              background: `radial-gradient(420px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.14), rgba(16,185,129,0.05) 40%, transparent 72%)`,
+            }}
+          />
+        ) : null}
       </div>
     </div>
   );

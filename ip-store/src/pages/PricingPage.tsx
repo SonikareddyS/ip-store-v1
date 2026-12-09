@@ -23,13 +23,16 @@ export function PricingPage() {
         eyebrow={pricingCopy.eyebrow}
         title={pricingCopy.h2}
         intro={<p>{pricingCopy.sub}</p>}
-        className="bg-fintech-hero"
         aside={
-          <TiltCard maxTilt={3.5}>
+          <TiltCard maxTilt={3.8} float>
             <div className="surface-dark relative overflow-hidden rounded-2xl p-6 text-white">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="flow-beam pointer-events-none absolute -top-20 left-0 h-44 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
               />
               <div className="depth-layer-1">
                 <div className="flex items-center justify-between gap-2">

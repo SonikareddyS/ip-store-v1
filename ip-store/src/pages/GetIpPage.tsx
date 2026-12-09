@@ -11,6 +11,7 @@ import { orderService } from '@/services/api/orderService';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Field, SelectField } from '@/components/ui/Field';
 import { CopyButton } from '@/components/ui/CopyButton';
+import { Reveal } from '@/components/ui/Reveal';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/cn';
 import { ApiError, type IpProtocol, type Order, type PaymentMethod, type Quote, type TermMonths } from '@/types';
@@ -222,9 +223,18 @@ export function GetIpPage() {
   };
 
   return (
-    <section className="bg-fintech-paper py-12 sm:py-16">
-      <div className="shell">
-        <div className="w-full max-w-[920px]">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative overflow-hidden py-12 sm:py-16">
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura -left-24 -top-20 h-72 w-72 bg-emerald-400/20"
+      />
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura bottom-10 right-0 h-80 w-80 bg-sky-400/18"
+        style={{ animationDelay: '-10s' }}
+      />
+      <div className="shell relative">
+        <Reveal className="w-full max-w-[920px]">
           <h1 className="h1">{checkoutCopy.h1}</h1>
           <p className="mt-2.5 body">{checkoutCopy.intro}</p>
 
@@ -232,7 +242,7 @@ export function GetIpPage() {
             <Stepper step={step} />
           </div>
 
-          <div className="card mt-6 p-5 sm:p-7">
+          <div className="fx-card mt-6 p-5 sm:p-7">
             {step === 1 ? (
               <div className="fade-in">
                 <h2 className="h3">{checkoutCopy.auth.title}</h2>
@@ -577,7 +587,7 @@ export function GetIpPage() {
           </div>
 
           <p className="mt-5 footnote">{pricingCopy.smallPrint}</p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

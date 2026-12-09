@@ -4,7 +4,9 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { checkoutCopy, routes , seo} from '@/config/siteConfig';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/Button';
+import { TiltCard } from '@/components/ui/Card3D';
 import { Field } from '@/components/ui/Field';
+import { Reveal } from '@/components/ui/Reveal';
 import { ApiError } from '@/types';
 
 /** /login — the same auth step as checkout, on its own page. */
@@ -44,13 +46,23 @@ export function LoginPage() {
   };
 
   return (
-    <section className="bg-fintech-paper pb-16 pt-8 sm:pb-20 sm:pt-12 lg:pt-14">
-      <div className="shell">
-        <div className="w-full max-w-[520px] text-left">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative overflow-hidden pb-16 pt-8 sm:pb-20 sm:pt-12 lg:pt-14">
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura -left-24 -top-16 h-72 w-72 bg-emerald-400/20"
+      />
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura bottom-0 right-10 h-72 w-72 bg-sky-400/18"
+        style={{ animationDelay: '-10s' }}
+      />
+      <div className="shell relative">
+        <Reveal className="w-full max-w-[520px] text-left">
           <h1 className="h1">Log in</h1>
           <p className="mt-3 body-lg">{checkoutCopy.auth.body}</p>
 
-          <div className="card mt-7 p-6 transition-all duration-200 ease-smooth hover:border-emerald-500/40 hover:shadow-md sm:p-7">
+          <TiltCard maxTilt={2.5} className="mt-7">
+            <div className="fx-card p-6 sm:p-7">
             <Button
               variant="outline"
               full
@@ -95,8 +107,9 @@ export function LoginPage() {
                 {checkoutCopy.auth.submitEmail}
               </Button>
             </form>
-          </div>
-        </div>
+            </div>
+          </TiltCard>
+        </Reveal>
       </div>
     </section>
   );

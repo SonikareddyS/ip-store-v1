@@ -9,14 +9,23 @@ function IpCard() {
     <div className="relative overflow-visible">
       <div
         aria-hidden="true"
-        className="ambient-glow drift-aura -right-6 -top-8 h-56 w-56 bg-emerald-400/25"
+        className="ambient-glow drift-aura -right-8 -top-10 h-64 w-64 bg-emerald-400/30"
       />
-      <TiltCard maxTilt={3}>
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura -bottom-8 -left-8 h-48 w-48 bg-sky-400/20"
+        style={{ animationDelay: '-8s' }}
+      />
+      <TiltCard maxTilt={4.2} float>
         <div className="surface-dark relative overflow-hidden rounded-2xl p-6 transition-shadow duration-300 ease-smooth hover:shadow-lift sm:p-7">
-          {/* Specular top edge highlight */}
+          {/* Specular top edge highlight + slow flowing beam */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="flow-beam pointer-events-none absolute -top-24 left-0 h-48 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
           />
 
           {/* Console header — unboxed monospace metadata */}
@@ -116,7 +125,16 @@ export function Hero() {
   };
 
   return (
-    <section className="bg-fintech-hero relative overflow-hidden border-b border-slate-200">
+    <section className="bg-fintech-hero bg-fintech-grid-light relative overflow-hidden border-b border-slate-200/80">
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura -left-24 -top-24 h-80 w-80 bg-emerald-400/20"
+      />
+      <div
+        aria-hidden="true"
+        className="ambient-glow drift-aura bottom-0 right-1/4 h-72 w-72 bg-sky-400/15"
+        style={{ animationDelay: '-11s' }}
+      />
       <div className="shell relative grid grid-cols-1 items-center gap-12 pb-16 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14 lg:pb-24 lg:pt-16">
         <Reveal className="min-w-0 overflow-visible">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">

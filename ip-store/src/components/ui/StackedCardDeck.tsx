@@ -68,8 +68,8 @@ export function StackedCardDeck({
   };
 
   return (
-    <div className={cn('select-none', className)}>
-      <div className="relative min-h-[258px] sm:min-h-[246px]">
+    <div className={cn('perspective-1200 select-none', className)}>
+      <div className="preserve-3d relative min-h-[264px] sm:min-h-[252px]">
         {items.map((item, idx) => {
           const offset = (idx - active + items.length) % items.length;
           const isFront = offset === 0;
@@ -78,12 +78,12 @@ export function StackedCardDeck({
 
           const depthTransform =
             offset === 0
-              ? 'translate3d(0, 0px, 0) scale(1)'
+              ? 'perspective(1400px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
               : offset === 1
-                ? 'translate3d(0, 14px, 0) scale(0.965)'
+                ? 'perspective(1400px) translate3d(0, 16px, -44px) rotateX(-3.5deg) scale(0.962)'
                 : offset === 2
-                  ? 'translate3d(0, 26px, 0) scale(0.93)'
-                  : 'translate3d(0, 32px, 0) scale(0.9)';
+                  ? 'perspective(1400px) translate3d(0, 30px, -84px) rotateX(-6deg) scale(0.924)'
+                  : 'perspective(1400px) translate3d(0, 38px, -110px) rotateX(-8deg) scale(0.89)';
 
           return (
             <button
@@ -98,11 +98,11 @@ export function StackedCardDeck({
                 zIndex: items.length - offset,
               }}
               className={cn(
-                'backface-hidden absolute inset-x-0 top-0 flex min-h-[222px] w-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 ease-spring sm:p-6',
+                'backface-hidden absolute inset-x-0 top-0 flex min-h-[222px] w-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-[620ms] ease-spring sm:p-6',
                 isFront
                   ? cn(
                       styles.bg,
-                      'pointer-events-auto opacity-100 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.12)] ring-1 ring-ink/5',
+                      'pointer-events-auto opacity-100 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.16)] ring-1 ring-ink/5',
                     )
                   : isVisibleBackLayer
                     ? cn(styles.backShell, 'pointer-events-none opacity-100 shadow-card')

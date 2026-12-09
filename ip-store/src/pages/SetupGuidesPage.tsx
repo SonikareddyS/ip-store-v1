@@ -148,10 +148,9 @@ export function SetupGuidesPage() {
             <p>{howItWorks.steps[3].body}</p>
           </div>
         }
-        className="bg-fintech-pricing"
         aside={
           broker ? (
-            <TiltCard maxTilt={2.8}>
+            <TiltCard maxTilt={3.2} float>
               <div className="fx-card p-5">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
                   Protocols
@@ -312,8 +311,12 @@ export function SetupGuidesPage() {
               <h3 className="h3 mt-2 text-ink">{activePreview.heading}</h3>
               <p className="body-sm mt-2.5">{activePreview.description}</p>
 
-              <TiltCard maxTilt={2.2} className="mt-5">
-                <div aria-hidden="true" className="surface-dark rounded-2xl bg-[#0B1215] p-6 text-white">
+              <TiltCard maxTilt={2.8} className="mt-5">
+                <div aria-hidden="true" className="surface-dark relative overflow-hidden rounded-2xl p-6 text-white">
+                  <div
+                    aria-hidden="true"
+                    className="flow-beam pointer-events-none absolute -top-20 left-0 h-40 w-1/2 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent blur-2xl"
+                  />
                   <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
                     <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
                       {activePreview.panelTitle} · Live Preview
@@ -416,9 +419,9 @@ export function SetupGuidesPage() {
         </Reveal>
       </section>
 
-      <section id="tools" className="bg-fintech-paper scroll-mt-[88px] py-14 sm:py-16">
+      <section id="tools" className="bg-fintech-warm scroll-mt-[88px] py-14 sm:py-16">
         <div className="shell">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="h2">{howItWorks.steps[3].title}</h2>
               <p className="body mt-3 max-w-2xl">{howItWorks.steps[3].body}</p>
@@ -435,44 +438,46 @@ export function SetupGuidesPage() {
                 { id: 'check', label: 'Check broker' },
               ]}
             />
-          </div>
+          </Reveal>
 
           <ul key={filter} className="pop-in mt-8 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visibleBrokers.map((item) => {
               const active = item.id === broker?.id;
               return (
-                <li
-                  key={item.id}
-                  id={item.id}
-                  className={cn(
-                    'group fx-card flex h-full scroll-mt-[88px] flex-col justify-between bg-white p-6',
-                    active && 'border-emerald-600/60 bg-emerald-50/40 ring-2 ring-emerald-500/30',
-                  )}
-                >
-                  <div>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="h4">{item.name}</h3>
-                      <span
-                        className={cn(
-                          'font-mono text-xs font-medium',
-                          item.protocols ? 'text-emerald-700' : 'text-slate-500',
-                        )}
-                      >
-                        {item.protocols
-                          ? item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join(' · ')
-                          : 'Check broker'}
-                      </span>
+                <li key={item.id} id={item.id} className="h-full scroll-mt-[88px]">
+                  <TiltCard maxTilt={3} className="h-full">
+                    <div
+                      className={cn(
+                        'group fx-card flex h-full flex-col justify-between p-6',
+                        active && 'border-emerald-600/60 bg-emerald-50/40 ring-2 ring-emerald-500/30',
+                      )}
+                    >
+                      <div>
+                        <div className="flex items-baseline justify-between gap-3">
+                          <h3 className="h4">{item.name}</h3>
+                          <span
+                            className={cn(
+                              'font-mono text-xs font-medium',
+                              item.protocols ? 'text-emerald-700' : 'text-slate-500',
+                            )}
+                          >
+                            {item.protocols
+                              ? item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join(' · ')
+                              : 'Check broker'}
+                          </span>
+                        </div>
+                        <p className="body-sm mt-2.5">
+                          Add the IP in your broker’s API settings, then add your login details to your code or
+                          tool.
+                        </p>
+                      </div>
+                      <div className="mt-5 border-t border-slate-100 pt-3.5">
+                        <SmartLink to={`${routes.setupGuides}/${item.id}`} className="link-underline text-[14.5px]">
+                          {`See how to register your IP with ${item.name} →`}
+                        </SmartLink>
+                      </div>
                     </div>
-                    <p className="body-sm mt-2.5">
-                      Add the IP in your broker’s API settings, then add your login details to your code or
-                      tool.
-                    </p>
-                  </div>
-                  <div className="mt-5 border-t border-slate-100 pt-3.5">
-                    <SmartLink to={`${routes.setupGuides}/${item.id}`} className="link-underline text-[14.5px]">
-                      {`See how to register your IP with ${item.name} →`}
-                    </SmartLink>
-                  </div>
+                  </TiltCard>
                 </li>
               );
             })}

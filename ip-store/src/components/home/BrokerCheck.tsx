@@ -95,7 +95,7 @@ export function BrokerCheck() {
   };
 
   return (
-    <section id="brokers" className="scroll-mt-[84px] border-b border-slate-200 bg-white py-16 sm:py-20">
+    <section id="brokers" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-20">
       <div className="shell">
         <Reveal className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-14">
           <div className="min-w-0">
@@ -103,7 +103,7 @@ export function BrokerCheck() {
             <h2 className="h2 mt-3">{brokerCheck.label}</h2>
           </div>
 
-          <div className="card min-w-0 max-w-full overflow-hidden p-5 transition-shadow duration-300 ease-smooth hover:shadow-md sm:p-6">
+          <div className="fx-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="broker-search" className="font-display text-sm font-semibold text-ink">
                 Broker lookup
@@ -271,7 +271,7 @@ export function BrokerCheck() {
           </ScrollableRail>
 
           {/* Clean horizontal Left -> Right traffic flow pipeline */}
-          <div className="mt-4 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-5 sm:p-6">
+          <div className="fx-card mt-4 p-5 sm:p-6">
             <div className="grid items-center gap-4 lg:grid-cols-[1fr_auto_1.15fr_auto_1fr]">
               {/* Stage 1: Left Origin */}
               <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 bg-white px-4 py-3.5">

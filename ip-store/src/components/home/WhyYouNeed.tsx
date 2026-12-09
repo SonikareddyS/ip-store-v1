@@ -164,9 +164,9 @@ function WhyCardVisual({ index }: { index: number }) {
 /** Section 4: the April 2026 mandate, the citation, and the three problems. */
 export function WhyYouNeed() {
   return (
-    <section id="why-you-need-one" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200 py-16 sm:py-24">
+    <section id="why-you-need-one" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
       <div className="shell">
-        <div className="min-w-0 max-w-3xl">
+        <Reveal className="min-w-0 max-w-3xl">
           <p className="eyebrow">{whyYouNeed.eyebrow}</p>
           <h2 className="mt-3 h2">
             {whyYouNeed.h2}
@@ -183,7 +183,7 @@ export function WhyYouNeed() {
               {whyYouNeed.sourceCitation}
             </a>
           </p>
-        </div>
+        </Reveal>
 
         <ScrollableRail
           className="mt-10 pb-1 md:overflow-visible"
@@ -194,7 +194,7 @@ export function WhyYouNeed() {
             {whyYouNeed.cards.map((card, index) => (
               <TiltCard
                 key={card.title}
-                maxTilt={2.5}
+                maxTilt={3.2}
                 className="h-full w-[84%] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none"
               >
                 <article className="group fx-card flex h-full flex-col justify-between p-6">

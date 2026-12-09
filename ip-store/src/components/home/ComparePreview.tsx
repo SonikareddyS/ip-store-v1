@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { comparePreview, withPlaceholder } from '@/config/siteConfig';
 import { ButtonLink } from '@/components/ui/Button';
+import { Reveal } from '@/components/ui/Reveal';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
 import { SlidingTabs } from '@/components/ui/SlidingTabs';
 import { SmartLink } from '@/components/ui/SmartLink';
@@ -13,9 +14,9 @@ export function ComparePreview() {
   const [view, setView] = useState<CompareView>('table');
 
   return (
-    <section id="compare" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200 py-16 sm:py-24">
+    <section id="compare" className="bg-fintech-mint scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
       <div className="shell">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow">{comparePreview.eyebrow}</p>
             <h2 className="mt-3 h2">{comparePreview.h2}</h2>
@@ -31,7 +32,7 @@ export function ComparePreview() {
               { id: 'cards', label: 'Visual spotlight' },
             ]}
           />
-        </div>
+        </Reveal>
 
         {view === 'table' ? (
           <div
