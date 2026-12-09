@@ -31,8 +31,8 @@ export function Header() {
       className={cn(
         'sticky top-0 z-40 border-b transition-all duration-300 ease-smooth',
         scrolled
-          ? 'border-slate-200/90 bg-white/88 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.14)] backdrop-blur-xl'
-          : 'border-slate-200/60 bg-[#EDF4F6]/80 backdrop-blur-lg',
+          ? 'border-slate-200/90 bg-white/95 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.14)] backdrop-blur-xl'
+          : 'border-slate-200/70 bg-[#EDF4F6]/90 backdrop-blur-lg',
       )}
     >
       <div className="shell flex min-h-[68px] items-center justify-between gap-6 py-2">

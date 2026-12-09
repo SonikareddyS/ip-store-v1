@@ -10,6 +10,7 @@ interface SmartLinkProps {
   /** Copy for this destination is not in the copy deck yet. */
   pending?: boolean;
   title?: string;
+  tabIndex?: number;
 }
 
 /**
@@ -35,7 +36,7 @@ function renderContent(children: ReactNode): ReactNode {
   return children;
 }
 
-export function SmartLink({ to, children, className, pending, title }: SmartLinkProps) {
+export function SmartLink({ to, children, className, pending, title, tabIndex }: SmartLinkProps) {
   if (!to || pending) {
     return (
       <span
@@ -53,7 +54,7 @@ export function SmartLink({ to, children, className, pending, title }: SmartLink
 
   if (to.startsWith('#')) {
     return (
-      <a href={to} className={linkClass}>
+      <a href={to} className={linkClass} tabIndex={tabIndex}>
         {content}
       </a>
     );
@@ -61,7 +62,7 @@ export function SmartLink({ to, children, className, pending, title }: SmartLink
 
   if (to.startsWith('http')) {
     return (
-      <a href={to} className={linkClass} target="_blank" rel="noreferrer noopener">
+      <a href={to} className={linkClass} tabIndex={tabIndex} target="_blank" rel="noreferrer noopener">
         {content}
       </a>
     );
@@ -70,14 +71,14 @@ export function SmartLink({ to, children, className, pending, title }: SmartLink
   if (to.includes('#')) {
     const [path, hash] = to.split('#');
     return (
-      <Link to={`${path}#${hash}`} className={linkClass}>
+      <Link to={`${path}#${hash}`} className={linkClass} tabIndex={tabIndex}>
         {content}
       </Link>
     );
   }
 
   return (
-    <Link to={to} className={linkClass}>
+    <Link to={to} className={linkClass} tabIndex={tabIndex}>
       {content}
     </Link>
   );

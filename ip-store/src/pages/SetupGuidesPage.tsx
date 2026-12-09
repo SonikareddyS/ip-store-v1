@@ -6,6 +6,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { Badge } from '@/components/ui/Badge';
+import { BrokerLogo } from '@/components/ui/BrokerLogo';
 import { ButtonLink } from '@/components/ui/Button';
 import { FlipCard3D, TiltCard } from '@/components/ui/Card3D';
 import { Reveal } from '@/components/ui/Reveal';
@@ -110,6 +111,7 @@ export function SetupGuidesPage() {
   const [filter, setFilter] = useState<GuideFilter>('all');
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [toolModeFlipped, setToolModeFlipped] = useState(false);
+  const [hoveredGuideId, setHoveredGuideId] = useState<string | null>(null);
 
   useDocumentMeta({
     title: broker ? `${broker.name} setup guide | IP Store` : seo.setupGuides.title,
@@ -440,48 +442,167 @@ export function SetupGuidesPage() {
             />
           </Reveal>
 
-          <ul key={filter} className="pop-in mt-8 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleBrokers.map((item) => {
-              const active = item.id === broker?.id;
-              return (
-                <li key={item.id} id={item.id} className="h-full scroll-mt-[88px]">
-                  <TiltCard maxTilt={3} className="h-full">
-                    <div
-                      className={cn(
-                        'group fx-card flex h-full flex-col justify-between p-6',
-                        active && 'border-emerald-600/60 bg-emerald-50/40 ring-2 ring-emerald-500/30',
-                      )}
-                    >
-                      <div>
-                        <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="h4">{item.name}</h3>
-                          <span
+          {visibleBrokers.length > 1 ? (
+            <div
+              key={filter}
+              className="flow-marquee pop-in mt-6 py-4"
+              aria-label="Broker setup guides"
+              onMouseLeave={() => setHoveredGuideId(null)}
+            >
+              <div className="flow-marquee-track flow-marquee-track--slow">
+                {[0, 1].map((copyIdx) => (
+                  <ul
+                    key={copyIdx}
+                    aria-hidden={copyIdx === 1 || undefined}
+                    className={cn(
+                      'flow-marquee-group',
+                      copyIdx === 1 && 'flow-marquee-duplicate',
+                    )}
+                  >
+                    {visibleBrokers.map((item) => {
+                      const active = item.id === broker?.id;
+                      const isHovered = hoveredGuideId === item.id;
+                      const hasHover = hoveredGuideId !== null;
+                      return (
+                        <li
+                          key={`${copyIdx}-${item.id}`}
+                          id={copyIdx === 0 ? item.id : undefined}
+                          onMouseEnter={() => setHoveredGuideId(item.id)}
+                          onFocus={() => setHoveredGuideId(item.id)}
+                          onBlur={() => setHoveredGuideId(null)}
+                          className={cn(
+                            'group flex w-[300px] shrink-0 scroll-mt-[88px] flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth sm:w-[335px]',
+                            isHovered
+                              ? 'z-10 -translate-y-1.5 scale-[1.03] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                              : hasHover
+                                ? 'scale-[0.97] border-slate-200/60 bg-white/60 opacity-40 grayscale-[35%] shadow-none'
+                                : active
+                                  ? 'border-emerald-500/60 bg-white/90 opacity-95 shadow-sm ring-2 ring-emerald-500/20'
+                                  : 'border-slate-200/75 bg-white/75 opacity-80 shadow-xs',
+                          )}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="flex min-w-0 items-center gap-3">
+                                <BrokerLogo
+                                  id={item.id}
+                                  size="md"
+                                  className={cn(
+                                    'transition-transform duration-300',
+                                    isHovered && 'scale-105 shadow-md',
+                                  )}
+                                />
+                                <h3
+                                  className={cn(
+                                    'truncate font-display text-[17px] font-semibold transition-colors duration-300',
+                                    isHovered ? 'text-white' : 'text-ink',
+                                  )}
+                                >
+                                  {item.name}
+                                </h3>
+                              </div>
+                              <span
+                                className={cn(
+                                  'shrink-0 font-mono text-xs font-medium transition-colors duration-300',
+                                  isHovered
+                                    ? 'text-emerald-300'
+                                    : item.protocols
+                                      ? 'text-emerald-700'
+                                      : 'text-slate-500',
+                                )}
+                              >
+                                {item.protocols
+                                  ? item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join(' · ')
+                                  : 'Check broker'}
+                              </span>
+                            </div>
+                            <p
+                              className={cn(
+                                'mt-3.5 text-[14.5px] leading-relaxed transition-colors duration-300',
+                                isHovered ? 'text-slate-300' : 'text-slate-600',
+                              )}
+                            >
+                              Add the IP in your broker’s API settings, then add your login details to your code or
+                              tool.
+                            </p>
+                          </div>
+                          <div
                             className={cn(
-                              'font-mono text-xs font-medium',
-                              item.protocols ? 'text-emerald-700' : 'text-slate-500',
+                              'mt-5 border-t pt-3.5 transition-colors duration-300',
+                              isHovered ? 'border-white/10' : 'border-slate-100',
                             )}
                           >
-                            {item.protocols
-                              ? item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join(' · ')
-                              : 'Check broker'}
-                          </span>
+                            <SmartLink
+                              to={`${routes.setupGuides}/${item.id}`}
+                              tabIndex={copyIdx === 1 ? -1 : undefined}
+                              className={cn(
+                                'inline-flex items-center gap-1.5 text-[14.5px] font-medium underline underline-offset-4 transition-colors duration-300',
+                                isHovered
+                                  ? 'text-emerald-400 decoration-emerald-400/40 hover:text-emerald-300'
+                                  : 'text-green-700 decoration-emerald-500/35 hover:text-emerald-800',
+                              )}
+                            >
+                              {`See how to register your IP with ${item.name} →`}
+                            </SmartLink>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <ul key={filter} className="pop-in mt-8 grid max-w-md grid-cols-1">
+              {visibleBrokers.map((item) => {
+                const isHovered = hoveredGuideId === item.id;
+                return (
+                  <li
+                    key={item.id}
+                    id={item.id}
+                    onMouseEnter={() => setHoveredGuideId(item.id)}
+                    onMouseLeave={() => setHoveredGuideId(null)}
+                    className={cn(
+                      'group flex flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth',
+                      isHovered
+                        ? '-translate-y-1.5 scale-[1.02] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                        : 'border-slate-200/80 bg-white/80 opacity-85 shadow-xs',
+                    )}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <BrokerLogo id={item.id} size="md" />
+                          <h3 className={cn('font-display text-[17px] font-semibold', isHovered ? 'text-white' : 'text-ink')}>
+                            {item.name}
+                          </h3>
                         </div>
-                        <p className="body-sm mt-2.5">
-                          Add the IP in your broker’s API settings, then add your login details to your code or
-                          tool.
-                        </p>
+                        <span className={cn('font-mono text-xs font-medium', isHovered ? 'text-emerald-300' : 'text-emerald-700')}>
+                          {item.protocols
+                            ? item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join(' · ')
+                            : 'Check broker'}
+                        </span>
                       </div>
-                      <div className="mt-5 border-t border-slate-100 pt-3.5">
-                        <SmartLink to={`${routes.setupGuides}/${item.id}`} className="link-underline text-[14.5px]">
-                          {`See how to register your IP with ${item.name} →`}
-                        </SmartLink>
-                      </div>
+                      <p className={cn('mt-3.5 text-[14.5px] leading-relaxed', isHovered ? 'text-slate-300' : 'text-slate-600')}>
+                        Add the IP in your broker’s API settings, then add your login details to your code or tool.
+                      </p>
                     </div>
-                  </TiltCard>
-                </li>
-              );
-            })}
-          </ul>
+                    <div className={cn('mt-5 border-t pt-3.5', isHovered ? 'border-white/10' : 'border-slate-100')}>
+                      <SmartLink
+                        to={`${routes.setupGuides}/${item.id}`}
+                        className={cn(
+                          'inline-flex items-center gap-1.5 text-[14.5px] font-medium underline underline-offset-4',
+                          isHovered ? 'text-emerald-400 decoration-emerald-400/40' : 'text-green-700 decoration-emerald-500/35',
+                        )}
+                      >
+                        {`See how to register your IP with ${item.name} →`}
+                      </SmartLink>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
 
           <p className="small mt-6">{withPlaceholder.supportHours()}</p>
         </div>

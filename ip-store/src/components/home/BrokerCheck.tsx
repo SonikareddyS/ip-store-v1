@@ -22,6 +22,7 @@ type LookupState =
 export function BrokerCheck() {
   const [query, setQuery] = useState('');
   const [flowBrokerId, setFlowBrokerId] = useState<string>(brokers[0].id);
+  const [hoveredBrokerId, setHoveredBrokerId] = useState<string | null>(null);
   const debounced = useDebouncedValue(query, 220);
   const [state, setState] = useState<LookupState>({ status: 'idle' });
   const [email, setEmail] = useState('');
@@ -231,44 +232,95 @@ export function BrokerCheck() {
             </span>
           </div>
 
-          {/* Horizontal flowable broker logo rail (hover-selectable) */}
-          <ScrollableRail className="pb-2" ariaLabel="Broker brand logos" hint="Hover or swipe logos">
-            <div className="flex flex-nowrap gap-2.5 lg:grid lg:grid-cols-7">
-              {brokers.map((broker) => {
-                const isSelected = activeFlowBroker.id === broker.id;
-                return (
-                  <button
-                    key={broker.id}
-                    type="button"
-                    onMouseEnter={() => setFlowBrokerId(broker.id)}
-                    onFocus={() => setFlowBrokerId(broker.id)}
-                    onClick={() => handleBrokerSelect(broker)}
-                    aria-pressed={isSelected}
-                    className={cn(
-                      'group flex shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 ease-spring',
-                      isSelected
-                        ? '-translate-y-0.5 border-emerald-600 bg-emerald-50/90 text-ink shadow-sm ring-2 ring-emerald-500/20'
-                        : 'border-slate-200/90 bg-white text-slate-700 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-slate-50',
-                    )}
-                  >
-                    <BrokerLogo
-                      id={broker.id}
-                      size="sm"
-                      className="transition-transform duration-200 group-hover:scale-105"
-                    />
-                    <div className="min-w-0">
-                      <span className="block truncate font-display text-[13px] font-semibold text-ink">
-                        {broker.name}
-                      </span>
-                      <span className="block font-mono text-[10.5px] text-slate-500">
-                        {broker.protocols?.includes('ipv6') ? 'IPv4 · IPv6' : 'IPv4'}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
+          {/* Seamless leftward-flowing broker logo marquee (hover -> dark obsidian, else -> dull) */}
+          <div
+            className="flow-marquee py-3"
+            aria-label="Broker brand logos"
+            onMouseLeave={() => setHoveredBrokerId(null)}
+          >
+            <div className="flow-marquee-track">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={copyIdx}
+                  aria-hidden={copyIdx === 1 || undefined}
+                  className={cn(
+                    'flow-marquee-group',
+                    copyIdx === 1 && 'flow-marquee-duplicate',
+                  )}
+                >
+                  {brokers.map((broker) => {
+                    const isHovered = hoveredBrokerId === broker.id;
+                    const isSelected = activeFlowBroker.id === broker.id;
+                    const hasHover = hoveredBrokerId !== null;
+                    return (
+                      <button
+                        key={`${copyIdx}-${broker.id}`}
+                        type="button"
+                        tabIndex={copyIdx === 1 ? -1 : undefined}
+                        onMouseEnter={() => {
+                          setHoveredBrokerId(broker.id);
+                          setFlowBrokerId(broker.id);
+                        }}
+                        onFocus={() => {
+                          setHoveredBrokerId(broker.id);
+                          setFlowBrokerId(broker.id);
+                        }}
+                        onBlur={() => setHoveredBrokerId(null)}
+                        onClick={() => handleBrokerSelect(broker)}
+                        aria-pressed={copyIdx === 0 ? isSelected : undefined}
+                        className={cn(
+                          'group flex w-[184px] shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-xl border px-4 py-3 text-left transition-all duration-300 ease-smooth',
+                          isHovered
+                            ? 'z-10 -translate-y-1.5 scale-[1.04] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_18px_36px_-14px_rgba(7,13,22,0.68)]'
+                            : hasHover
+                              ? 'scale-[0.97] border-slate-200/70 bg-white/60 text-slate-500 opacity-40 grayscale-[35%] shadow-none'
+                              : isSelected
+                                ? 'border-slate-300 bg-white/85 text-slate-700 opacity-90 shadow-xs'
+                                : 'border-slate-200/75 bg-white/75 text-slate-600 opacity-80 shadow-none',
+                        )}
+                      >
+                        <BrokerLogo
+                          id={broker.id}
+                          size="sm"
+                          className={cn(
+                            'transition-transform duration-300',
+                            isHovered && 'scale-110 shadow-md',
+                          )}
+                        />
+                        <div className="min-w-0">
+                          <span
+                            className={cn(
+                              'block truncate font-display text-[13.5px] font-semibold transition-colors duration-300',
+                              isHovered ? 'text-white' : 'text-ink',
+                            )}
+                          >
+                            {broker.name}
+                          </span>
+                          <span
+                            className={cn(
+                              'mt-0.5 flex items-center gap-1.5 font-mono text-[10.5px] transition-colors duration-300',
+                              isHovered ? 'text-emerald-300' : 'text-slate-500',
+                            )}
+                          >
+                            {isSelected ? (
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  'h-1.5 w-1.5 rounded-full',
+                                  isHovered ? 'bg-emerald-400' : 'bg-emerald-600',
+                                )}
+                              />
+                            ) : null}
+                            <span>{broker.protocols?.includes('ipv6') ? 'IPv4 · IPv6' : 'IPv4'}</span>
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
-          </ScrollableRail>
+          </div>
 
           {/* Clean horizontal Left -> Right traffic flow pipeline */}
           <div className="fx-card mt-4 p-5 sm:p-6">

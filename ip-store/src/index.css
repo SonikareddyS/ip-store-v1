@@ -533,6 +533,46 @@
     }
   }
 
+  /* Seamless leftward-flowing marquee stream (pauses smoothly on hover/focus). */
+  .flow-marquee {
+    position: relative;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  .flow-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 34s linear infinite;
+    will-change: transform;
+  }
+
+  .flow-marquee-track--slow {
+    animation-duration: 42s;
+  }
+
+  .flow-marquee:hover .flow-marquee-track,
+  .flow-marquee:focus-within .flow-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .flow-marquee-group {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  @keyframes marquee-left {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
   .route-enter {
     animation: route-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
     will-change: opacity, transform;
@@ -687,6 +727,17 @@
   .flow-beam,
   .packet-flow {
     animation: none !important;
+  }
+  .flow-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .flow-marquee-track {
+    animation: none !important;
+  }
+  .flow-marquee-duplicate {
+    display: none !important;
   }
   .pop-in > * {
     animation: none !important;

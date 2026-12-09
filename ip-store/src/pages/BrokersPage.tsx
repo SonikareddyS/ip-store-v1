@@ -61,6 +61,7 @@ export function BrokersPage() {
   useDocumentMeta({ title: seo.brokers.title, description: seo.home.description });
   const [filter, setFilter] = useState<ProtocolFilter>('all');
   const [routeMode, setRouteMode] = useState<RouteSimMode>('ipv4');
+  const [hoveredDirectoryId, setHoveredDirectoryId] = useState<string | null>(null);
 
   const activeRoute = routeModes.find((m) => m.id === routeMode) ?? routeModes[0];
 
@@ -316,58 +317,186 @@ export function BrokersPage() {
             />
           </Reveal>
 
-          <ul key={filter} className="pop-in mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredBrokers.map((broker) => (
-                <li key={broker.id} className="h-full">
-                  <TiltCard maxTilt={3} className="h-full">
+          {filteredBrokers.length > 1 ? (
+            <div
+              key={filter}
+              className="flow-marquee pop-in mt-6 py-4"
+              aria-label="Supported brokers directory"
+              onMouseLeave={() => setHoveredDirectoryId(null)}
+            >
+              <div className="flow-marquee-track flow-marquee-track--slow">
+                {[0, 1].map((copyIdx) => (
+                  <ul
+                    key={copyIdx}
+                    aria-hidden={copyIdx === 1 || undefined}
+                    className={cn(
+                      'flow-marquee-group',
+                      copyIdx === 1 && 'flow-marquee-duplicate',
+                    )}
+                  >
+                    {filteredBrokers.map((broker) => {
+                      const isHovered = hoveredDirectoryId === broker.id;
+                      const hasHover = hoveredDirectoryId !== null;
+                      return (
+                        <li key={`${copyIdx}-${broker.id}`} className="w-[300px] shrink-0 sm:w-[335px]">
+                          <Link
+                            to={`${routes.brokers}/${broker.id}`}
+                            tabIndex={copyIdx === 1 ? -1 : undefined}
+                            onMouseEnter={() => setHoveredDirectoryId(broker.id)}
+                            onFocus={() => setHoveredDirectoryId(broker.id)}
+                            onBlur={() => setHoveredDirectoryId(null)}
+                            className={cn(
+                              'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth',
+                              isHovered
+                                ? 'z-10 -translate-y-1.5 scale-[1.03] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                                : hasHover
+                                  ? 'scale-[0.97] border-slate-200/60 bg-white/60 opacity-40 grayscale-[35%] shadow-none'
+                                  : 'border-slate-200/75 bg-white/75 opacity-80 shadow-xs',
+                            )}
+                          >
+                            <div>
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="flex min-w-0 items-center gap-3">
+                                  <BrokerLogo
+                                    id={broker.id}
+                                    size="md"
+                                    className={cn(
+                                      'transition-transform duration-300',
+                                      isHovered && 'scale-105 shadow-md',
+                                    )}
+                                  />
+                                  <span
+                                    className={cn(
+                                      'truncate font-display text-[16px] font-semibold transition-colors duration-300',
+                                      isHovered ? 'text-white' : 'text-ink',
+                                    )}
+                                  >
+                                    {broker.name}
+                                  </span>
+                                </div>
+                                <span className="flex shrink-0 items-center gap-1.5">
+                                  {broker.protocols ? (
+                                    broker.protocols.map((p) => (
+                                      <Badge
+                                        key={p}
+                                        tone={p === 'ipv6' ? 'mint' : 'neutral'}
+                                        className={cn(
+                                          isHovered && 'border-emerald-400/35 bg-emerald-500/20 text-emerald-200',
+                                        )}
+                                      >
+                                        {p === 'ipv4' ? 'IPv4' : 'IPv6'}
+                                      </Badge>
+                                    ))
+                                  ) : (
+                                    <Badge
+                                      tone="neutral"
+                                      className={cn(isHovered && 'border-white/20 bg-white/10 text-slate-200')}
+                                    >
+                                      Check broker
+                                    </Badge>
+                                  )}
+                                </span>
+                              </div>
+
+                              <p
+                                className={cn(
+                                  'mt-4 text-[13.5px] leading-relaxed transition-colors duration-300',
+                                  isHovered ? 'text-slate-300' : 'text-slate-600',
+                                )}
+                              >
+                                {broker.protocols?.includes('ipv6')
+                                  ? 'Supports dedicated IPv4 and IPv6 static IPs for API order whitelisting.'
+                                  : 'Dedicated IPv4 static IP with step-by-step API whitelist setup guide.'}
+                              </p>
+                            </div>
+
+                            <div
+                              className={cn(
+                                'mt-5 flex items-center justify-between border-t pt-3.5 text-xs transition-colors duration-300',
+                                isHovered ? 'border-white/10' : 'border-slate-100',
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  'font-medium transition-colors duration-300',
+                                  isHovered ? 'text-emerald-300' : 'text-slate-500',
+                                )}
+                              >
+                                View {broker.name} setup guide
+                              </span>
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  'font-mono font-semibold transition-all duration-300 ease-smooth',
+                                  isHovered ? 'translate-x-1 text-emerald-400' : 'text-slate-400',
+                                )}
+                              >
+                                →
+                              </span>
+                            </div>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <ul key={filter} className="pop-in mt-6 grid max-w-md grid-cols-1">
+              {filteredBrokers.map((broker) => {
+                const isHovered = hoveredDirectoryId === broker.id;
+                return (
+                  <li key={broker.id}>
                     <Link
                       to={`${routes.brokers}/${broker.id}`}
-                      className="group fx-card flex h-full flex-col justify-between p-6"
+                      onMouseEnter={() => setHoveredDirectoryId(broker.id)}
+                      onMouseLeave={() => setHoveredDirectoryId(null)}
+                      className={cn(
+                        'group flex h-full flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-300 ease-smooth',
+                        isHovered
+                          ? '-translate-y-1.5 scale-[1.02] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_24px_48px_-16px_rgba(7,13,22,0.68)]'
+                          : 'border-slate-200/80 bg-white/80 opacity-85 shadow-xs',
+                      )}
                     >
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <BrokerLogo id={broker.id} size="md" />
-                          <span className="truncate font-display text-[16px] font-semibold text-ink">
-                            {broker.name}
-                          </span>
-                        </div>
-                        <span className="flex shrink-0 items-center gap-1.5">
-                          {broker.protocols ? (
-                            broker.protocols.map((p) => (
-                              <Badge key={p} tone={p === 'ipv6' ? 'mint' : 'neutral'}>
+                      <div>
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <BrokerLogo id={broker.id} size="md" />
+                            <span className={cn('truncate font-display text-[16px] font-semibold', isHovered ? 'text-white' : 'text-ink')}>
+                              {broker.name}
+                            </span>
+                          </div>
+                          <span className="flex shrink-0 items-center gap-1.5">
+                            {broker.protocols?.map((p) => (
+                              <Badge
+                                key={p}
+                                tone={p === 'ipv6' ? 'mint' : 'neutral'}
+                                className={cn(isHovered && 'border-emerald-400/35 bg-emerald-500/20 text-emerald-200')}
+                              >
                                 {p === 'ipv4' ? 'IPv4' : 'IPv6'}
                               </Badge>
-                            ))
-                          ) : (
-                            <Badge tone="neutral">Check broker</Badge>
-                          )}
+                            ))}
+                          </span>
+                        </div>
+                        <p className={cn('mt-4 text-[13.5px] leading-relaxed', isHovered ? 'text-slate-300' : 'text-slate-600')}>
+                          Supports dedicated IPv4 and IPv6 static IPs for API order whitelisting.
+                        </p>
+                      </div>
+                      <div className={cn('mt-5 flex items-center justify-between border-t pt-3.5 text-xs', isHovered ? 'border-white/10' : 'border-slate-100')}>
+                        <span className={cn('font-medium', isHovered ? 'text-emerald-300' : 'text-slate-500')}>
+                          View {broker.name} setup guide
+                        </span>
+                        <span aria-hidden="true" className={cn('font-mono font-semibold', isHovered ? 'text-emerald-400' : 'text-slate-400')}>
+                          →
                         </span>
                       </div>
-
-                      <p className="mt-4 text-[13.5px] leading-relaxed text-slate-600">
-                        {broker.protocols?.includes('ipv6')
-                          ? 'Supports dedicated IPv4 and IPv6 static IPs for API order whitelisting.'
-                          : 'Dedicated IPv4 static IP with step-by-step API whitelist setup guide.'}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs">
-                      <span className="font-medium text-slate-500">
-                        View {broker.name} setup guide
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="font-mono font-semibold text-slate-400 transition-transform duration-200 ease-smooth group-hover:translate-x-1 group-hover:text-emerald-700"
-                      >
-                        →
-                      </span>
-                    </div>
                     </Link>
-                  </TiltCard>
-                </li>
-            ))}
-          </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
       </section>
 
