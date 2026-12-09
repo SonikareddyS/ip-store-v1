@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { FloatingHomeButton } from '@/components/layout/FloatingHomeButton';
 
 /** Scrolls to top on navigation, or to the anchor when the URL carries one. */
 function ScrollManager() {
@@ -40,6 +41,7 @@ export function Layout() {
           <Outlet />
         </div>
       </main>
+      <FloatingHomeButton />
       <Footer />
       <ScrollManager />
     </div>

@@ -222,7 +222,7 @@ export function GetIpPage() {
   };
 
   return (
-    <section className="bg-paper py-12 sm:py-16">
+    <section className="bg-fintech-paper py-12 sm:py-16">
       <div className="shell">
         <div className="w-full max-w-[920px]">
           <h1 className="h1">{checkoutCopy.h1}</h1>
@@ -234,7 +234,7 @@ export function GetIpPage() {
 
           <div className="card mt-6 p-5 sm:p-7">
             {step === 1 ? (
-              <div>
+              <div className="fade-in">
                 <h2 className="h3">{checkoutCopy.auth.title}</h2>
                 <p className="mt-1.5 small">{checkoutCopy.auth.body}</p>
 
@@ -273,7 +273,7 @@ export function GetIpPage() {
             ) : null}
 
             {step === 2 ? (
-              <div>
+              <div className="fade-in">
                 <h2 className="h3">{checkoutCopy.config.title}</h2>
 
                 <div className="mt-5">
@@ -351,10 +351,10 @@ export function GetIpPage() {
                             onClick={() => toggleExtraBroker(broker.id)}
                             aria-pressed={active}
                             className={cn(
-                              'rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ease-smooth',
+                              'rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ease-smooth active:scale-[0.98]',
                               active
-                                ? 'border-green-700/30 bg-mint text-green-700'
-                                : 'border-line bg-white text-slate-700 hover:border-ink/25',
+                                ? 'border-emerald-600/40 bg-emerald-50 text-emerald-800'
+                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300',
                             )}
                           >
                             {active ? '✓ ' : '+ '}
@@ -423,7 +423,7 @@ export function GetIpPage() {
             ) : null}
 
             {step === 3 ? (
-              <div>
+              <div className="fade-in">
                 <h2 className="h3">{checkoutCopy.payment.title}</h2>
 
                 <div className="mt-5 rounded-xl border border-line bg-paper/50 p-4">
@@ -502,11 +502,11 @@ export function GetIpPage() {
             ) : null}
 
             {step === 4 && order ? (
-              <div>
+              <div className="fade-in">
                 <h2 className="h3">{checkoutCopy.reveal.title}</h2>
                 <p className="mt-1.5 small">{checkoutCopy.reveal.body}</p>
 
-                <div className="mt-5 overflow-hidden rounded-xl border border-navy-600 bg-navy p-5 text-white">
+                <div className="surface-dark mt-5 overflow-hidden rounded-xl p-5 text-white">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/75">

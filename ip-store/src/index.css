@@ -24,18 +24,17 @@
     -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 84px;
     max-width: 100%;
     overflow-x: hidden;
     overflow-x: clip;
   }
 
   body {
-    @apply bg-paper text-slate-700 antialiased;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-feature-settings: 'cv05' 1, 'ss01' 1;
+    @apply bg-[#F8FAFC] text-slate-700 antialiased;
+    font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
     max-width: 100%;
     overflow-x: hidden;
@@ -43,20 +42,20 @@
   }
 
   ::selection {
-    @apply bg-mint-300 text-ink;
+    @apply bg-mint-200 text-ink;
   }
 
   :focus-visible {
     outline: 2px solid theme('colors.green.DEFAULT');
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-semibold text-ink;
+    @apply font-display font-semibold text-ink;
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: balance;
@@ -74,7 +73,7 @@
 
   section[id],
   [id^='why-'] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 84px;
   }
 }
 
@@ -86,33 +85,33 @@
   /* ---------------- type roles ---------------- */
 
   .h1 {
-    @apply font-bold leading-[1.1] tracking-tight text-slate-900;
-    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.375rem);
+    @apply font-display font-bold leading-[1.06] tracking-[-0.03em] text-ink;
+    font-size: clamp(2.35rem, 1.45rem + 3vw, 3.65rem);
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: balance;
   }
 
   .h2 {
-    @apply font-bold leading-tight tracking-tight text-slate-900;
-    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+    @apply font-display font-bold leading-[1.15] tracking-[-0.025em] text-ink;
+    font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: balance;
   }
 
   .h3 {
-    @apply text-lg font-semibold leading-snug text-slate-900 sm:text-xl;
+    @apply font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[20px];
     overflow-wrap: break-word;
     word-wrap: break-word;
   }
 
   .h4 {
-    @apply text-lg font-semibold leading-snug text-slate-900 sm:text-[19px];
+    @apply font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink sm:text-[18px];
   }
 
   .eyebrow {
-    @apply text-[12.5px] font-semibold uppercase tracking-[0.08em] text-green-700 sm:text-[13px];
+    @apply font-display text-[12px] font-semibold uppercase tracking-[0.1em] text-green-700;
   }
 
   /* Bold label, as the copy deck marks them ("Label:", "Sub:", "Small print:"). */
@@ -121,29 +120,31 @@
   }
 
   .body-lg {
-    @apply text-base leading-relaxed text-slate-700 sm:text-[17px];
+    @apply text-base leading-[1.65] text-slate-600 sm:text-[17px];
   }
 
   .body {
-    @apply text-base leading-relaxed text-slate-700;
+    @apply text-[15.5px] leading-[1.65] text-slate-600;
   }
 
   .body-sm {
-    @apply text-base leading-relaxed text-slate-700;
+    @apply text-[15px] leading-[1.6] text-slate-600;
   }
 
   .small {
-    @apply text-sm leading-relaxed text-slate-600;
+    @apply text-sm leading-relaxed text-slate-500;
   }
 
   .footnote {
-    @apply text-sm leading-relaxed text-slate-600;
+    @apply text-[13px] leading-relaxed text-slate-500;
   }
 
   /* ---------------- surfaces ---------------- */
 
   .card {
-    @apply max-w-full rounded-2xl border border-line bg-white text-left shadow-card transition-all duration-200 ease-out;
+    @apply max-w-full rounded-2xl bg-white text-left transition-all duration-200 ease-out;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
   }
 
   .num {
@@ -151,11 +152,11 @@
   }
 
   .link-underline {
-    @apply inline-flex max-w-full flex-wrap items-center gap-1.5 font-medium text-green-700 underline decoration-green-300 decoration-1 underline-offset-4 transition-all duration-200 ease-out hover:text-green-700 hover:decoration-green-700;
+    @apply inline-flex max-w-full flex-wrap items-center gap-1.5 font-medium text-green-700 underline decoration-emerald-500/35 decoration-1 underline-offset-4 transition-colors duration-150 ease-smooth hover:text-emerald-800 hover:decoration-emerald-700;
   }
 
   .nav-link {
-    @apply rounded-md px-2.5 py-1.5 text-[15px] font-medium text-slate-800 transition-all duration-200 ease-out hover:bg-ink/5 hover:text-slate-900;
+    @apply whitespace-nowrap shrink-0 rounded-md px-2.5 py-1.5 text-[14px] font-medium text-slate-600 transition-colors duration-150 ease-smooth hover:text-ink;
   }
 
   .table-wrap,
@@ -167,19 +168,19 @@
   }
 
   .doc-table {
-    @apply w-full min-w-[720px] border-collapse text-left text-base leading-relaxed;
+    @apply w-full min-w-[720px] border-collapse text-left text-[15px] leading-relaxed;
   }
 
   .doc-table thead th {
-    @apply border-b border-ink/15 bg-paper/70 px-4 py-3.5 align-bottom text-sm font-semibold uppercase tracking-[0.06em] text-slate-700;
+    @apply border-b border-slate-200 bg-slate-50/90 px-4 py-3.5 align-bottom text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500;
   }
 
   .doc-table tbody th {
-    @apply border-b border-line px-4 py-4 align-top text-sm font-semibold text-slate-900 sm:text-[15px];
+    @apply border-b border-slate-200/80 px-4 py-4 align-top text-sm font-semibold text-ink sm:text-[15px];
   }
 
   .doc-table tbody td {
-    @apply border-b border-line px-4 py-4 align-top text-sm text-slate-700 sm:text-base;
+    @apply border-b border-slate-200/80 px-4 py-4 align-top text-sm text-slate-600 sm:text-[15px];
   }
 
   .doc-table tbody tr:last-child th,
@@ -188,93 +189,97 @@
   }
 
   .doc-table tbody tr {
-    @apply transition-colors duration-200 ease-out hover:bg-mint/40;
+    @apply transition-colors duration-150 ease-smooth hover:bg-slate-50/80;
   }
 
-  /* ---------------- fintech surfaces ----------------
-   * Layered light gradients: cool indigo #EEF4FF, mint #EBFBF5, off-white
-   * #F8FAFC alternating with #FFFFFF. Dark product surfaces run
-   * #0B1324 -> #0F2429. Text on light: #0F172A / #334155; on dark: #FFFFFF / #E2E8F0.
-   */
+  /* ---------------- fintech architectural & layered surfaces ---------------- */
   .bg-fintech-hero {
-    background-color: #f8fafc;
+    background-color: #ffffff;
     background-image:
-      radial-gradient(60% 55% at 8% 12%, rgba(235, 251, 245, 0.95) 0%, rgba(235, 251, 245, 0) 70%),
-      radial-gradient(55% 60% at 92% 8%, rgba(238, 244, 255, 1) 0%, rgba(238, 244, 255, 0) 70%),
-      linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(16, 185, 129, 0.06), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 88% 0%, rgba(14, 165, 233, 0.045), transparent 65%);
     color: #334155;
   }
 
-  .bg-fintech-indigo {
-    background-color: #eef4ff;
+  .bg-fintech-grid-dark {
     background-image:
-      radial-gradient(50% 60% at 100% 0%, rgba(235, 251, 245, 0.7) 0%, rgba(235, 251, 245, 0) 70%),
-      linear-gradient(180deg, #eef4ff 0%, #f8fafc 100%);
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bg-fintech-indigo {
+    background-color: #f8fafc;
     color: #334155;
   }
 
   .bg-fintech-mint {
-    background-color: #ebfbf5;
-    background-image:
-      radial-gradient(55% 55% at 0% 100%, rgba(238, 244, 255, 0.9) 0%, rgba(238, 244, 255, 0) 70%),
-      linear-gradient(180deg, #ebfbf5 0%, #ffffff 100%);
+    background-color: #ffffff;
+    color: #334155;
+  }
+
+  .bg-fintech-warm {
+    background-color: #f8fafc;
+    color: #334155;
+  }
+
+  .bg-fintech-pricing {
+    background-color: #ffffff;
+    background-image: radial-gradient(ellipse 75% 40% at 50% 0%, rgba(241, 245, 249, 0.85), transparent 70%);
     color: #334155;
   }
 
   .bg-fintech-paper {
-    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    background-color: #f8fafc;
     color: #334155;
   }
 
   .surface-dark {
     position: relative;
     isolation: isolate;
-    background-color: #0b1324;
+    background-color: #0b1215;
     background-image:
-      radial-gradient(55% 70% at 100% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 70%),
-      radial-gradient(45% 60% at 0% 100%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 70%),
-      linear-gradient(135deg, #0b1324 0%, #0d1b2a 55%, #0f2429 100%);
-    border: 1px solid rgba(226, 232, 240, 0.12);
+      radial-gradient(65% 70% at 100% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 70%),
+      radial-gradient(55% 60% at 0% 100%, rgba(56, 189, 248, 0.09) 0%, rgba(56, 189, 248, 0) 70%),
+      linear-gradient(135deg, #0b1215 0%, #0d1c26 54%, #0d2b26 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 20px 50px -24px rgba(11, 18, 21, 0.65);
     color: #e2e8f0;
   }
 
-  /* Hairline-bordered card with smooth surface + lift transitions. */
+  /* High-craft fintech bento card with crisp elevation & smooth 200ms hover. */
   .fx-card {
     @apply max-w-full rounded-2xl bg-white text-left;
-    border: 1px solid #e2e8f0;
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 12px 32px -22px rgba(15, 23, 42, 0.28);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
     transition:
-      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 220ms ease,
-      background-color 220ms ease,
-      opacity 260ms ease;
+      transform 200ms ease-out,
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out;
   }
 
   .fx-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(16, 185, 129, 0.45);
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.05),
-      0 22px 44px -26px rgba(15, 23, 42, 0.38);
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.1);
   }
 
   .fx-card-dark {
-    @apply max-w-full rounded-2xl text-left;
-    border: 1px solid rgba(226, 232, 240, 0.14);
-    background: rgba(255, 255, 255, 0.04);
+    @apply max-w-full rounded-xl text-left;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.035);
     transition:
-      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 220ms ease,
-      background-color 220ms ease;
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .fx-card-dark:hover {
-    transform: translateY(-2px);
-    border-color: rgba(110, 231, 183, 0.45);
-    background: rgba(255, 255, 255, 0.07);
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(255, 255, 255, 0.06);
   }
 
   /* Soft radial ambient glow, clipped by its (overflow-hidden) parent. */
@@ -282,8 +287,8 @@
     pointer-events: none;
     position: absolute;
     border-radius: 9999px;
-    filter: blur(60px);
-    opacity: 0.9;
+    filter: blur(64px);
+    opacity: 0.45;
   }
 
   /* Designated horizontal strip: scrolls inside itself, never the page. */
@@ -308,51 +313,85 @@
     background-size: 22px 22px;
   }
 
-  /* Scroll reveal: elements start hidden only when JS marks them. */
+  /* Scroll reveal: compositor-only pop/slide transitions across sections and grids. */
   .reveal {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translate3d(0, 16px, 0) scale(0.985);
     transition:
-      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
   }
 
   .reveal.is-visible {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   .reveal-stagger > * {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 14px, 0) scale(0.965);
     transition:
-      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 380ms cubic-bezier(0.34, 1.36, 0.64, 1);
   }
 
   .reveal.is-visible.reveal-stagger > * {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   .reveal.is-visible.reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(2) { transition-delay: 65ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(3) { transition-delay: 130ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(4) { transition-delay: 195ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(2) { transition-delay: 60ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(3) { transition-delay: 120ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(4) { transition-delay: 180ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(5) { transition-delay: 240ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(6) { transition-delay: 300ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(7) { transition-delay: 360ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(8) { transition-delay: 420ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(9) { transition-delay: 480ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(10) { transition-delay: 540ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(11) { transition-delay: 600ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(12) { transition-delay: 660ms; }
+
+  .pop-in > * {
+    animation: pop-up-card 360ms cubic-bezier(0.34, 1.36, 0.64, 1) both;
+  }
+
+  .pop-in > *:nth-child(1) { animation-delay: 0ms; }
+  .pop-in > *:nth-child(2) { animation-delay: 60ms; }
+  .pop-in > *:nth-child(3) { animation-delay: 120ms; }
+  .pop-in > *:nth-child(4) { animation-delay: 180ms; }
+  .pop-in > *:nth-child(5) { animation-delay: 240ms; }
+  .pop-in > *:nth-child(6) { animation-delay: 300ms; }
+  .pop-in > *:nth-child(7) { animation-delay: 360ms; }
+  .pop-in > *:nth-child(8) { animation-delay: 420ms; }
+  .pop-in > *:nth-child(9) { animation-delay: 480ms; }
+  .pop-in > *:nth-child(10) { animation-delay: 540ms; }
+
+  @keyframes pop-up-card {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
 
   .fade-in {
-    animation: fade-slide-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fade-slide-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   @keyframes fade-slide-in {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translate3d(0, 8px, 0);
     }
     to {
       opacity: 1;
-      transform: none;
+      transform: translate3d(0, 0, 0);
     }
   }
 
@@ -371,46 +410,21 @@
     }
   }
 
-  /* Subtle drifting ambient glow behind focal product frames. */
+  /* Slow, calm drifting ambient glow behind focal product frames (24s). */
   .drift-aura {
-    animation: drift-aura 12s ease-in-out infinite alternate;
+    animation: drift-aura 24s ease-in-out infinite alternate;
     will-change: transform;
   }
 
   @keyframes drift-aura {
     0% {
-      transform: translate3d(-8px, -4px, 0) scale(1);
+      transform: translate3d(-10px, -6px, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(8px, 4px, 0) scale(1.03);
     }
     100% {
-      transform: translate3d(10px, 6px, 0) scale(1.06);
-    }
-  }
-
-  /* Pause-on-hover horizontal marquee with soft side edge fade. */
-  .marquee-mask {
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee-scroll 28s linear infinite;
-    will-change: transform;
-  }
-
-  .marquee-mask:hover .marquee-track,
-  .marquee-mask:focus-within .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes marquee-scroll {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
+      transform: translate3d(12px, -4px, 0) scale(1.05);
     }
   }
 
@@ -430,36 +444,107 @@
   }
 
   .route-enter {
-    animation: route-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: route-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: opacity, transform;
   }
 
   @keyframes route-in {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translate3d(0, 10px, 0);
     }
     to {
       opacity: 1;
-      transform: none;
+      transform: translate3d(0, 0, 0);
     }
   }
 
-  .accordion-panel {
+  .accordion-panel,
+  .morph-expand {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
     transition:
-      grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .accordion-panel[data-open='true'] {
+  .accordion-panel[data-open='true'],
+  .morph-expand[data-open='true'] {
     grid-template-rows: 1fr;
     opacity: 1;
   }
 
-  .accordion-panel > div {
+  .accordion-panel > div,
+  .morph-expand > div {
     overflow: hidden;
+  }
+
+  /* ---------------- 3D tilt & Y-axis flip primitives ---------------- */
+  .perspective-1200 {
+    perspective: 1600px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .flip-card-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .flip-card-inner > * {
+    grid-area: 1 / 1;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .flip-card-inner[data-flipped='true'] {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front {
+    transform: rotateY(0deg);
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+
+  .depth-layer-1 {
+    transform: translateZ(14px);
+  }
+
+  .depth-layer-2 {
+    transform: translateZ(26px);
+  }
+
+  .tilt-surface {
+    transform-style: preserve-3d;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .float-subtle {
+    animation: float-subtle 7s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes float-subtle {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(0, -6px, 0);
+    }
   }
 }
 
@@ -504,9 +589,17 @@
   .fx-card-dark:hover {
     transform: none;
   }
+  .tilt-surface {
+    transform: none !important;
+  }
   .drift-aura,
-  .marquee-track,
+  .float-subtle,
   .packet-flow {
     animation: none !important;
+  }
+  .pop-in > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

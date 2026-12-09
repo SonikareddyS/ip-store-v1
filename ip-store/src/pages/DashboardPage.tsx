@@ -276,7 +276,7 @@ export function DashboardPage() {
 
   if (status === 'loading') {
     return (
-      <section className="bg-paper py-16">
+      <section className="bg-fintech-paper py-16">
         <div className="shell">
           <div className="h-8 w-56 animate-pulse rounded bg-ink/10" />
           <div className="mt-6 h-40 animate-pulse rounded-xl bg-ink/5" />
@@ -287,7 +287,7 @@ export function DashboardPage() {
 
   if (status === 'anonymous') {
     return (
-      <section className="bg-paper py-16 sm:py-20">
+      <section className="bg-fintech-paper py-16 sm:py-20">
         <div className="shell">
           <h1 className="h1">{dashboardCopy.h1}</h1>
           <p className="body mt-3 max-w-2xl">{dashboardCopy.intro}</p>
@@ -300,7 +300,7 @@ export function DashboardPage() {
   }
 
   return (
-    <section className="bg-paper py-12 sm:py-16">
+    <section className="bg-fintech-paper py-12 sm:py-16">
       <div className="shell">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>

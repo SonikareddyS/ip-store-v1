@@ -6,6 +6,9 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ButtonLink } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { TiltCard } from '@/components/ui/Card3D';
+import { Reveal } from '@/components/ui/Reveal';
+import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 /**
@@ -41,38 +44,49 @@ export function BrokerDetailPage() {
             <p className="small">{brokerCheck.label}</p>
           </div>
         }
+        className="bg-fintech-pricing"
         aside={
-          <div className="rounded-xl border border-line bg-white p-5 shadow-card transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md">
-            <p className="label">Protocols</p>
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {broker.protocols ? (
-                broker.protocols.map((protocol) => (
-                  <Badge key={protocol} tone="mint">
-                    {protocol === 'ipv4' ? 'IPv4' : 'IPv6'}
-                  </Badge>
-                ))
-              ) : (
-                <Badge tone="neutral">Check with your broker</Badge>
-              )}
+          <TiltCard maxTilt={2.8}>
+            <div className="fx-card p-5">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
+                Protocols
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {broker.protocols ? (
+                  broker.protocols.map((protocol) => (
+                    <Badge key={protocol} tone="mint">
+                      {protocol === 'ipv4' ? 'IPv4' : 'IPv6'}
+                    </Badge>
+                  ))
+                ) : (
+                  <Badge tone="neutral">Check with your broker</Badge>
+                )}
+              </div>
+              <ButtonLink to={`${routes.getIp}/${broker.protocols?.includes('ipv6') ? 'ipv6' : 'ipv4'}`} full className="mt-5">
+                Get your static IP
+              </ButtonLink>
             </div>
-            <ButtonLink to={`${routes.getIp}/${broker.protocols?.includes('ipv6') ? 'ipv6' : 'ipv4'}`} full className="mt-4">
-              Get your static IP
-            </ButtonLink>
-          </div>
+          </TiltCard>
         }
       />
 
-      <section className="border-b border-line bg-white py-14 sm:py-16">
+      <section className="bg-fintech-mint border-b border-slate-200 py-8 sm:py-10">
+        <div className="shell">
+          <RoutingDiagram variant="light" />
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
         <div className="shell grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
           <div className="min-w-0">
             <h2 className="h2">{howItWorks.steps[3].title}</h2>
             <p className="body mt-3">{howItWorks.steps[3].body}</p>
 
-            <ol className="mt-6 space-y-3">
+            <Reveal as="ol" className="reveal-stagger mt-6 space-y-3">
               {howItWorks.steps.map((step, index) => (
-                <li key={step.title} className="flex gap-3.5">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-green-700/25 bg-mint text-sm font-semibold text-green-700">
-                    {index + 1}
+                <li key={step.title} className="group fx-card flex gap-3.5 p-4">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
+                    {String(index + 1).padStart(2, '0')}
                   </span>
                   <div>
                     <p className="h4">{step.title}</p>
@@ -80,9 +94,9 @@ export function BrokerDetailPage() {
                   </div>
                 </li>
               ))}
-            </ol>
+            </Reveal>
 
-            <p className="body-sm mt-6">
+            <p className="body-sm mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
               {pickSetup.personas[0].title}: {pickSetup.personas[0].body}
             </p>
           </div>
@@ -100,7 +114,7 @@ export function BrokerDetailPage() {
               </ButtonLink>
               <ButtonLink to={routes.brokers} variant="ghost" className="group">
                 <span>All brokers</span>
-                <span aria-hidden="true" className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1">
+                <span aria-hidden="true" className="inline-block transition-transform duration-200 ease-smooth group-hover:translate-x-1">
                   →
                 </span>
               </ButtonLink>
@@ -109,19 +123,24 @@ export function BrokerDetailPage() {
         </div>
       </section>
 
-      <section className="bg-paper py-12">
+      <section className="bg-fintech-paper py-12">
         <div className="shell">
-          <p className="label">Brokers</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
+          <p className="eyebrow">Other supported brokers</p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
             {brokers
               .filter((item) => item.id !== broker.id)
               .map((item) => (
                 <li key={item.id}>
                   <Link
                     to={`${routes.brokers}/${item.id}`}
-                    className="inline-flex rounded-full border border-line bg-white px-3.5 py-1.5 text-[14px] text-body transition-all duration-200 ease-out hover:-translate-y-px hover:border-emerald-500/50 hover:bg-mint hover:text-green-700 active:translate-y-0 active:scale-[0.98]"
+                    className="fx-card inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[14px] font-medium text-slate-700 hover:text-emerald-800"
                   >
-                    {item.name}
+                    <span>{item.name}</span>
+                    {item.protocols ? (
+                      <span className="font-mono text-[11px] text-emerald-700">
+                        {item.protocols.map((p) => (p === 'ipv4' ? 'IPv4' : 'IPv6')).join('/')}
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               ))}

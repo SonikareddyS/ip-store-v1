@@ -1,0 +1,536 @@
+hey mental man right now its only sliing and ntg is done Homepage copy
+
+Draft copy for every section, top to bottom, in the current design's patterns. Each section follows the path above: problem, fit, trust, alternatives, price, setup. "For" says whose question the section answers; square brackets mark facts still to fill in.
+
+0. Page title and description (search results)
+
+• Title: Static IP for Algo Trading in India | IP Store
+• Description: Compliant. Reliable. Secure. Fast. A static IP used only by you, ready in minutes for Zerodha, Upstox, Angel One and more. From ₹150/month + GST.
+1. Header
+
+Logo · Pricing · Brokers · Setup guides · SEBI rules · Help · Log in · Get your static IP (button)
+
+"Setup guides" and "Help" replace "Docs" and "FAQ": the tool user doesn't think of himself as reading docs.
+
+Logo lockup: "IP Store" with the tagline in small caps beneath it, COMPLIANT. RELIABLE. SECURE. FAST., in place of the placeholder "Static IP Infrastructure".
+
+2. Hero
+
+For: everyone, in the moment their broker asks for a static IP.
+
+• Eyebrow: Compliant. Reliable. Secure. Fast. (each word links to its card in Why IP Store)
+• Headline: The static IP your broker asks for. Ready in minutes. (second line in green)
+• Sub: Get an IP address that only you use, register it with your broker once, and keep your algo running from your laptop, home PC or server.
+• Buttons: Get your static IP · Check if my broker is supported
+• Under the buttons: Pay by UPI or card · No server needed · From ₹150/month + GST
+• Visual (right): an IP card like the dashboard row, not code: "103.x.x.x · Used only by you · Zerodha ✓ Registered · Valid till [date]". Code belongs further down, where the self-coder looks for it; in the hero it tells the tool user "not for you".
+Headline option
+
+Approach
+
+Best for
+
+The static IP your broker asks for. Ready in minutes.
+
+Names the need, promises speed
+
+Default
+
+Broker rejecting your API orders? Fix it in minutes.
+
+Names the pain
+
+Ads and search landing pages
+
+A static IP for algo trading, without the setup headache.
+
+Removes fear
+
+Tool users, if testing shows they bounce
+
+3. Broker check
+
+For: everyone; it's the first doubt after "what is this".
+
+• Label: Works with Zerodha, Upstox, Angel One, Dhan, Fyers, Kotak Neo, Groww and more
+• Search placeholder: Type your broker's name
+• Found: Zerodha is supported on IPv4 and IPv6. See how to register your IP with Zerodha →
+• Not found: We don't list [name] yet. Leave your email and we'll check it for you. [Notify me]
+4. Why you need one
+
+For: Sunil and Meera, who were told to do this without being told why.
+
+• Eyebrow: Why you need one
+• H2: Since 1 April 2026, API orders must come from a static IP your broker has registered
+• Sub: It's SEBI's rule for retail algo trading: every API order has to be traceable to the investor who sent it.
+• Source line (small, under the sub): SEBI circular SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/0000013, 4 February 2025, para 5.I(d) → links to the official circular
+• Card — Your home internet changes its IP: Most home and mobile connections get a new address when the router restarts. Your broker rejects the next order.
+• Card — It has to point to you: SEBI wants every API order traced to the investor who placed it. A shared office, VPN or public Wi-Fi address can't do that.
+• Card — You can't change it often: Under the exchange rules that put SEBI's circular into practice, you can change your registered IP at most once a calendar week. You need one that stays the same.
+• Link: Read SEBI's rule in plain English, with the official documents →
+5. Pick your setup
+
+For: each persona, so they can see themselves and skip what isn't theirs.
+
+• Eyebrow: Works the way you trade
+• H2: However you place orders, setup takes a few minutes
+• I write my own code: Python, Node or any language. Add your IP's details to your script; it's two lines. → See code examples
+• I use an algo tool: If your trading software has a proxy setting, paste your details there. Our guides show you exactly where. → Find your tool's guide [list only tools we've tested]
+• I manage family accounts: Keep your own and your family's IPs, brokers and renewals on one screen. → How family accounts work [depends on our terms]
+• I run a trading desk: More than 5 IPs, GST invoices with input credit, and renewals in bulk. → Business accounts
+6. Why IP Store: the tagline, unpacked
+
+For: the trust stage. Each card answers a worry from the persona table.
+
+• Eyebrow: Why IP Store
+• H2: Compliant. Reliable. Secure. Fast.
+• Sub: Built so your algo keeps trading, every market day.
+• Compliant. Built for SEBI's rule. SEBI requires API orders to come from a static IP registered with your broker, so each order can be traced to you. Your IP is fixed and used only by you, so it does exactly that. Read the rule →
+• Reliable. Keeps working when your internet doesn't. Your IP lives in our data centre, not on your router. A restart, a power cut or a switch to your phone's hotspot doesn't change what your broker sees, and every order leaves from exactly the IP you registered. How we prevent the five common IP failures →
+• Secure. Your API keys stay private. Your keys and orders travel through an encrypted connection we can't read. Your IP has its own password and works only with the brokers you choose.
+• Fast. Ready in minutes. Pay, and your IP and login details appear on screen straight away. Add or change a broker from your dashboard whenever you need to.
+7. How it works
+
+For: everyone deciding if they can manage this themselves.
+
+• Eyebrow: How it works
+• H2: From sign-up to your first order in four steps
+• 1. Sign up. With Google or email. It takes a minute.
+• 2. Choose your IP. IPv4 or IPv6, your broker, how many months and Qty
+• 3. Pay. UPI, card or net banking. On completion, your IP details appear right away.
+• 4. Register and connect. Add the IP in your broker's API settings, then add your login details to your code or tool. Our guide for your broker shows every click.
+• Developer tab (collapsed by default):
+# Send your broker API calls through your IP Store IP
+
+proxy = "http://USERNAME:PASSWORD@HOST:PORT"
+
+session.proxies = {"http": proxy, "https": proxy}
+
+• Under the steps: Stuck? Message us. We're available from [time] on trading days.
+8. Pricing
+
+For: everyone at the price stage; Meera and Arjun read the small print.
+
+• Eyebrow: Pricing
+• H2: Simple pricing. No surprises at checkout.
+• Sub: One broker is included with every IP. Prices are before 18% GST.
+• Term selector: 1 month · 3 months · 6 months · 12 months [with "Save x%" badges once discounts are set]. Months read faster than "Quarterly" or "Half-yearly".
+• IPv4 card: IPv4 static IP · ₹350/month + GST · The standard choice. Pick this if you're not sure. ✓ Used only by you ✓ 1 broker included ✓ Ready in minutes ✓ GST invoice · Get IPv4
+• IPv6 card (mint): IPv6 static IP · ₹150/month + GST · Costs less. Pick this if your broker supports IPv6. Same checklist · Get IPv6 · Check IPv6 support →
+• More brokers: Trade with more than one broker? Add each one to the same IP for ₹50/month. Switching brokers? ₹50 per change.
+• Example: One IPv4 used with 3 brokers: ₹450/month + GST.
+• Small print: Personal accounts can hold up to 5 IPs; add your GST details or business name for more. IPs can't be refunded once issued.
+9. Compare
+
+For: everyone who has already tried their internet provider or looked at AWS.
+
+• Eyebrow: Compare
+• H2: Can't I just get one from my internet provider, or AWS?
+• Sub: You can. Here's how the options compare.
+ 
+
+IP Store
+
+Cloud server (AWS, Google Cloud, Azure)
+
+Static IP from your internet provider (Airtel, ACT, BSNL)
+
+Monthly cost
+
+₹350 IPv4 or ₹150 IPv6, + GST
+
+₹700–1,000+ for a small server and IP
+
+₹250–300 add-on, plus your broadband plan
+
+Getting one
+
+Online, in minutes
+
+Online, if you can set up a server
+
+Through customer care; some home plans don't offer it
+
+Where your algo can run
+
+Anywhere
+
+Only on that server
+
+Only on that connection
+
+If your home internet goes down
+
+Switch to another connection, same IP
+
+Not affected
+
+Orders stop until it's back
+
+Ongoing work
+
+None
+
+Updates, security, monitoring
+
+Router and outage issues
+
+Billing
+
+Fixed price, GST invoice
+
+Changes with usage
+
+Monthly ISP bill
+
+Which is right for you (one line under the table): Already run your algo on a cloud server you manage? Its own static IP may be enough. Trade from home or a laptop, or don't want to manage a server? That's what IP Store is for. Link: See the full comparison, with 12-month costs →
+
+• Footnote: Cloud and provider prices are typical ranges as of [month year] and vary by plan.
+• Button: Get your static IP
+10. Your dashboard
+
+For: Meera and Arjun, who manage many IPs and renewals.
+
+• Eyebrow: Your dashboard
+• H2: Every IP and renewal, in one place
+• Sub: See what's expiring, renew in one go, and copy your login details whenever you need them.
+• Callouts on a real screenshot: Expiring soon · Renew several at once · Add or change a broker · Download GST invoices
+• Button: Create your account
+11. Help
+
+The 8 questions marked "Homepage" in the FAQ below, then "See all questions →".
+
+12. Final call to action
+
+• Eyebrow: Compliant. Reliable. Secure. Fast.
+• H2: Get your static IP before the next market open
+• Sub: Ready in minutes. From ₹150/month + GST.
+• Buttons: Get your static IP · Talk to us
+13. Footer
+
+• Brand line: Compliant. Reliable. Secure. Fast. Static IPs for broker API trading in India, used only by you.
+• Product: Pricing · Brokers · IPv6 guide · Business accounts
+• Help: Setup guides · Check my IP · SEBI rules · Compare · Reliability and security · Status · Help
+• Company: About · Contact · Referral
+• Legal: Terms · Privacy · Refunds · Acceptable use
+• Bottom line: [Legal entity name] · GSTIN [number] · [Registered address] · [Support email and hours]
+• Disclaimer: IP Store is not affiliated with SEBI, NSE, BSE or any broker. Broker names belong to their owners. A static IP doesn't guarantee API access; your broker approves access and registration.
+Leave out testimonials until we have real ones with permission, and leave out wallet, coupons and referral rewards until they ship.
+
+ 
+
+ 
+
+Page copy: SEBI's static IP rule, explained
+
+For: everyone, especially Sunil and Meera, who were told to get a static IP without being told why. It proves "Compliant". URL: /sebi-static-ip-rule · Nav label: SEBI rules · Page title: SEBI's Static IP Rule for Algo Trading, Explained | IP Store · Description: What SEBI's 2025 circular says about static IPs for API trading, in plain English, with links to the official documents.
+
+H1: SEBI's static IP rule, explained simply
+
+Intro: If you place orders through your broker's API, SEBI's rules say those orders must come from a static IP your broker has registered. This page explains what the rule says, where it comes from, why it exists and how to meet it, with a link to every official document. Last updated: [date].
+
+The short version (highlighted box)
+
+• Since 1 April 2026, every broker in India must follow SEBI's framework for retail algo trading.
+• Under it, your broker may let you use its API only from a static IP it has registered, together with your own API key.
+• The point is traceability: every API order must be traceable to the investor who sent it.
+• You need your own static IP if you send orders through the API with your own code or tool. You don't if you only trade in your broker's app, or use an algo platform that runs on your broker's servers.
+• The IP is for you and your family only: yourself, your spouse, dependent children and dependent parents.
+Where the rule comes from
+
+SEBI sets the rule. The stock exchanges turn it into detailed standards. Your broker applies them to your account.
+
+Document
+
+Issued by
+
+Date
+
+What it says about static IPs
+
+Safer participation of retail investors in Algorithmic trading, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/0000013 (PDF)
+
+SEBI
+
+4 Feb 2025
+
+The rule itself: API access only with a unique API key and a static IP whitelisted by the broker (para 5.I(d))
+
+Extension of timeline for implementation, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/132
+
+SEBI
+
+30 Sep 2025
+
+Makes the framework mandatory for all brokers from 1 April 2026 (para 8)
+
+Implementation standards, NSE/INVG/67858
+
+NSE
+
+5 May 2025
+
+The details: static IP mapped to your API key, one backup IP, at most one IP change a calendar week, daily logout, a threshold of 10 orders a second
+
+FAQs on retail algo trading
+NSE
+
+3 Nov 2025
+
+Who needs a static IP (FAQs 3 and 6), and whose IP counts when an algo runs on the broker's servers (FAQ 10)
+
+What the rule says, point by point
+
+For each point: what the document says, what it means for you, and where to read it.
+
+1. No open APIs. Brokers must not allow open APIs. For you: nobody can place orders through your broker's API without being identified. Source: SEBI circular of 4 Feb 2025, para 5.I(d).
+2. A unique API key and a registered static IP. Brokers may allow API access only through a unique API key and a static IP they have whitelisted. For you: you register one fixed IP with your broker, and API orders from any other IP are rejected. Source: SEBI, para 5.I(d).
+3. Why: identification and traceability. The key and IP exist so that both the algo provider and the investor can be identified. For you: your IP should point to you and no one else. That's why a shared office, VPN or public Wi-Fi address won't do. Source: SEBI, para 5.I(d).
+4. Secure login. API access must use OAuth and two-factor authentication. For you: you still log in with your broker's own login and 2FA; the static IP is a second check on top. Source: SEBI, para 5.I(d).
+5. Every algo order is tagged. Algo orders carry an identifier from the exchange, which creates an audit trail. For you: your broker does this; nothing to set up. Source: SEBI, paras 5.I(b) and 5.II(b).
+6. Your own algos need registration only above a speed limit. Algos you write yourself must be registered with the exchange only if they cross an orders-per-second threshold, which the exchanges have set at 10 orders a second. For you: most retail strategies stay under it and need only the static IP. Source: SEBI, para 5.I(c); NSE implementation standards.
+7. For you and your family only. Algos you build may be used by you and your family (self, spouse, dependent children, dependent parents), not by other investors. For you: your static IP is for your and your family's accounts, not for friends or clients. Source: SEBI, para 5.I(c).
+8. One backup IP is allowed. You may register a second static IP as a backup. For you: useful if your main setup goes down. Source: NSE implementation standards.
+9. IP changes are limited. You can update your registered IP at most once a calendar week, except in extraordinary cases handled by your broker. For you: pick an IP that won't change. Source: NSE implementation standards, Annexure A, point 6. [Check the point number against the PDF before publishing.]
+10. In force for every broker from 1 April 2026. For you: if your broker hasn't asked you for a static IP yet, it will. Source: SEBI circular of 30 Sep 2025, para 8.
+Do I need a static IP?
+
+• You send orders through your broker's API with your own code (Python, Node or any language): yes.
+• You use a desktop algo tool that places orders through your own API key from your computer: yes, in most cases. Check with the tool's maker.
+• You use an algo platform that runs on your broker's servers: no. The broker's server IP is the one that counts (NSE FAQ 10).
+• You only trade by hand in your broker's app or website: no.
+How IP Store meets the rule
+
+What the rule asks
+
+How IP Store meets it
+
+Reference
+
+A static IP your broker can register
+
+A fixed IPv4 or IPv6 address that stays the same for as long as you renew, including when you change brokers
+
+SEBI, para 5.I(d)
+
+Orders traceable to you
+
+Each IP is used by one customer only, behind your own username and password
+
+SEBI, para 5.I(d)
+
+Use by you and your family only
+
+[Our terms on family use, in line with SEBI's definition]
+
+SEBI, para 5.I(c)
+
+A backup IP, if you want one
+
+[Coming soon: a second IP on a separate server]
+
+NSE implementation standards
+
+Few IP changes
+
+Your IP never changes, so you never use up your weekly change
+
+NSE implementation standards
+
+Secure API access
+
+Your broker's OAuth and 2FA work as usual. Your API keys pass through encrypted, and we can't read them
+
+SEBI, para 5.I(d)
+
+What we are, and what we aren't
+
+• We provide static IPs built to meet the requirement in SEBI's circular. SEBI's framework regulates brokers and algo providers; it doesn't approve static IP providers, and we are not registered with SEBI.
+• We're not a broker or an algo provider. We don't run strategies or place orders for you.
+• Your broker decides whether to give you API access, and registers your IP.
+• This page is a plain-English summary, not legal advice. The official documents linked above are the final word.
+Closing line: Rules change. We update this page whenever SEBI or the exchanges issue new circulars. Last checked: [date]. Button: Get your static IP
+
+Page copy: IP Store vs a cloud server vs your internet provider
+
+For: everyone who has tried their internet provider or looked at AWS; Ravi especially. URL: /compare · Page title: Static IP for Algo Trading: IP Store vs AWS vs Your Internet Provider · Description: Three ways to get a static IP for API trading in India, compared on cost, setup and what happens when something goes wrong.
+
+H1: Three ways to get a static IP for algo trading
+
+Intro: You can get a static IP from your internet provider, from a cloud server, or from IP Store. All three can meet SEBI's rule. They differ in cost, in setup, and in what happens when something goes wrong. Here's an honest comparison.
+
+Which is right for you?
+
+• Your algo already runs on a cloud server you manage. That server's own static IP may be all you need, and you pay only for the IP. IP Store makes sense only if you'd rather not manage it, or want one IP across several machines.
+• Your algo runs on a home PC, and your internet plan includes a static IP. It works, but only from that connection. If your internet or power goes out, your orders stop until it's back.
+• You trade from a laptop or home PC, use more than one machine or broker, or don't want to manage a server. This is what IP Store is built for.
+The full comparison
+
+ 
+
+IP Store
+
+Cloud server with a static IP (AWS, Google Cloud, Azure)
+
+Static IP from your internet provider (Airtel, ACT, BSNL)
+
+Monthly cost
+
+₹350 IPv4 or ₹150 IPv6, + GST
+
+₹700–1,000+ for a small server and its IP. On AWS the public IPv4 alone is $0.005 an hour (about $3.60 a month) on top of the server
+
+₹250–300 add-on (Airtel ₹299 + GST, ACT ₹250), on top of your broadband plan
+
+Cost over 12 months, before GST
+
+₹4,200 IPv4 or ₹1,800 IPv6, less the yearly discount
+
+₹8,400–12,000+
+
+₹3,000–3,600, plus the broadband you already pay for
+
+Who can get it
+
+Anyone, online
+
+Anyone with a cloud account and a card
+
+Depends on provider and area. JioFiber offers it only on business plans; some users report Airtel asking for a business name
+
+Time to get it
+
+Minutes
+
+An hour or more, if you know how
+
+A request to customer care; the router may need setting up
+
+Skills you need
+
+Paste four details into your code or tool
+
+Linux, networking, firewall and security updates
+
+Router settings
+
+Where your algo can run
+
+Anywhere: laptop, home PC, office, any cloud
+
+Only on that server, unless you build your own proxy
+
+Only on that home or office connection
+
+If your home internet or power fails
+
+Switch to a hotspot or another machine; same IP
+
+Not affected
+
+Orders stop until it's back
+
+If you move house or change provider
+
+Nothing changes
+
+Nothing changes
+
+You lose the IP and must register a new one with your broker (at most one change a week)
+
+Does the IP stay the same?
+
+Yes, as long as you renew
+
+Only if you reserve a static (Elastic) IP; an ordinary public IP is lost when the server stops
+
+It should; it depends on the provider
+
+Several brokers
+
+₹50/month per extra broker on the same IP
+
+Free; you set it up
+
+Free
+
+Ongoing work
+
+None
+
+OS updates, monitoring, security, and a bill that changes with usage
+
+Router problems and outages
+
+GST invoice
+
+With every order
+
+Depends on how you're billed
+
+On your broadband bill
+
+Help registering your IP with your broker
+
+A step-by-step guide for each broker
+
+No
+
+No
+
+Read the cost row honestly: an internet provider's add-on costs least if your plan already offers one. What IP Store adds is freedom from a single connection, no setup and no upkeep.
+
+What each option involves
+
+Cloud server
+
+1. Create a cloud account and add a card.
+2. Launch a server in an Indian region.
+3. Reserve a static IP and attach it to the server.
+4. Lock down the firewall and keep the operating system updated.
+5. Run your algo on the server, or set up your own proxy to use it from your PC.
+6. Watch the bill each month.
+Internet provider
+
+1. Check that your plan offers a static IP; many home plans don't.
+2. Request it from customer care.
+3. Have your router configured with it.
+4. Run your algo only on that connection.
+5. Plan for outages and power cuts.
+IP Store
+
+1. Sign up.
+2. Choose IPv4 or IPv6, your broker and how many months.
+3. Pay by UPI, card or net banking.
+4. Register the IP with your broker and add the details to your code or tool.
+Footnote: Cloud and provider prices are typical ranges as of [month year] and vary by provider and plan; check with the provider before you decide. Button: Get your static IP
+
+Sources for the figures: AWS public IPv4 charge, AWS public IP behaviour, Marketcalls: static IP charges in India, Kite forum: JioFiber, Kite forum: Airtel.
+
+Page copy: how we keep you trading (Reliable and Secure)
+
+For: Ravi and Arjun, who check how things work, and Sunil, who needs to know it won't break. It proves "Reliable" and "Secure". URL: /reliability-and-security · Page title: How IP Store Keeps Your Algo Trading Reliable and Secure · Description: The five ways an IP can make an API order fail, how we prevent each one, and how we keep your broker keys private.
+
+H1: How we keep your orders flowing, and your keys private
+
+Intro: When an API order fails because of an IP problem, it's almost always one of five things. Here's each one and what we do about it, followed by how we keep your account and your broker keys safe.
+
+Reliable: five ways an IP breaks an order, and how we stop each one
+
+1. Your IP changes. Home and mobile connections get a new IP when the router restarts, and a cloud server's ordinary IP changes when it stops. Your broker then rejects the order. What we do: your IP sits in our data centre, not on your internet connection. It never changes while your plan is active, and stays the same when you renew or change brokers.
+2. Your broker sees a different IP from the one you registered. This happens when traffic slips out another way: over IPv6 when you registered IPv4, through a VPN, or over a shared connection. What we do: every request leaves from exactly your IP. IPv4 traffic can never go out over IPv6, no connection is shared with another customer, and proxy headers that could reveal another address are removed.
+3. Your internet or power goes down. With a static IP from your internet provider, orders stop until it's back. What we do: because your IP lives with us, you can switch to a phone hotspot, another computer or a cloud server and keep trading from the same registered IP, with nothing to re-register at your broker.
+4. Your plan runs out without you noticing. What we do: we email you 7, 3 and 1 day before expiry. Miss it, and you still have 3 days to renew and keep the same IP. Renewing early never costs you days.
+5. Something goes wrong on our side. What we do: the system that carries your orders runs separately from our website and billing. If those go down, your IP keeps working for up to 6 hours from its own copy of your settings. Our services restart automatically after a fault, and changes you make, like adding a broker, reach it within about 2 minutes without interrupting anyone. [Status page link] [Coming soon: a backup IP on a separate server, which the exchange rules let you register alongside your main IP.]
+Where we run: [Data centre and city]. [Measured response times to major brokers, with how we measured them.]
+
+Secure: what protects your account and your trades
+
+• Your API keys stay private. Your connection is encrypted all the way from your computer to your broker. We pass it along without opening it, so we can't see your API keys, access tokens or orders; we only see which broker you're connecting to.
+• Your IP is yours alone. No other customer uses it, and it only answers to your username and password.
+• It only reaches your brokers. Your IP can connect only to the brokers you've chosen. Even with your password, it can't be used to reach any other website.
+• Your password is stored encrypted. The servers that carry your traffic hold only a scrambled version of it (a hash), never the password itself.
+• We know who has seen your details. Every reveal or copy of your IP password in the dashboard is logged.
+• Your account is protected. HTTPS everywhere, email verification at sign-up, bot checks, and limits on repeated login attempts.
+• When you stop, access stops. When your plan ends or you remove a broker, access is switched off within minutes.
+  this is the prd mentioned do they mentioned anything about design tey gave content alone do not violate taht and u have just addded that left right flow but colour dhulf not look like that ig mentioned in docx use or else make it evuyig like fintech colours gradientd

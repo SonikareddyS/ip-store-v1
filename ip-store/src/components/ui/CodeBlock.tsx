@@ -26,27 +26,22 @@ export function CodeBlock({
     <div
       className={cn(
         'min-w-0 max-w-full overflow-hidden rounded-xl border',
-        tone === 'dark' ? 'border-white/15 bg-navy' : 'border-line bg-white',
+        tone === 'dark' ? 'border-white/10 bg-[#090D16]' : 'border-slate-200 bg-slate-50/70',
         className,
       )}
     >
       <div
         className={cn(
           'flex items-center justify-between gap-3 border-b px-4 py-2.5',
-          tone === 'dark' ? 'border-white/15' : 'border-line',
+          tone === 'dark' ? 'border-white/10 bg-white/[0.02]' : 'border-slate-200 bg-white',
         )}
       >
-        <div className="flex items-center gap-2">
-          <span className="flex gap-1.5" aria-hidden="true">
-            <span className={cn('h-2 w-2 rounded-full', tone === 'dark' ? 'bg-white/30' : 'bg-ink/20')} />
-            <span className={cn('h-2 w-2 rounded-full', tone === 'dark' ? 'bg-white/30' : 'bg-ink/20')} />
-            <span className={cn('h-2 w-2 rounded-full', tone === 'dark' ? 'bg-white/30' : 'bg-ink/20')} />
-          </span>
+        <div className="flex items-center gap-2.5">
           {label ? (
             <span
               className={cn(
-                'text-[12px] font-medium uppercase tracking-[0.08em]',
-                tone === 'dark' ? 'text-white/75' : 'text-muted',
+                'font-mono text-[11.5px] font-medium uppercase tracking-[0.08em]',
+                tone === 'dark' ? 'text-slate-400' : 'text-slate-500',
               )}
             >
               {label}
@@ -58,13 +53,17 @@ export function CodeBlock({
           label={copyLabel}
           copiedLabel={copiedLabel}
           onCopied={onCopied}
-          className={tone === 'dark' ? 'border-white/20 bg-white/10 text-white/90 hover:bg-white/15 hover:text-white' : undefined}
+          className={
+            tone === 'dark'
+              ? 'border-white/15 bg-white/5 text-white/90 hover:bg-white/10 hover:text-white'
+              : undefined
+          }
         />
       </div>
-        <pre
+      <pre
         className={cn(
-          'max-w-full overflow-x-auto px-4 py-4 text-sm leading-[1.7]',
-          tone === 'dark' ? 'text-white/95' : 'text-slate-900',
+          'max-w-full overflow-x-auto px-4 py-4 text-[13.5px] leading-[1.7]',
+          tone === 'dark' ? 'text-slate-100' : 'text-slate-900',
         )}
       >
         <code className="font-mono">{code}</code>
@@ -86,27 +85,26 @@ export function DeveloperTab({ label, caption, code, copyLabel, copiedLabel }: D
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mt-8 overflow-hidden rounded-xl border border-line bg-white shadow-card transition-shadow duration-200 ease-smooth hover:border-ink/20">
+    <div className="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 ease-smooth hover:border-slate-300">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 ease-smooth hover:bg-paper/60"
+        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-150 ease-smooth hover:bg-slate-50/70"
       >
         <span className="flex flex-wrap items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-md bg-ink/5 text-ink-700">
+          <span className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="m5.5 4.5-3 3.5 3 3.5M10.5 4.5l3 3.5-3 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-          <span className="text-[15.5px] font-medium text-ink">{label}</span>
-          <span className="rounded-full border border-line bg-paper px-2.5 py-0.5 text-sm font-medium text-slate-600">
-            {caption}
-          </span>
+          <span className="font-display text-[15.5px] font-semibold text-ink">{label}</span>
+          <span className="text-slate-300" aria-hidden="true">·</span>
+          <span className="text-sm text-slate-500">{caption}</span>
         </span>
         <span
           aria-hidden="true"
-          className={cn('text-muted transition-transform duration-200 ease-smooth', open && 'rotate-180')}
+          className={cn('text-slate-500 transition-transform duration-200 ease-smooth', open && 'rotate-180')}
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
             <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -115,13 +113,13 @@ export function DeveloperTab({ label, caption, code, copyLabel, copiedLabel }: D
       </button>
       <div data-open={open} aria-hidden={!open} className="accordion-panel">
         <div>
-          <div className={cn('border-t border-line p-4', !open && 'invisible')}>
+          <div className={cn('border-t border-slate-200 p-4', !open && 'invisible')}>
             <CodeBlock
               code={code}
               label="python"
               copyLabel={copyLabel}
               copiedLabel={copiedLabel}
-              tone="light"
+              tone="dark"
             />
           </div>
         </div>

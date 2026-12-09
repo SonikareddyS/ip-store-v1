@@ -1,0 +1,13 @@
+{
+  "name": "ip-store-workspace",
+  "private": true,
+  "workspaces": [
+    "ip-store"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=ip-store",
+    "build": "npm run build --workspace=ip-store && node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('ip-store/dist','dist',{recursive:true});\"",
+    "lint": "npm run lint --workspace=ip-store",
+    "preview": "npm run preview --workspace=ip-store"
+  }
+}

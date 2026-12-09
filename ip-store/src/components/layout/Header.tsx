@@ -6,7 +6,7 @@ import { Logo } from '@/components/layout/Logo';
 import { ButtonLink } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
 
-/** Section 1 of the copy deck: logo, six links, one primary CTA. */
+/** Section 1 of the copy deck: clean 3-zone top navigation bar. */
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -29,18 +29,18 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 border-b transition-all duration-200 ease-smooth',
-        scrolled ? 'border-line bg-paper/90 shadow-sm backdrop-blur-md' : 'border-transparent bg-paper',
+        'sticky top-0 z-40 border-b transition-colors duration-200 ease-smooth',
+        scrolled
+          ? 'border-slate-200/90 bg-white/90 backdrop-blur-xl'
+          : 'border-slate-200/60 bg-white/95 backdrop-blur-md',
       )}
     >
-      <div className="shell flex h-[68px] items-center justify-between gap-6">
-        <Logo />
+      <div className="shell flex min-h-[68px] items-center justify-between gap-6 py-2">
+        <Logo showTagline />
 
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
             const to = item.to ?? '#';
-            // Hash targets (e.g. /#pricing) are not routes, so they never show
-            // an active state.
             if (to.includes('#')) {
               return (
                 <Link key={item.label} to={to} className="nav-link">
@@ -53,7 +53,12 @@ export function Header() {
                 key={item.label}
                 to={to}
                 end={to === routes.brokers || to === routes.help || to === routes.setupGuides}
-                className={({ isActive }) => cn('nav-link', isActive && 'bg-ink/5 text-ink')}
+                className={({ isActive }) =>
+                  cn(
+                    'nav-link transition-all duration-200 ease-smooth',
+                    isActive && 'bg-emerald-50/90 font-semibold text-emerald-900',
+                  )
+                }
               >
                 {item.label}
               </NavLink>
@@ -61,7 +66,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           {status === 'authenticated' ? (
             <>
               <Link to={routes.dashboard} className="nav-link">
@@ -76,35 +81,35 @@ export function Header() {
               Log in
             </Link>
           )}
-          <ButtonLink to={routes.getIp} size="sm" className="ml-1">
+          <ButtonLink to={routes.getIp} size="sm">
             {header.cta.label}
           </ButtonLink>
         </div>
 
         <button
           type="button"
-          className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white transition-colors duration-200 ease-smooth hover:border-ink/25 lg:hidden"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 bg-white transition-colors duration-150 ease-smooth hover:border-slate-300 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label="Menu"
           onClick={() => setOpen((value) => !value)}
         >
-          <span className="flex flex-col gap-[3px]">
-            <span className={cn('h-[1.5px] w-4 bg-ink transition-transform duration-200', open && 'translate-y-[4.5px] rotate-45')} />
+          <span className="flex flex-col gap-[3.5px]">
+            <span className={cn('h-[1.5px] w-4 bg-ink transition-transform duration-200', open && 'translate-y-[5px] rotate-45')} />
             <span className={cn('h-[1.5px] w-4 bg-ink transition-opacity duration-200', open && 'opacity-0')} />
-            <span className={cn('h-[1.5px] w-4 bg-ink transition-transform duration-200', open && '-translate-y-[4.5px] -rotate-45')} />
+            <span className={cn('h-[1.5px] w-4 bg-ink transition-transform duration-200', open && '-translate-y-[5px] -rotate-45')} />
           </span>
         </button>
       </div>
 
       {open ? (
-        <div id="mobile-nav" className="animate-slide-panel border-t border-line bg-paper px-5 pb-5 pt-3 lg:hidden">
+        <div id="mobile-nav" className="animate-slide-panel border-t border-slate-200 bg-white px-5 pb-5 pt-3 lg:hidden">
           <nav aria-label="Mobile" className="flex flex-col">
             {(status === 'authenticated' ? navItems : header.nav).map((item) => (
               <Link
                 key={item.label}
                 to={item.to ?? '#'}
-                className="border-b border-line/70 py-3 text-[15px] font-medium text-ink transition-colors duration-200 ease-smooth hover:text-green-700"
+                className="border-b border-slate-100 py-3 text-[15px] font-medium text-ink transition-colors duration-150 ease-smooth hover:text-green-700"
               >
                 {item.label}
               </Link>
@@ -113,14 +118,14 @@ export function Header() {
               <>
                 <Link
                   to={routes.dashboard}
-                  className="border-b border-line/70 py-3 text-[15px] font-medium text-ink transition-colors duration-200 ease-smooth hover:text-green-700"
+                  className="border-b border-slate-100 py-3 text-[15px] font-medium text-ink transition-colors duration-150 ease-smooth hover:text-green-700"
                 >
                   Dashboard
                 </Link>
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  className="border-b border-line/70 py-3 text-left text-[15px] font-medium text-ink transition-colors duration-200 ease-smooth hover:text-green-700"
+                  className="border-b border-slate-100 py-3 text-left text-[15px] font-medium text-ink transition-colors duration-150 ease-smooth hover:text-green-700"
                 >
                   Log out
                 </button>

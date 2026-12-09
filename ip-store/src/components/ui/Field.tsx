@@ -3,7 +3,7 @@ import { useId } from 'react';
 import { cn } from '@/lib/cn';
 
 const controlClass =
-  'w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-600 transition-colors duration-200 ease-out focus:border-green-700/60 focus:outline-none focus:ring-4 focus:ring-green/10 disabled:bg-paper';
+  'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 transition-colors duration-150 ease-smooth focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 disabled:bg-slate-50';
 
 interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;

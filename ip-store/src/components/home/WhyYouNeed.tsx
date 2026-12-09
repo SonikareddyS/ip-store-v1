@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { officialDocuments, whyYouNeed } from '@/config/siteConfig';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { Reveal } from '@/components/ui/Reveal';
+import { TiltCard } from '@/components/ui/Card3D';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
 
 const dynamicIps = ['49.36.12.88', '49.36.91.14', '49.36.44.07'];
@@ -24,38 +25,34 @@ function WhyCardVisual({ index }: { index: number }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-5 rounded-xl border border-line bg-[#F8FAFC] p-3.5"
+        className="mt-5 rounded-xl border border-slate-200/90 bg-slate-50/90 p-3.5"
       >
-        <svg viewBox="0 0 280 86" className="h-auto w-full" fill="none">
-          {/* Top row: Router reconnect -> live cycling IP -> Broker rejects */}
-          <rect x="2" y="4" width="84" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-          <text x="10" y="21" fill="#475569" fontSize="10" fontFamily="ui-monospace, monospace">
+        <svg viewBox="0 0 320 98" className="h-auto w-full" fill="none">
+          <rect x="2" y="4" width="102" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="12" y="25" fill="#334155" fontSize="12" fontWeight="600" fontFamily="JetBrains Mono, monospace">
             {prevIp}
           </text>
-          <path d="M90 18h20" stroke="#94A3B8" strokeWidth="1.5" className="packet-flow" strokeLinecap="round" />
-          <path d="m106 14 4 4-4 4" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="114" y="4" width="84" height="28" rx="6" fill="#FFFFFF" stroke="#FCA5A5" />
-          <text x="122" y="21" fill="#DC2626" fontSize="10" fontFamily="ui-monospace, monospace">
+          <path d="M108 21h18" stroke="#F43F5E" strokeWidth="1.6" strokeLinecap="round" />
+          <rect x="130" y="4" width="102" height="34" rx="7" fill="#FFF1F2" stroke="#FDA4AF" />
+          <text x="140" y="25" fill="#BE123C" fontSize="12" fontWeight="600" fontFamily="JetBrains Mono, monospace">
             {nextIp}
           </text>
-          <path d="M202 18h14" stroke="#EF4444" strokeWidth="1.5" strokeLinecap="round" />
-          <rect x="218" y="4" width="60" height="28" rx="6" fill="#FEF2F2" stroke="#FECACA" />
-          <text x="248" y="21" textAnchor="middle" fill="#B91C1C" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">
+          <path d="M236 21h10" stroke="#F43F5E" strokeWidth="1.6" strokeLinecap="round" />
+          <rect x="248" y="4" width="70" height="34" rx="7" fill="#FFE4E6" stroke="#FDA4AF" />
+          <text x="283" y="25" textAnchor="middle" fill="#BE123C" fontSize="12" fontWeight="700" fontFamily="DM Sans, sans-serif">
             Blocked
           </text>
 
-          {/* Bottom row: Static IP locked with animated green beam */}
-          <line x1="2" y1="44" x2="278" y2="44" stroke="#E2E8F0" strokeWidth="1" />
-          <rect x="2" y="54" width="120" height="28" rx="6" fill="#E7F4EB" stroke="#BCE2CB" />
-          <circle cx="14" cy="68" r="3.5" fill="#047857" />
-          <text x="24" y="71" fill="#047857" fontSize="10.5" fontWeight="600" fontFamily="ui-monospace, monospace">
+          <line x1="2" y1="49" x2="318" y2="49" stroke="#E2E8F0" strokeWidth="1" />
+          <rect x="2" y="60" width="134" height="34" rx="7" fill="#ECFDF5" stroke="#6EE7B7" />
+          <text x="14" y="81" fill="#047857" fontSize="12.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
             103.x.x.x Fixed
           </text>
-          <path d="M128 68h74" stroke="#A7F3D0" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M128 68h74" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-          <path d="m197 64 5 4-5 4" stroke="#059669" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="206" y="54" width="72" height="28" rx="6" fill="#FFFFFF" stroke="#A7F3D0" />
-          <text x="242" y="71" textAnchor="middle" fill="#047857" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">
+          <path d="M142 77h72" stroke="#A7F3D0" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M142 77h72" stroke="#059669" strokeWidth="2" strokeLinecap="round" className="packet-flow" />
+          <path d="m209 73 5 4-5 4" stroke="#059669" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="220" y="60" width="98" height="34" rx="7" fill="#D1FAE5" stroke="#34D399" />
+          <text x="269" y="81" textAnchor="middle" fill="#065F46" fontSize="12" fontWeight="700" fontFamily="DM Sans, sans-serif">
             Accepted ✓
           </text>
         </svg>
@@ -67,40 +64,38 @@ function WhyCardVisual({ index }: { index: number }) {
     return (
       <div
         aria-hidden="true"
-        className="mt-5 rounded-xl border border-line bg-[#F8FAFC] p-3.5"
+        className="mt-5 rounded-xl border border-slate-200/90 bg-slate-50/90 p-3.5"
       >
-        <svg viewBox="0 0 280 86" className="h-auto w-full" fill="none">
-          {/* Animated single encrypted beam from investor node to broker trace */}
-          <rect x="2" y="4" width="76" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0" />
-          <circle cx="16" cy="18" r="4" stroke="#047857" strokeWidth="1.4" />
-          <path d="M10 28c1.5-3 10.5-3 12 0" stroke="#047857" strokeWidth="1.4" strokeLinecap="round" />
-          <text x="27" y="23" fill="#0F172A" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">
+        <svg viewBox="0 0 320 98" className="h-auto w-full" fill="none">
+          <rect x="2" y="4" width="76" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
+          <circle cx="18" cy="20" r="4.5" stroke="#047857" strokeWidth="1.5" />
+          <path d="M11 31c1.8-3.2 12.2-3.2 14 0" stroke="#047857" strokeWidth="1.5" strokeLinecap="round" />
+          <text x="31" y="27" fill="#0F172A" fontSize="12.5" fontWeight="700" fontFamily="DM Sans, sans-serif">
             You
           </text>
 
-          <path d="M82 20h20" stroke="#A7F3D0" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M82 20h20" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-          <rect x="104" y="4" width="90" height="32" rx="7" fill="#E7F4EB" stroke="#BCE2CB" />
-          <text x="149" y="23" textAnchor="middle" fill="#047857" fontSize="10" fontWeight="600" fontFamily="ui-monospace, monospace">
+          <path d="M82 23h22" stroke="#A7F3D0" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M82 23h22" stroke="#059669" strokeWidth="2" strokeLinecap="round" className="packet-flow" />
+          <rect x="108" y="4" width="106" height="38" rx="7" fill="#ECFDF5" stroke="#6EE7B7" />
+          <text x="161" y="27" textAnchor="middle" fill="#047857" fontSize="12.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
             103.x.x.x
           </text>
 
-          <path d="M198 20h14" stroke="#A7F3D0" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M198 20h14" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
-          <rect x="214" y="4" width="64" height="32" rx="7" fill="#FFFFFF" stroke="#A7F3D0" />
-          <text x="246" y="23" textAnchor="middle" fill="#047857" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">
+          <path d="M218 23h16" stroke="#A7F3D0" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M218 23h16" stroke="#059669" strokeWidth="2" strokeLinecap="round" className="packet-flow" />
+          <rect x="236" y="4" width="82" height="38" rx="7" fill="#D1FAE5" stroke="#34D399" />
+          <text x="277" y="27" textAnchor="middle" fill="#065F46" fontSize="12" fontWeight="700" fontFamily="DM Sans, sans-serif">
             Traced ✓
           </text>
 
-          {/* Shared VPN dimmed */}
-          <rect x="2" y="50" width="166" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0" opacity="0.7" />
-          <text x="12" y="69" fill="#64748B" fontSize="10" fontFamily="Inter, sans-serif">
-            Shared VPN / Public Wi-Fi
+          <rect x="2" y="56" width="188" height="36" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="14" y="79" fill="#475569" fontSize="12" fontWeight="500" fontFamily="DM Sans, sans-serif">
+            Shared VPN / Café Wi-Fi
           </text>
-          <path d="M172 65h16" stroke="#CBD5E1" strokeWidth="1.4" strokeDasharray="3 2" />
-          <rect x="190" y="50" width="88" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" />
-          <text x="234" y="69" textAnchor="middle" fill="#64748B" fontSize="10" fontWeight="500" fontFamily="Inter, sans-serif">
-            No clear trace
+          <path d="M194 74h14" stroke="#F43F5E" strokeWidth="1.5" strokeDasharray="3 2" />
+          <rect x="210" y="56" width="108" height="36" rx="7" fill="#FFF1F2" stroke="#FDA4AF" />
+          <text x="264" y="79" textAnchor="middle" fill="#BE123C" fontSize="12" fontWeight="700" fontFamily="DM Sans, sans-serif">
+            Unverified ✕
           </text>
         </svg>
       </div>
@@ -110,54 +105,51 @@ function WhyCardVisual({ index }: { index: number }) {
   return (
     <div
       aria-hidden="true"
-      className="mt-5 rounded-xl border border-line bg-[#F8FAFC] p-3.5"
+      className="mt-5 rounded-xl border border-slate-200/90 bg-slate-50/90 p-3.5"
     >
-      <svg viewBox="0 0 280 86" className="h-auto w-full" fill="none">
-        <text x="2" y="16" fill="#0F172A" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">
+      <svg viewBox="0 0 320 98" className="h-auto w-full" fill="none">
+        <text x="2" y="18" fill="#0F172A" fontSize="12" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
           Weekly exchange window
         </text>
-        <rect x="184" y="3" width="94" height="20" rx="10" fill="#E7F4EB" stroke="#BCE2CB" />
-        <text x="231" y="16" textAnchor="middle" fill="#047857" fontSize="9.5" fontWeight="600" fontFamily="ui-monospace, monospace">
-          Max 1 / week
+        <text x="318" y="18" textAnchor="end" fill="#047857" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          Max 1 / wk
         </text>
 
-        {/* Animated weekly lock beam connecting Monday through Sunday */}
-        <line x1="19" y1="30" x2="259" y2="30" stroke="#E2E8F0" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="19" y1="30" x2="259" y2="30" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" className="packet-flow" />
+        <line x1="20" y1="33" x2="300" y2="33" stroke="#E2E8F0" strokeWidth="1.6" strokeLinecap="round" />
+        <line x1="20" y1="33" x2="300" y2="33" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" className="packet-flow" />
 
-        {/* 7-day calendar strip */}
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, idx) => {
-          const x = 2 + idx * 40;
+          const x = 2 + idx * 46;
           const active = idx === 0;
           return (
             <g key={`${day}-${idx}`}>
               <rect
                 x={x}
-                y="34"
-                width="34"
-                height="44"
+                y="40"
+                width="38"
+                height="50"
                 rx="6"
-                fill={active ? '#E7F4EB' : '#FFFFFF'}
-                stroke={active ? '#059669' : '#E2E8F0'}
+                fill={active ? '#ECFDF5' : '#FFFFFF'}
+                stroke={active ? '#059669' : '#CBD5E1'}
               />
               <text
-                x={x + 17}
-                y="51"
+                x={x + 19}
+                y="60"
                 textAnchor="middle"
-                fill={active ? '#047857' : '#64748B'}
-                fontSize="10"
-                fontWeight="600"
-                fontFamily="ui-monospace, monospace"
+                fill={active ? '#047857' : '#475569'}
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="JetBrains Mono, monospace"
               >
                 {day}
               </text>
               {active ? (
-                <circle cx={x + 17} cy="66" r="4" fill="#059669" />
+                <circle cx={x + 19} cy="77" r="4" fill="#059669" />
               ) : (
                 <path
-                  d={`M${x + 14} 64v-2a3 3 0 0 1 6 0v2m-7 0h8v6h-8z`}
+                  d={`M${x + 15} 75v-2.2a3.5 3.5 0 0 1 7 0V75m-8 0h9v7h-9z`}
                   stroke="#94A3B8"
-                  strokeWidth="1.2"
+                  strokeWidth="1.4"
                   strokeLinejoin="round"
                 />
               )}
@@ -172,7 +164,7 @@ function WhyCardVisual({ index }: { index: number }) {
 /** Section 4: the April 2026 mandate, the citation, and the three problems. */
 export function WhyYouNeed() {
   return (
-    <section id="why-you-need-one" className="scroll-mt-[88px] border-b border-line bg-[#F8FAFC] py-16 sm:py-20">
+    <section id="why-you-need-one" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200 py-16 sm:py-24">
       <div className="shell">
         <div className="min-w-0 max-w-3xl">
           <p className="eyebrow">{whyYouNeed.eyebrow}</p>
@@ -186,7 +178,7 @@ export function WhyYouNeed() {
               href={officialDocuments.sebiCircular2025.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="break-anywhere underline decoration-ink/20 underline-offset-2 transition-colors duration-200 ease-smooth hover:text-green-700 hover:decoration-green-700"
+              className="break-anywhere underline decoration-slate-300 underline-offset-2 transition-colors duration-150 ease-smooth hover:text-green-700 hover:decoration-green-700"
             >
               {whyYouNeed.sourceCitation}
             </a>
@@ -194,30 +186,46 @@ export function WhyYouNeed() {
         </div>
 
         <ScrollableRail
-          className="mt-8 pb-1 md:overflow-visible"
+          className="mt-10 pb-1 md:overflow-visible"
           ariaLabel="Why static IP rules matter"
           hint="Swipe cards"
         >
-          <Reveal className="reveal-stagger flex snap-x snap-mandatory gap-4 md:grid md:grid-cols-3">
+          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-5 md:grid md:grid-cols-3">
             {whyYouNeed.cards.map((card, index) => (
-              <article
+              <TiltCard
                 key={card.title}
-                className="group card flex w-[84%] max-w-[330px] shrink-0 snap-start flex-col justify-between p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md md:w-auto md:max-w-none"
+                maxTilt={2.5}
+                className="h-full w-[84%] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none"
               >
-                <div>
-                  <span className="mb-4 grid h-9 w-9 place-items-center rounded-lg bg-mint font-mono text-sm font-semibold text-green-700 transition-colors duration-200 ease-out num group-hover:bg-emerald-600 group-hover:text-white">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="h3">{card.title}</h3>
-                  <p className="mt-2.5 body-sm">{card.body}</p>
-                </div>
-                <WhyCardVisual index={index} />
-              </article>
+                <article className="group fx-card flex h-full flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold tracking-wider text-emerald-700 num">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span
+                        className={
+                          index === 0
+                            ? 'font-mono text-[11px] font-semibold text-rose-700'
+                            : 'font-mono text-[11px] font-semibold text-emerald-700'
+                        }
+                      >
+                        {index === 0 ? 'Risk · Dynamic IP' : index === 1 ? 'Rule · Traceable' : 'Limit · 1 / week'}
+                      </span>
+                    </div>
+                    <h3 className="h3 mt-3">{card.title}</h3>
+                    <p className="mt-2.5 body-sm">{card.body}</p>
+                  </div>
+                  <div className="mt-auto border-t border-slate-100 pt-1">
+                    <WhyCardVisual index={index} />
+                  </div>
+                </article>
+              </TiltCard>
             ))}
           </Reveal>
         </ScrollableRail>
 
-        <SmartLink to={whyYouNeed.link.to} className="link-underline mt-8 inline-flex text-base">
+        <SmartLink to={whyYouNeed.link.to} className="link-underline mt-9 inline-flex text-[15px]">
           {whyYouNeed.link.label}
         </SmartLink>
       </div>

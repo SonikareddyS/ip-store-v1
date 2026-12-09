@@ -1,73 +1,181 @@
+import { useState } from 'react';
 import { comparePage, seo, withPlaceholder } from '@/config/siteConfig';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
+import { FlipCard3D, TiltCard } from '@/components/ui/Card3D';
+import { Reveal } from '@/components/ui/Reveal';
 import { RoutingDiagram } from '@/components/ui/RoutingDiagram';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
+import { SlidingTabs } from '@/components/ui/SlidingTabs';
 
-/** /compare — the honest three-way comparison. */
+const stressScenarios = [
+  {
+    id: 'wifi',
+    label: 'Home Wi-Fi drops',
+    summary: 'Switch instantly to a mobile hotspot during market hours.',
+    product: comparePage.table.rows[4].product,
+    cloud: comparePage.table.rows[4].cloud,
+    isp: comparePage.table.rows[4].isp,
+  },
+  {
+    id: 'setup',
+    label: 'Setup effort',
+    summary: 'Time and server knowledge needed before your first live order.',
+    product: comparePage.table.rows[3].product,
+    cloud: comparePage.table.rows[3].cloud,
+    isp: comparePage.table.rows[3].isp,
+  },
+  {
+    id: 'cost',
+    label: 'Monthly cost',
+    summary: 'What each path costs per month on a regular billing cycle.',
+    product: comparePage.table.rows[0].product,
+    cloud: comparePage.table.rows[0].cloud,
+    isp: comparePage.table.rows[0].isp,
+  },
+  {
+    id: 'compliance',
+    label: 'SEBI IP rule',
+    summary: 'Whether the static IP stays dedicated to you and your broker.',
+    product: comparePage.table.rows[7].product,
+    cloud: comparePage.table.rows[7].cloud,
+    isp: comparePage.table.rows[7].isp,
+  },
+];
+
+/** /compare — interactive scenario comparator, honest 3-way table, and 3D flip involvement cards. */
 export function ComparePage() {
   useDocumentMeta(seo.compare);
+  const [activeStressId, setActiveStressId] = useState(stressScenarios[0].id);
+  const [flippedOptions, setFlippedOptions] = useState<Record<string, boolean>>({});
+
+  const activeStress = stressScenarios.find((s) => s.id === activeStressId) ?? stressScenarios[0];
+
+  const toggleOptionFlip = (title: string, next?: boolean) => {
+    setFlippedOptions((prev) => ({
+      ...prev,
+      [title]: next ?? !prev[title],
+    }));
+  };
 
   return (
     <>
-      <PageHeader eyebrow="Compare" title={comparePage.h1} intro={<p>{comparePage.intro}</p>} />
+      <PageHeader
+        eyebrow="Compare"
+        title={comparePage.h1}
+        className="bg-fintech-pricing"
+        intro={<p>{comparePage.intro}</p>}
+      />
 
-      <section className="border-b border-line bg-[#F8FAFC] py-8 sm:py-10">
-        <div className="shell">
-          <RoutingDiagram variant="tinted" />
-        </div>
+      <section className="bg-fintech-mint border-b border-slate-200 py-8 sm:py-10">
+        <Reveal className="shell">
+          <RoutingDiagram variant="light" />
+        </Reveal>
       </section>
 
-      <section className="border-b border-line bg-white py-14 sm:py-16">
+      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
         <div className="shell">
-          <h2 className="h2">{comparePage.whichIsRight.title}</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
+          <Reveal>
+            <h2 className="h2">{comparePage.whichIsRight.title}</h2>
+          </Reveal>
+          <Reveal className="reveal-stagger mt-7 grid gap-5 md:grid-cols-3">
             {comparePage.whichIsRight.scenarios.map((scenario, index) => (
-              <article
-                key={scenario.title}
-                className="group rounded-xl border border-line bg-paper/50 p-5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md"
-              >
-                <span className="mb-3 grid h-8 w-8 place-items-center rounded-md bg-mint font-mono text-[13px] font-semibold text-green-700 transition-colors duration-200 ease-out num group-hover:bg-emerald-600 group-hover:text-white">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="h4">{scenario.title}</h3>
-                <p className="mt-2 body-sm">{scenario.body}</p>
-              </article>
+              <TiltCard key={scenario.title} maxTilt={2.5}>
+                <article className="group fx-card h-full p-5 sm:p-6">
+                  <span className="mb-3 grid h-8 w-8 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="h4">{scenario.title}</h3>
+                  <p className="mt-2 body-sm">{scenario.body}</p>
+                </article>
+              </TiltCard>
             ))}
-          </div>
+          </Reveal>
+
+          {/* Interactive Scenario Stress-Test Bar */}
+          <Reveal delay={80} className="mt-10 rounded-2xl border border-slate-200 bg-gradient-to-br from-[#ECFDF5]/65 via-white to-[#EEF2FF]/65 p-5 shadow-card sm:p-7">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+              <div>
+                <p className="eyebrow">Interactive check</p>
+                <h3 className="h3 mt-1 text-ink">Compare side by side by situation</h3>
+              </div>
+              <SlidingTabs
+                ariaLabel="Pick comparison scenario"
+                value={activeStressId}
+                onChange={setActiveStressId}
+                options={stressScenarios.map((item) => ({
+                  id: item.id,
+                  label: item.label,
+                }))}
+              />
+            </div>
+
+            <div key={activeStress.id} className="mt-5 grid gap-4 md:grid-cols-3 fade-in">
+              <div className="surface-dark rounded-xl p-5 text-white">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                  {comparePage.table.columns.product}
+                </p>
+                <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-white num">
+                  {activeStress.product}
+                </p>
+              </div>
+              <div className="fx-card p-5">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  {comparePage.table.columns.cloud}
+                </p>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 num">
+                  {activeStress.cloud}
+                </p>
+              </div>
+              <div className="fx-card p-5">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  {comparePage.table.columns.isp}
+                </p>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 num">
+                  {activeStress.isp}
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="border-b border-line bg-paper py-14 sm:py-16">
+      <section className="bg-fintech-indigo border-b border-slate-200 py-14 sm:py-16">
         <div className="shell">
           <h2 className="h2">{comparePage.table.title}</h2>
 
-          <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-card">
+          <div className="mt-7 max-w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card transition-shadow duration-300 ease-smooth hover:shadow-md">
             <ScrollableRail
               ariaLabel="Full comparison table"
               hint="Scroll table horizontally"
-              controlsClassName="mb-0 border-b border-line bg-paper/80 px-4 py-2"
+              controlsClassName="mb-0 border-b border-slate-200 bg-slate-50 px-4 py-2"
             >
               <table className="doc-table min-w-[900px]">
                 <thead>
                   <tr>
                     <th scope="col" className="w-[190px]" />
-                    <th scope="col" className="bg-mint/60 text-green-700">
-                      <span className="block">{comparePage.table.columns.product}</span>
-                      <span className="mt-1 inline-flex rounded-full border border-emerald-200 bg-white px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal text-green-700">
+                    <th scope="col" className="border-t-2 border-t-emerald-600 bg-emerald-50/50 text-emerald-800">
+                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-emerald-800">
+                        {comparePage.table.columns.product}
+                      </span>
+                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-emerald-700">
                         Dedicated
                       </span>
                     </th>
                     <th scope="col">
-                      <span className="block">{comparePage.table.columns.cloud}</span>
-                      <span className="mt-1 inline-flex rounded-full border border-line bg-white px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal text-slate-600">
+                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-ink">
+                        {comparePage.table.columns.cloud}
+                      </span>
+                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-slate-500">
                         Self-managed
                       </span>
                     </th>
                     <th scope="col">
-                      <span className="block">{comparePage.table.columns.isp}</span>
-                      <span className="mt-1 inline-flex rounded-full border border-line bg-white px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal text-slate-600">
+                      <span className="block font-display text-sm font-semibold normal-case tracking-normal text-ink">
+                        {comparePage.table.columns.isp}
+                      </span>
+                      <span className="mt-1 block text-[11px] font-medium normal-case tracking-normal text-slate-500">
                         Router dependent
                       </span>
                     </th>
@@ -79,7 +187,7 @@ export function ComparePage() {
                       <th scope="row" className="text-sm font-semibold text-slate-700 sm:text-[15px]">
                         {row.label}
                       </th>
-                      <td className="bg-mint/40 font-medium text-slate-900 num">{row.product}</td>
+                      <td className="bg-emerald-50/30 font-medium text-ink num">{row.product}</td>
                       <td className="num">{row.cloud}</td>
                       <td className="num">{row.isp}</td>
                     </tr>
@@ -89,37 +197,103 @@ export function ComparePage() {
             </ScrollableRail>
           </div>
 
-          <p className="mt-6 w-full max-w-full rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3.5 text-base leading-relaxed text-amber-900 sm:max-w-4xl">
+          <p className="mt-6 w-full max-w-full rounded-xl border border-indigo-200 bg-[#EEF2FF]/85 px-4 py-3.5 text-base leading-relaxed text-indigo-950 sm:max-w-4xl">
             {comparePage.costNote}
           </p>
         </div>
       </section>
 
-      <section className="border-b border-line bg-white py-14 sm:py-16">
+      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
         <div className="shell">
-          <h2 className="h2">{comparePage.whatEachInvolves.title}</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {comparePage.whatEachInvolves.options.map((option) => (
-              <div
-                key={option.title}
-                className="rounded-xl border border-line bg-white p-5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-md"
-              >
-                <h3 className="h4">{option.title}</h3>
-                <ol className="mt-3.5 space-y-2.5">
-                  {option.steps.map((step, index) => (
-                    <li key={step} className="flex gap-2.5 body-sm">
-                      <span className="mt-[4px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper font-mono text-[12px] text-muted">
-                        {index + 1}
-                      </span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
+          <Reveal>
+            <h2 className="h2">{comparePage.whatEachInvolves.title}</h2>
+          </Reveal>
+          <Reveal className="reveal-stagger mt-7 grid gap-5 md:grid-cols-3">
+            {comparePage.whatEachInvolves.options.map((option, optIdx) => {
+              const isFlipped = Boolean(flippedOptions[option.title]);
+              const colKey = optIdx === 0 ? 'product' : optIdx === 1 ? 'cloud' : 'isp';
+              return (
+                <TiltCard key={option.title} maxTilt={2.3} className="h-full">
+                  <FlipCard3D
+                    flipped={isFlipped}
+                    front={
+                      <div className="fx-card flex h-full flex-col justify-between bg-white p-6">
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="h4">{option.title}</h3>
+                            <button
+                              type="button"
+                              onClick={() => toggleOptionFlip(option.title, true)}
+                              className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-800"
+                            >
+                              Summary ↻
+                            </button>
+                          </div>
+                          <ol className="mt-4 space-y-2.5">
+                            {option.steps.map((step, index) => (
+                              <li key={step} className="flex gap-2.5 body-sm">
+                                <span className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded bg-slate-100 font-mono text-[11px] font-semibold text-slate-600 num">
+                                  {index + 1}
+                                </span>
+                                <span>{step}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      </div>
+                    }
+                    back={
+                      <div className="surface-dark flex h-full flex-col justify-between rounded-2xl bg-[#0B1215] p-6 text-white">
+                        <div>
+                          <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+                            <h3 className="h4 text-white">{option.title}</h3>
+                            <button
+                              type="button"
+                              onClick={() => toggleOptionFlip(option.title, false)}
+                              className="whitespace-nowrap shrink-0 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/20"
+                            >
+                              ← Steps
+                            </button>
+                          </div>
+                          <dl className="mt-4 space-y-2.5 text-sm">
+                            <div className="flex items-baseline justify-between gap-3">
+                              <dt className="text-slate-400">Monthly cost</dt>
+                              <dd className="font-mono font-medium text-emerald-300 num">
+                                {comparePage.table.rows[0][colKey]}
+                              </dd>
+                            </div>
+                            <div className="flex items-baseline justify-between gap-3">
+                              <dt className="text-slate-400">Setup effort</dt>
+                              <dd className="text-right font-medium text-white">
+                                {comparePage.table.rows[3][colKey]}
+                              </dd>
+                            </div>
+                            <div className="flex items-baseline justify-between gap-3">
+                              <dt className="text-slate-400">Router restart</dt>
+                              <dd className="text-right text-slate-200">
+                                {comparePage.table.rows[4][colKey]}
+                              </dd>
+                            </div>
+                          </dl>
+                        </div>
+                        {optIdx === 0 ? (
+                          <ButtonLink to={comparePage.cta.to} variant="accent" size="sm" full className="mt-5">
+                            {comparePage.cta.label}
+                          </ButtonLink>
+                        ) : (
+                          <p className="mt-5 border-t border-white/10 pt-3 text-xs text-slate-400">
+                            {comparePage.table.rows[5][colKey]}
+                          </p>
+                        )}
+                      </div>
+                    }
+                  />
+                </TiltCard>
+              );
+            })}
+          </Reveal>
 
-          <div className="mt-9 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-9 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl footnote">
               {withPlaceholder.compareFootnote()}
             </p>

@@ -33,19 +33,23 @@ export function Accordion({ items, defaultOpenId = null, className }: AccordionP
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="group flex w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-200 ease-out hover:text-green-700 active:scale-[0.998]"
+                className="group flex w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-150 ease-smooth hover:text-ink"
               >
-                <span className="text-[16.5px] font-medium leading-snug sm:text-[17px]">{item.question}</span>
+                <span className="font-display text-[16px] font-semibold leading-snug text-ink sm:text-[17px]">{item.question}</span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-slate-600 transition-all duration-200 ease-out group-hover:border-emerald-500/50 group-hover:text-green-700',
-                    isOpen && 'rotate-45 border-emerald-500/50 bg-mint text-green-700',
+                    'relative mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors duration-200 ease-smooth group-hover:border-emerald-500/40 group-hover:text-emerald-700',
+                    isOpen && 'border-emerald-600 bg-emerald-600 text-white group-hover:border-emerald-600 group-hover:text-white',
                   )}
                 >
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
-                    <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
+                  <span className="h-[1.75px] w-3 rounded-full bg-current" />
+                  <span
+                    className={cn(
+                      'absolute h-3 w-[1.75px] rounded-full bg-current transition-all duration-200 ease-smooth',
+                      isOpen && 'rotate-90 scale-y-0 opacity-0',
+                    )}
+                  />
                 </span>
               </button>
             </h3>

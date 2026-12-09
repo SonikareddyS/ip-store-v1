@@ -44,13 +44,13 @@ export function LoginPage() {
   };
 
   return (
-    <section className="bg-paper pb-16 pt-8 sm:pb-20 sm:pt-12 lg:pt-14">
+    <section className="bg-fintech-paper pb-16 pt-8 sm:pb-20 sm:pt-12 lg:pt-14">
       <div className="shell">
         <div className="w-full max-w-[520px] text-left">
           <h1 className="h1">Log in</h1>
           <p className="mt-3 body-lg">{checkoutCopy.auth.body}</p>
 
-          <div className="card mt-7 p-6 transition-all duration-200 ease-out hover:border-emerald-500/40 hover:shadow-md sm:p-7">
+          <div className="card mt-7 p-6 transition-all duration-200 ease-smooth hover:border-emerald-500/40 hover:shadow-md sm:p-7">
             <Button
               variant="outline"
               full
