@@ -86,14 +86,18 @@ export function BrokerDetailPage() {
 
             <Reveal as="ol" className="reveal-stagger mt-6 space-y-3">
               {howItWorks.steps.map((step, index) => (
-                <li key={step.title} className="group fx-card flex gap-3.5 p-4">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <div>
-                    <p className="h4">{step.title}</p>
-                    <p className="body-sm mt-1">{step.body}</p>
-                  </div>
+                <li key={step.title}>
+                  <TiltCard maxTilt={2.6}>
+                    <div className="group fx-card flex gap-3.5 p-4">
+                      <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-emerald-200 bg-emerald-50 font-mono text-xs font-semibold text-emerald-700 num transition-colors duration-200 ease-smooth group-hover:border-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div>
+                        <p className="h4">{step.title}</p>
+                        <p className="body-sm mt-1">{step.body}</p>
+                      </div>
+                    </div>
+                  </TiltCard>
                 </li>
               ))}
             </Reveal>

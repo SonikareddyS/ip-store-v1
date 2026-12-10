@@ -385,7 +385,7 @@ export function SetupGuidesPage() {
                   </div>
                 }
                 back={
-                  <div className="surface-dark flex h-full flex-col justify-between rounded-2xl bg-[#0B1215] p-6 text-white">
+                  <div className="surface-dark flex h-full flex-col justify-between rounded-2xl p-6 text-white">
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">

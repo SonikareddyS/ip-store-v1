@@ -111,30 +111,36 @@ export function ComparePage() {
             </div>
 
             <div key={activeStress.id} className="mt-5 grid gap-4 md:grid-cols-3 fade-in">
-              <div className="surface-dark rounded-xl p-5 text-white">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                  {comparePage.table.columns.product}
-                </p>
-                <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-white num">
-                  {activeStress.product}
-                </p>
-              </div>
-              <div className="fx-card p-5">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  {comparePage.table.columns.cloud}
-                </p>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 num">
-                  {activeStress.cloud}
-                </p>
-              </div>
-              <div className="fx-card p-5">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  {comparePage.table.columns.isp}
-                </p>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 num">
-                  {activeStress.isp}
-                </p>
-              </div>
+              <TiltCard maxTilt={2.8} className="h-full">
+                <div className="surface-dark h-full rounded-xl p-5 text-white">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                    {comparePage.table.columns.product}
+                  </p>
+                  <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-white num">
+                    {activeStress.product}
+                  </p>
+                </div>
+              </TiltCard>
+              <TiltCard maxTilt={2.5} className="h-full">
+                <div className="fx-card h-full bg-white p-5">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    {comparePage.table.columns.cloud}
+                  </p>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 num">
+                    {activeStress.cloud}
+                  </p>
+                </div>
+              </TiltCard>
+              <TiltCard maxTilt={2.5} className="h-full">
+                <div className="fx-card h-full bg-white p-5">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    {comparePage.table.columns.isp}
+                  </p>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 num">
+                    {activeStress.isp}
+                  </p>
+                </div>
+              </TiltCard>
             </div>
           </Reveal>
         </div>
@@ -218,7 +224,7 @@ export function ComparePage() {
                   <FlipCard3D
                     flipped={isFlipped}
                     front={
-                      <div className="fx-card flex h-full flex-col justify-between p-6">
+                      <div className="fx-card flex h-full flex-col justify-between bg-white p-6">
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <h3 className="h4">{option.title}</h3>
@@ -244,7 +250,7 @@ export function ComparePage() {
                       </div>
                     }
                     back={
-                      <div className="surface-dark flex h-full flex-col justify-between rounded-2xl bg-[#0B1215] p-6 text-white">
+                      <div className="surface-dark flex h-full flex-col justify-between rounded-2xl p-6 text-white">
                         <div>
                           <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
                             <h3 className="h4 text-white">{option.title}</h3>

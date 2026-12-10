@@ -107,7 +107,7 @@ export function ComparePreview() {
         ) : (
           <div key="compare-cards" className="pop-in mt-10 grid items-stretch gap-5 md:grid-cols-3">
             <TiltCard maxTilt={2.5} className="h-full">
-              <article className="surface-dark flex h-full flex-col justify-between rounded-2xl bg-[#0B1215] p-6 text-white">
+              <article className="surface-dark flex h-full flex-col justify-between rounded-2xl p-6 text-white">
                 <div>
                   <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
                     <span className="font-display text-base font-semibold text-white">

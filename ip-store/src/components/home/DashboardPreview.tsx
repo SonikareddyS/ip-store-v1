@@ -79,7 +79,7 @@ export function DashboardPreview() {
               className="ambient-glow drift-aura -right-8 -top-8 h-60 w-60 bg-emerald-400/25"
             />
             <TiltCard maxTilt={3.5} float className="min-w-0">
-              <div className="surface-dark relative min-w-0 max-w-full overflow-hidden rounded-2xl bg-[#0B1215] p-5 sm:p-6">
+              <div className="surface-dark relative min-w-0 max-w-full overflow-hidden rounded-2xl p-5 sm:p-6">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"

@@ -14,9 +14,9 @@ function IpCard() {
       <div
         aria-hidden="true"
         className="ambient-glow drift-aura -bottom-8 -left-8 h-48 w-48 bg-sky-400/20"
-        style={{ animationDelay: '-8s' }}
+        style={{ animationDelay: '-8s', animationDuration: '27s' }}
       />
-      <TiltCard maxTilt={4.2} float>
+      <TiltCard maxTilt={4} float>
         <div className="surface-dark relative overflow-hidden rounded-2xl p-6 transition-shadow duration-300 ease-smooth hover:shadow-lift sm:p-7">
           {/* Specular top edge highlight + slow flowing beam */}
           <div
@@ -69,6 +69,7 @@ function IpCard() {
               </text>
               <path d="M204 46h30" stroke="rgba(226,232,240,0.14)" strokeWidth="1.3" />
               <path d="M204 46h30" stroke="#34D399" strokeWidth="1.5" className="packet-flow" />
+              <circle cx="195" cy="46" r="2.2" fill="#6EE7B7" className="packet-pulse-x" />
               <path d="m230 42 4 4-4 4" stroke="#34D399" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               <rect x="236" y="30" width="62" height="32" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(226,232,240,0.18)" />
               <text x="267" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">

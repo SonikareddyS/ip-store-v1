@@ -238,93 +238,98 @@
   }
 
   .bg-fintech-indigo {
-    background-color: #eaeff8;
+    background-color: #eef2ff;
     background-image:
-      radial-gradient(ellipse 70% 50% at 85% 15%, rgba(99, 102, 241, 0.09), transparent 65%),
-      radial-gradient(ellipse 55% 45% at 10% 90%, rgba(14, 165, 233, 0.08), transparent 60%),
-      linear-gradient(180deg, #ebf0f9 0%, #f1f5fb 52%, #e8eef7 100%);
+      radial-gradient(ellipse 70% 50% at 85% 15%, rgba(99, 102, 241, 0.1), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 10% 90%, rgba(14, 165, 233, 0.09), transparent 60%),
+      linear-gradient(180deg, #eef2ff 0%, #f0f9ff 52%, #e9eeff 100%);
     color: #334155;
   }
 
   .bg-fintech-mint {
-    background-color: #e7f4ee;
+    background-color: #ecfdf5;
     background-image:
-      radial-gradient(ellipse 70% 55% at 12% 10%, rgba(16, 185, 129, 0.12), transparent 62%),
+      radial-gradient(ellipse 70% 55% at 12% 10%, rgba(16, 185, 129, 0.13), transparent 62%),
       radial-gradient(ellipse 60% 45% at 90% 85%, rgba(20, 184, 166, 0.09), transparent 60%),
-      linear-gradient(180deg, #e7f5ef 0%, #eff9f5 52%, #e6f4ed 100%);
+      linear-gradient(180deg, #ecfdf5 0%, #f2fcf8 52%, #e6f8ef 100%);
     color: #334155;
   }
 
   .bg-fintech-warm {
-    background-color: #edf2f7;
+    background-color: #faf8f4;
     background-image:
-      radial-gradient(ellipse 65% 50% at 80% 0%, rgba(14, 165, 233, 0.08), transparent 62%),
-      radial-gradient(ellipse 55% 50% at 15% 100%, rgba(16, 185, 129, 0.07), transparent 65%),
-      linear-gradient(180deg, #f0f4f9 0%, #e9eff7 100%);
+      radial-gradient(ellipse 65% 50% at 82% 8%, rgba(245, 158, 11, 0.06), transparent 62%),
+      radial-gradient(ellipse 55% 50% at 14% 92%, rgba(16, 185, 129, 0.06), transparent 65%),
+      linear-gradient(180deg, #faf8f4 0%, #f5f2ea 55%, #f9f7f2 100%);
     color: #334155;
   }
 
   .bg-fintech-sky {
-    background-color: #e8f2fa;
+    background-color: #f0f9ff;
     background-image:
       radial-gradient(ellipse 70% 50% at 88% 12%, rgba(56, 189, 248, 0.13), transparent 62%),
       radial-gradient(ellipse 55% 45% at 14% 85%, rgba(16, 185, 129, 0.09), transparent 62%),
-      linear-gradient(180deg, #e9f3fb 0%, #f0f7fc 55%, #e7f1f9 100%);
+      linear-gradient(180deg, #f0f9ff 0%, #f4faff 55%, #e8f3fe 100%);
     color: #334155;
   }
 
   .bg-fintech-pricing {
-    background-color: #e9f2f2;
+    background-color: #ecf8f4;
     background-image:
-      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(16, 185, 129, 0.11), transparent 65%),
-      radial-gradient(ellipse 60% 45% at 90% 90%, rgba(99, 102, 241, 0.08), transparent 65%),
-      linear-gradient(180deg, #e8f3f0 0%, #eef4f9 55%, #e8eef6 100%);
+      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(16, 185, 129, 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 90% 90%, rgba(99, 102, 241, 0.09), transparent 65%),
+      linear-gradient(180deg, #ecfdf5 0%, #eef2ff 55%, #e8effd 100%);
     color: #334155;
   }
 
   .bg-fintech-paper {
-    background-color: #eaf0f7;
+    background-color: #f0f9ff;
     background-image:
       radial-gradient(ellipse 70% 45% at 15% 0%, rgba(16, 185, 129, 0.08), transparent 60%),
-      radial-gradient(ellipse 65% 45% at 90% 15%, rgba(56, 189, 248, 0.08), transparent 60%),
-      linear-gradient(180deg, #ecf2f8 0%, #e7edf5 100%);
+      radial-gradient(ellipse 65% 45% at 90% 15%, rgba(56, 189, 248, 0.09), transparent 60%),
+      linear-gradient(180deg, #f0f9ff 0%, #eef2ff 100%);
     color: #334155;
   }
 
   .surface-dark {
     position: relative;
     isolation: isolate;
-    background-color: #091119;
+    background-color: #070d19;
     background-image:
-      radial-gradient(70% 75% at 100% 0%, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0) 70%),
-      radial-gradient(60% 65% at 0% 100%, rgba(56, 189, 248, 0.13) 0%, rgba(56, 189, 248, 0) 70%),
-      linear-gradient(140deg, #070d16 0%, #0b1926 52%, #0c2b27 100%);
+      radial-gradient(70% 75% at 100% 0%, rgba(16, 185, 129, 0.19) 0%, rgba(16, 185, 129, 0) 70%),
+      radial-gradient(60% 65% at 0% 100%, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0) 70%),
+      linear-gradient(140deg, #070d19 0%, #0b1b2b 52%, #0d2b26 100%);
     border: 1px solid rgba(255, 255, 255, 0.13);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.09),
-      0 24px 56px -22px rgba(7, 13, 22, 0.68);
+      0 24px 56px -22px rgba(7, 13, 25, 0.72);
     color: #e2e8f0;
   }
 
   /* High-craft fintech bento card with crisp elevation & smooth 3D-ready hover. */
   .fx-card {
-    @apply max-w-full rounded-2xl bg-white/95 text-left backdrop-blur-sm;
-    border: 1px solid rgba(203, 213, 225, 0.72);
+    @apply max-w-full rounded-2xl bg-white text-left;
+    border: 1px solid rgba(203, 213, 225, 0.78);
     box-shadow:
       0 1px 2px rgba(15, 23, 42, 0.04),
       0 10px 28px -12px rgba(15, 23, 42, 0.09);
     transition:
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .fx-card:hover {
-    transform: translate3d(0, -4px, 0);
+    transform: translate3d(0, -3px, 0);
     border-color: rgba(16, 185, 129, 0.48);
     box-shadow:
       0 6px 14px -4px rgba(16, 185, 129, 0.1),
       0 20px 40px -14px rgba(15, 23, 42, 0.14);
+  }
+
+  /* Inside TiltCard, prevent vertical hover/click jumps that can shift inner text. */
+  .tilt-surface .fx-card:hover {
+    transform: none;
   }
 
   .fx-card-dark {
@@ -332,9 +337,9 @@
     border: 1px solid rgba(255, 255, 255, 0.11);
     background: rgba(255, 255, 255, 0.045);
     transition:
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .fx-card-dark:hover {
@@ -392,11 +397,11 @@
 
   .reveal-stagger > * {
     opacity: 0;
-    transform: perspective(1100px) translate3d(0, 22px, -20px) rotateX(3.5deg) scale(0.965);
+    transform: perspective(1100px) translate3d(0, 22px, -20px) rotateX(3.5deg) scale(0.968);
     transform-origin: center top;
     transition:
-      opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
   }
 
@@ -406,17 +411,17 @@
   }
 
   .reveal.is-visible.reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(2) { transition-delay: 95ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(3) { transition-delay: 190ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(4) { transition-delay: 285ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(5) { transition-delay: 380ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(6) { transition-delay: 475ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(7) { transition-delay: 570ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(8) { transition-delay: 665ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(9) { transition-delay: 760ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(10) { transition-delay: 855ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(11) { transition-delay: 950ms; }
-  .reveal.is-visible.reveal-stagger > *:nth-child(12) { transition-delay: 1045ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(2) { transition-delay: 90ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(3) { transition-delay: 180ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(4) { transition-delay: 270ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(5) { transition-delay: 360ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(6) { transition-delay: 450ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(7) { transition-delay: 540ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(8) { transition-delay: 630ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(9) { transition-delay: 720ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(10) { transition-delay: 810ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(11) { transition-delay: 900ms; }
+  .reveal.is-visible.reveal-stagger > *:nth-child(12) { transition-delay: 990ms; }
 
   .pop-in > * {
     animation: pop-up-card 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -459,7 +464,7 @@
     }
   }
 
-  /* Animated SVG packet stream along dashed connectors — calm, steady flow. */
+  /* Animated SVG packet stream & traveling signal pulses along connectors. */
   .packet-flow {
     stroke-dasharray: 7 9;
     animation: packet-stream 2.2s linear infinite;
@@ -474,9 +479,57 @@
     }
   }
 
-  /* Slow, calm drifting ambient glow behind focal product frames (22s). */
+  .packet-pulse-x {
+    animation: packet-pulse-x 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .packet-pulse-y {
+    animation: packet-pulse-y 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .packet-pulse-delay {
+    animation-delay: 0.75s;
+  }
+
+  @keyframes packet-pulse-x {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(44px, 0, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes packet-pulse-y {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(0, 16px, 0);
+      opacity: 0;
+    }
+  }
+
+  /* Slow, calm drifting ambient glow behind focal product frames (25s). */
   .drift-aura {
-    animation: drift-aura 22s ease-in-out infinite alternate;
+    animation: drift-aura 25s ease-in-out infinite alternate;
     will-change: transform, opacity;
   }
 
@@ -612,7 +665,7 @@
 
   /* ---------------- 3D tilt & Y-axis flip primitives ---------------- */
   .perspective-1200 {
-    perspective: 1600px;
+    perspective: 1100px;
   }
 
   .preserve-3d {
@@ -627,7 +680,7 @@
   .flip-card-inner {
     display: grid;
     transform-style: preserve-3d;
-    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 920ms cubic-bezier(0.34, 1.36, 0.64, 1);
     will-change: transform;
   }
 
@@ -659,7 +712,7 @@
 
   .tilt-surface {
     transform-style: preserve-3d;
-    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 480ms cubic-bezier(0.34, 1.36, 0.64, 1);
     will-change: transform;
   }
 
@@ -725,7 +778,9 @@
   .drift-aura,
   .float-subtle,
   .flow-beam,
-  .packet-flow {
+  .packet-flow,
+  .packet-pulse-x,
+  .packet-pulse-y {
     animation: none !important;
   }
   .flow-marquee {

@@ -288,8 +288,8 @@ export function ReliabilityPage() {
             </TiltCard>
           </Reveal>
 
-          <TiltCard maxTilt={1.8} className="mt-8">
-            <div className="surface-dark grid gap-4 rounded-2xl bg-[#0B1215] p-6 text-white sm:grid-cols-[auto_1fr_1fr] sm:items-center sm:gap-6">
+          <TiltCard maxTilt={2.2} className="mt-8">
+            <div className="surface-dark grid gap-4 rounded-2xl p-6 text-white sm:grid-cols-[auto_1fr_1fr] sm:items-center sm:gap-6">
               <span className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
                 {reliabilityPage.reliability.whereWeRun.label}
               </span>

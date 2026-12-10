@@ -196,7 +196,7 @@ export function BrokersPage() {
               </div>
 
               <TiltCard maxTilt={2.2} className="min-w-0">
-                <div className="surface-dark relative overflow-hidden rounded-2xl bg-[#0B1215] p-6 text-white">
+                <div className="surface-dark relative overflow-hidden rounded-2xl p-6 text-white">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"

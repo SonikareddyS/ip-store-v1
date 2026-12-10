@@ -49,8 +49,8 @@ interface StackedCardDeckProps {
 }
 
 /**
- * Interactive layered/stacked cards deck. Only the active card renders visible text
- * while behind cards fan cleanly with opaque shells so background text never bleeds through.
+ * Interactive 3D layered card deck with deepened Z-stacking, spring settle curves,
+ * and strict zero-bleed hiding on behind-stack cards.
  */
 export function StackedCardDeck({
   items,
@@ -69,7 +69,7 @@ export function StackedCardDeck({
 
   return (
     <div className={cn('perspective-1200 select-none', className)}>
-      <div className="preserve-3d relative min-h-[264px] sm:min-h-[252px]">
+      <div className="preserve-3d relative min-h-[272px] sm:min-h-[260px]">
         {items.map((item, idx) => {
           const offset = (idx - active + items.length) % items.length;
           const isFront = offset === 0;
@@ -78,12 +78,12 @@ export function StackedCardDeck({
 
           const depthTransform =
             offset === 0
-              ? 'perspective(1400px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
+              ? 'perspective(1100px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1)'
               : offset === 1
-                ? 'perspective(1400px) translate3d(0, 16px, -44px) rotateX(-3.5deg) scale(0.962)'
+                ? 'perspective(1100px) translate3d(0, 16px, -54px) rotateX(-3.5deg) scale(0.956)'
                 : offset === 2
-                  ? 'perspective(1400px) translate3d(0, 30px, -84px) rotateX(-6deg) scale(0.924)'
-                  : 'perspective(1400px) translate3d(0, 38px, -110px) rotateX(-8deg) scale(0.89)';
+                  ? 'perspective(1100px) translate3d(0, 30px, -104px) rotateX(-6deg) scale(0.914)'
+                  : 'perspective(1100px) translate3d(0, 42px, -142px) rotateX(-8deg) scale(0.878)';
 
           return (
             <button
@@ -98,11 +98,11 @@ export function StackedCardDeck({
                 zIndex: items.length - offset,
               }}
               className={cn(
-                'backface-hidden absolute inset-x-0 top-0 flex min-h-[222px] w-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-[620ms] ease-spring sm:p-6',
+                'backface-hidden preserve-3d absolute inset-x-0 top-0 flex min-h-[224px] w-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-[640ms] ease-spring sm:p-6',
                 isFront
                   ? cn(
                       styles.bg,
-                      'pointer-events-auto opacity-100 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.16)] ring-1 ring-ink/5',
+                      'pointer-events-auto opacity-100 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] ring-1 ring-ink/5 hover:border-emerald-400/70',
                     )
                   : isVisibleBackLayer
                     ? cn(styles.backShell, 'pointer-events-none opacity-100 shadow-card')
@@ -111,8 +111,8 @@ export function StackedCardDeck({
             >
               <div
                 className={cn(
-                  'transition-opacity duration-200',
-                  isFront ? 'opacity-100' : 'pointer-events-none opacity-0 select-none',
+                  'transition-opacity duration-150',
+                  isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
                 )}
               >
                 <div className="flex items-center justify-between gap-3">
@@ -139,8 +139,8 @@ export function StackedCardDeck({
 
               <div
                 className={cn(
-                  'mt-4 flex items-center justify-between gap-3 border-t border-slate-200/75 pt-3 text-xs transition-opacity duration-200',
-                  isFront ? 'opacity-100' : 'pointer-events-none opacity-0 select-none',
+                  'mt-4 flex items-center justify-between gap-3 border-t border-slate-200/75 pt-3 text-xs transition-opacity duration-150',
+                  isFront ? 'opacity-100' : 'pointer-events-none select-none opacity-0',
                 )}
               >
                 <span className={cn('font-medium', styles.badge)}>

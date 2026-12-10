@@ -250,7 +250,7 @@ function PlanCard({
   const backFace = (
     <article
       className={cn(
-        'surface-dark relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-[#0B1215] p-7 text-white sm:p-9',
+        'surface-dark relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-7 text-white sm:p-9',
         highlighted && 'ring-2 ring-emerald-400/70',
       )}
     >
