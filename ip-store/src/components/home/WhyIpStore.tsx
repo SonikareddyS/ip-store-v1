@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { whyIpStore } from '@/config/siteConfig';
 import { SmartLink } from '@/components/ui/SmartLink';
-import { TiltCard } from '@/components/ui/Card3D';
 import { Reveal } from '@/components/ui/Reveal';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
 import { cn } from '@/lib/cn';
@@ -181,7 +180,7 @@ export function WhyIpStore() {
   }, [triggerHighlight]);
 
   return (
-    <section id="why-ip-store" className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
+    <section id="why-ip-store" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
       <div className="shell">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">{whyIpStore.eyebrow}</p>
@@ -190,44 +189,45 @@ export function WhyIpStore() {
         </Reveal>
 
         <ScrollableRail
-          className="mt-10 pb-1 sm:overflow-visible"
+          className="mt-12 pb-1 sm:overflow-visible"
           ariaLabel="Why IP Store pillars"
           hint="Swipe pillars"
         >
-          <Reveal className="reveal-stagger flex snap-x snap-mandatory gap-5 sm:grid sm:grid-cols-2">
-            {whyIpStore.cards.map((card) => {
+          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-8 border-y border-slate-300/75 py-8 sm:grid sm:grid-cols-2 sm:gap-0 sm:py-0">
+            {whyIpStore.cards.map((card, index) => {
               const isHighlighted = highlightedId === card.id;
+              const isRightCol = index % 2 === 1;
+              const isBottomRow = index >= 2;
               return (
-                <TiltCard
+                <article
                   key={card.id}
-                  maxTilt={3.2}
-                  className="w-[84%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                  id={card.id}
+                  className={cn(
+                    'group flex w-[84%] max-w-[340px] shrink-0 snap-start scroll-mt-[84px] flex-col justify-between transition-colors duration-300 ease-smooth sm:w-auto sm:max-w-none sm:py-9',
+                    isRightCol ? 'sm:border-l sm:border-slate-300/75 sm:pl-9' : 'sm:pr-9',
+                    isBottomRow && 'sm:border-t sm:border-slate-300/75',
+                    isHighlighted && 'rounded-xl bg-emerald-50/80 px-5 ring-2 ring-emerald-600/50 sm:px-7',
+                  )}
                 >
-                  <article
-                    id={card.id}
-                    className={cn(
-                      'group fx-card flex h-full scroll-mt-[84px] flex-col justify-between p-6 sm:p-7',
-                      isHighlighted && 'ring-2 ring-emerald-600/60 bg-emerald-50/35',
-                    )}
-                  >
-                    <div>
-                      <div className="flex items-baseline gap-3">
-                        <h3 className="font-display text-[12px] font-semibold uppercase tracking-[0.1em] text-green-700">
-                          {card.title}
-                        </h3>
-                        <span aria-hidden="true" className="h-px flex-1 bg-slate-200" />
-                      </div>
-                      <p className="mt-3 h3 leading-snug text-ink">{card.lead}</p>
-                      <p className="mt-2.5 body-sm">{card.body}</p>
-                      <PillarSvg id={card.id} />
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center rounded-full border border-emerald-200/90 bg-white/90 px-3 py-1 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-800">
+                        {card.title}
+                      </span>
+                      <span className="font-mono text-xs font-semibold text-slate-400 num">
+                        0{index + 1}
+                      </span>
                     </div>
-                    {card.link ? (
-                      <SmartLink to={card.link.to} className="link-underline mt-5 inline-flex text-[15px]">
-                        {card.link.label}
-                      </SmartLink>
-                    ) : null}
-                  </article>
-                </TiltCard>
+                    <h3 className="mt-4 h3 leading-snug text-ink">{card.lead}</h3>
+                    <p className="mt-2.5 body-sm">{card.body}</p>
+                    <PillarSvg id={card.id} />
+                  </div>
+                  {card.link ? (
+                    <SmartLink to={card.link.to} className="link-underline mt-5 inline-flex text-[15px]">
+                      {card.link.label}
+                    </SmartLink>
+                  ) : null}
+                </article>
               );
             })}
           </Reveal>

@@ -102,6 +102,103 @@ const groupByIndex: Record<number, Exclude<ClauseGroup, 'all'>> = {
   9: 'limits',
 };
 
+type RuleMotionKind = 'pulse' | 'slide' | 'lock' | 'float';
+
+const ruleMotionMeta: Array<{
+  motion: RuleMotionKind;
+  badgeShape: string;
+  cue: string;
+}> = [
+  { motion: 'pulse', badgeShape: 'rounded-full', cue: 'Identity gate' },
+  { motion: 'slide', badgeShape: 'rounded-lg rotate-45', cue: 'Key + IP pair' },
+  { motion: 'pulse', badgeShape: 'rounded-xl', cue: '1-to-1 trace' },
+  { motion: 'lock', badgeShape: 'rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm', cue: 'OAuth + 2FA' },
+  { motion: 'slide', badgeShape: 'rounded-r-xl rounded-l-sm', cue: 'Exchange tag' },
+  { motion: 'float', badgeShape: 'rounded-t-full rounded-b-lg', cue: '10 orders/s cap' },
+  { motion: 'float', badgeShape: 'rounded-full', cue: 'Family only' },
+  { motion: 'lock', badgeShape: 'rounded-xl', cue: '1 backup IP' },
+  { motion: 'float', badgeShape: 'rounded-lg', cue: '1 change/week' },
+  { motion: 'slide', badgeShape: 'rounded-tr-2xl rounded-bl-2xl rounded-tl-md rounded-br-md', cue: '1 April 2026' },
+];
+
+function RuleGlyph({ index }: { index: number }) {
+  const unrotate = index === 1 ? '-rotate-45' : '';
+  switch (index) {
+    case 0:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <circle cx="10" cy="10" r="6.5" stroke="currentColor" strokeWidth="1.6" />
+          <path d="m6 14 8-8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 1:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <circle cx="7" cy="10" r="3" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M10 10h6m-2 0v2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 2:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <circle cx="5" cy="10" r="2.2" fill="currentColor" />
+          <circle cx="15" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M7.5 10h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 3:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <rect x="4.5" y="9" width="11" height="7" rx="2" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M7 9V7a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 4:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <path d="M4 5.5h7.5l4.5 4.5-4.5 4.5H4V5.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <circle cx="7.5" cy="10" r="1.2" fill="currentColor" />
+        </svg>
+      );
+    case 5:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <path d="M4 13.5a6.5 6.5 0 0 1 12 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="m10 13.5 3-4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 6:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <circle cx="7.5" cy="7.5" r="2.3" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="13" cy="8.5" r="1.8" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M4 15c.6-2 2.2-3 3.5-3s2.9 1 3.5 3M11.2 15c.4-1.4 1.5-2.2 2.6-2.2s2 .8 2.4 2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 7:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <rect x="4" y="4.5" width="12" height="4.5" rx="1.2" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="4" y="11" width="12" height="4.5" rx="1.2" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2.5 2" />
+        </svg>
+      );
+    case 8:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <rect x="4" y="5" width="12" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M7.5 3.5V6M12.5 3.5V6M4 8.5h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" className={unrotate} aria-hidden="true">
+          <path d="M10 3.5 16 6v4.2c0 3.4-2.3 5.9-6 7.3-3.7-1.4-6-3.9-6-7.3V6l6-2.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="m7.8 10.3 1.5 1.5 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+  }
+}
+
 /** /sebi-static-ip-rule — architectural visual storytelling + dark compliance explorer (zero card clutter). */
 export function SebiRulePage() {
   useDocumentMeta(seo.sebiRule);
@@ -202,7 +299,7 @@ export function SebiRulePage() {
             </div>
           </Reveal>
 
-          <Reveal className="mt-9 grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+          <Reveal className="mt-9 grid items-stretch gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
             <div className="min-w-0">
               <StackedCardDeck
                 activeIndex={activeWhyCard}
@@ -229,8 +326,8 @@ export function SebiRulePage() {
               />
             </div>
 
-            {/* Open hairline-divided selector rows — zero nested boxes */}
-            <div className="divide-y divide-emerald-900/10 border-y border-emerald-900/10">
+            {/* Open hairline-divided selector rows — equal-height aligned to deck */}
+            <div className="flex h-full flex-col justify-between divide-y divide-emerald-900/12 border-y border-emerald-900/12">
               {whyItMattersCards.map((card, idx) => {
                 const selected = activeWhyCard === idx;
                 return (
@@ -241,31 +338,31 @@ export function SebiRulePage() {
                     onClick={() => setActiveWhyCard(idx)}
                     aria-pressed={selected}
                     className={cn(
-                      'group relative flex w-full items-start gap-4 px-4 py-4 text-left transition-all duration-200 ease-smooth sm:px-5',
-                      selected ? 'bg-white/90' : 'hover:bg-white/55',
+                      'group relative flex flex-1 min-h-[82px] w-full items-center gap-4 px-4 py-4 text-left transition-all duration-[240ms] ease-smooth sm:px-5',
+                      selected ? 'bg-white/95' : 'hover:bg-white/60',
                     )}
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'absolute inset-y-2 left-0 w-[3px] rounded-full transition-all duration-200',
-                        selected ? 'bg-emerald-600 opacity-100' : 'bg-emerald-500/40 opacity-0 group-hover:opacity-60',
+                        'absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-all duration-[240ms] ease-smooth',
+                        selected ? 'bg-emerald-600 opacity-100' : 'bg-emerald-500/45 opacity-0 group-hover:opacity-65',
                       )}
                     />
                     <span
                       className={cn(
-                        'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors duration-200',
-                        selected ? 'bg-emerald-600 text-white' : 'bg-emerald-100/80 text-emerald-800',
+                        'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors duration-[240ms] ease-smooth',
+                        selected ? 'bg-emerald-600 text-white' : 'bg-emerald-100/90 text-emerald-800',
                       )}
                     >
                       {card.icon}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
                           {card.tag}
                         </span>
-                        <span className="font-mono text-xs text-slate-400 num">0{idx + 1}</span>
+                        <span className="font-mono text-xs font-medium text-slate-600 num">0{idx + 1}</span>
                       </div>
                       <h3 className="mt-1 font-display text-[15.5px] font-semibold leading-snug text-ink">
                         {card.title}
@@ -410,7 +507,7 @@ export function SebiRulePage() {
         </div>
       </section>
 
-      {/* Chapter 4: Deep Obsidian Compliance Stage — Interactive Point-by-Point Visual Explorer (replaces 10-card grid) */}
+      {/* Chapter 4: Deep Obsidian Compliance Stage — Aligned Left Points + Fixed-Size Non-Scrollable Right Popup Card */}
       <section className="surface-dark bg-fintech-grid-dark relative overflow-hidden border-y border-white/10 py-16 text-white sm:py-24">
         <div
           aria-hidden="true"
@@ -452,66 +549,91 @@ export function SebiRulePage() {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10">
-            {/* Left: Interactive numbered hairline list (zero boxes) */}
-            <ol key={clauseGroup} className="fade-in divide-y divide-white/10 border-y border-white/10">
+          <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-[minmax(0,1fr)_500px] xl:grid-cols-[minmax(0,1fr)_540px] lg:gap-10">
+            {/* Left: Uniformly aligned rule points list with distinct badge shapes & micro-motion */}
+            <ol key={clauseGroup} className="rule-panel-enter flex h-full min-w-0 flex-col gap-2.5">
               {indexedPoints.map(({ item, originalIndex }) => {
                 const isActive = activePoint?.originalIndex === originalIndex;
                 const isFamilyAnchor = item.title === 'For you and your family only';
+                const visual = ruleMotionMeta[originalIndex] ?? ruleMotionMeta[0];
+                const badgeAnimClass =
+                  visual.motion === 'pulse'
+                    ? 'sebi-anim-pulse'
+                    : visual.motion === 'slide'
+                      ? 'sebi-anim-slide'
+                      : visual.motion === 'lock'
+                        ? 'sebi-anim-lock'
+                        : '';
                 return (
                   <li
                     key={item.title}
                     id={isFamilyAnchor ? 'family-accounts' : undefined}
-                    className="scroll-mt-[88px]"
+                    className="min-w-0 scroll-mt-[88px]"
                   >
                     <button
                       type="button"
+                      data-active={isActive}
                       onMouseEnter={() => setActiveRuleIndex(originalIndex)}
+                      onFocus={() => setActiveRuleIndex(originalIndex)}
                       onClick={() => setActiveRuleIndex(originalIndex)}
                       aria-current={isActive ? 'step' : undefined}
                       className={cn(
-                        'group relative flex w-full items-start gap-4 px-3 py-4 text-left transition-all duration-200 ease-smooth sm:px-4',
-                        isActive ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]',
+                        'sebi-rule-item group relative flex h-[84px] min-h-[84px] w-full min-w-0 items-center gap-4 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-[260ms] ease-smooth sm:px-5',
+                        visual.motion === 'float' && 'sebi-motion-float',
+                        isActive
+                          ? 'border-emerald-400/60 bg-white/[0.095] shadow-[0_12px_28px_-14px_rgba(16,185,129,0.35)]'
+                          : 'border-white/12 bg-white/[0.03] hover:border-emerald-400/35 hover:bg-white/[0.06]',
                       )}
                     >
                       <span
-                        aria-hidden="true"
                         className={cn(
-                          'absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-all duration-200',
-                          isActive ? 'bg-emerald-400 opacity-100' : 'bg-emerald-400/40 opacity-0 group-hover:opacity-60',
-                        )}
-                      />
-                      <span
-                        className={cn(
-                          'mt-0.5 font-mono text-sm font-semibold transition-colors num',
-                          isActive ? 'text-emerald-400' : 'text-slate-500 group-hover:text-slate-300',
+                          'grid h-9 w-9 shrink-0 place-items-center border transition-all duration-[260ms] ease-smooth',
+                          visual.badgeShape,
+                          badgeAnimClass,
+                          isActive
+                            ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
+                            : 'border-white/15 bg-white/[0.05] text-slate-300 group-hover:border-emerald-400/50 group-hover:text-emerald-300',
                         )}
                       >
-                        {String(originalIndex + 1).padStart(2, '0')}
+                        <RuleGlyph index={originalIndex} />
                       </span>
+
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <h3
-                            className={cn(
-                              'font-display text-[15.5px] font-semibold leading-snug transition-colors',
-                              isActive ? 'text-white' : 'text-slate-200 group-hover:text-white',
-                            )}
-                          >
-                            {item.title}
-                          </h3>
+                          <div className="flex min-w-0 items-center gap-2">
+                            <span
+                              className={cn(
+                                'shrink-0 font-mono text-xs font-semibold transition-colors duration-[240ms] ease-smooth num',
+                                isActive ? 'text-emerald-300' : 'text-slate-400 group-hover:text-slate-200',
+                              )}
+                            >
+                              {String(originalIndex + 1).padStart(2, '0')}
+                            </span>
+                            <h3
+                              className={cn(
+                                'truncate font-display text-[15px] font-semibold leading-snug transition-colors duration-[240ms] ease-smooth',
+                                isActive ? 'text-white' : 'text-slate-100 group-hover:text-white',
+                              )}
+                            >
+                              {item.title}
+                            </h3>
+                          </div>
                           <span
-                            aria-hidden="true"
                             className={cn(
-                              'font-mono text-xs transition-transform duration-200',
-                              isActive
-                                ? 'translate-x-0 text-emerald-400'
-                                : '-translate-x-1 text-slate-600 opacity-0 group-hover:translate-x-0 group-hover:opacity-100',
+                              'shrink-0 font-mono text-[10.5px] uppercase tracking-wider transition-all duration-[240ms] ease-smooth',
+                              visual.motion === 'slide' && 'sebi-anim-slide',
+                              isActive ? 'text-emerald-300' : 'text-slate-400 group-hover:text-emerald-300',
                             )}
                           >
-                            →
+                            {visual.cue}
                           </span>
                         </div>
-                        <p className="mt-1 line-clamp-2 text-[13.5px] leading-relaxed text-slate-400">
+                        <p
+                          className={cn(
+                            'mt-1 truncate text-[13.5px] leading-snug transition-colors duration-[240ms] ease-smooth',
+                            isActive ? 'text-slate-200' : 'text-slate-300/90 group-hover:text-slate-200',
+                          )}
+                        >
                           {item.forYou}
                         </p>
                       </div>
@@ -519,13 +641,13 @@ export function SebiRulePage() {
 
                     {/* Inline morph-expanding mobile/tablet visual preview */}
                     <div data-open={isActive} className="morph-expand lg:hidden">
-                      <div className="pb-4 pl-10 pr-2">
-                        <SebiRuleGraphic index={originalIndex} />
-                        <p className="mt-3 text-xs font-medium uppercase tracking-wider text-emerald-400">
+                      <div className="px-2 pb-3 pt-2">
+                        <SebiRuleGraphic index={originalIndex} compact />
+                        <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-emerald-300">
                           Rule summary
                         </p>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-200">{item.what}</p>
-                        <p className="mt-2 font-mono text-[11.5px] text-slate-400">
+                        <p className="mt-1 text-sm leading-relaxed text-slate-100">{item.what}</p>
+                        <p className="mt-2 font-mono text-[11.5px] text-slate-300">
                           Source: {item.source}
                         </p>
                       </div>
@@ -535,97 +657,129 @@ export function SebiRulePage() {
               })}
             </ol>
 
-            {/* Right: Sticky 3D-tilted Visual Compliance Stage (Desktop) */}
+            {/* Right: Fixed-width (500px/540px) & Fixed-height (480px) NON-SCROLLABLE popup card (Desktop) */}
             {activePoint ? (
-              <div className="hidden lg:sticky lg:top-24 lg:block">
-                <TiltCard maxTilt={2.8}>
-                  <div
-                    key={activePoint.originalIndex}
-                    className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 p-7 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] backdrop-blur-sm fade-in"
-                  >
-                    <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs font-bold text-emerald-700 num">
-                          Rule {String(activePoint.originalIndex + 1).padStart(2, '0')} / 10
-                        </span>
-                        <span className="text-slate-300">·</span>
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          {groupByIndex[activePoint.originalIndex] === 'access'
-                            ? 'API & IP access'
-                            : groupByIndex[activePoint.originalIndex] === 'safety'
-                              ? 'Security & backup'
-                              : 'Family, limits & date'}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          aria-label="Previous rule"
-                          onClick={() => {
-                            const prevIdx =
-                              (activePointPosition - 1 + indexedPoints.length) % indexedPoints.length;
-                            setActiveRuleIndex(indexedPoints[prevIdx].originalIndex);
-                          }}
-                          className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition-colors hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800"
+              <div className="hidden h-full w-full min-w-0 lg:block">
+                <div className="w-full lg:sticky lg:top-24">
+                  {(() => {
+                    const activeMeta = ruleMotionMeta[activePoint.originalIndex] ?? ruleMotionMeta[0];
+                    const panelAnimClass =
+                      activeMeta.motion === 'pulse'
+                        ? 'sebi-panel-pulse'
+                        : activeMeta.motion === 'slide'
+                          ? 'sebi-panel-slide'
+                          : activeMeta.motion === 'lock'
+                            ? 'sebi-panel-lock'
+                            : 'sebi-panel-float';
+                    return (
+                      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] lg:h-[480px] lg:min-h-[480px] lg:max-h-[480px]">
+                        <div
+                          key={activePoint.originalIndex}
+                          className={cn(panelAnimClass, 'flex h-full w-full flex-col justify-between overflow-hidden')}
                         >
-                          ←
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Next rule"
-                          onClick={() => {
-                            const nextIdx = (activePointPosition + 1) % indexedPoints.length;
-                            setActiveRuleIndex(indexedPoints[nextIdx].originalIndex);
-                          }}
-                          className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition-colors hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800"
-                        >
-                          →
-                        </button>
+                          {/* Top section: fixed header, fixed 2-line title slot, fixed graphic slot, and fixed 2-column explanation */}
+                          <div className="flex w-full flex-col overflow-hidden">
+                            <div className="flex h-9 shrink-0 items-center justify-between gap-3 border-b border-slate-200/90 pb-2.5">
+                              <div className="flex min-w-0 items-center gap-2">
+                                <span
+                                  className={cn(
+                                    'grid h-6 w-6 shrink-0 place-items-center border border-emerald-200 bg-emerald-50 text-emerald-800',
+                                    activeMeta.badgeShape,
+                                  )}
+                                >
+                                  <RuleGlyph index={activePoint.originalIndex} />
+                                </span>
+                                <span className="shrink-0 whitespace-nowrap font-mono text-xs font-bold text-emerald-800 num">
+                                  Rule {String(activePoint.originalIndex + 1).padStart(2, '0')} / 10
+                                </span>
+                                <span className="shrink-0 text-slate-300">·</span>
+                                <span className="truncate whitespace-nowrap font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                                  {groupByIndex[activePoint.originalIndex] === 'access'
+                                    ? 'API & IP access'
+                                    : groupByIndex[activePoint.originalIndex] === 'safety'
+                                      ? 'Security & backup'
+                                      : 'Family, limits & date'}
+                                </span>
+                              </div>
+
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  aria-label="Previous rule"
+                                  onClick={() => {
+                                    const prevIdx =
+                                      (activePointPosition - 1 + indexedPoints.length) % indexedPoints.length;
+                                    setActiveRuleIndex(indexedPoints[prevIdx].originalIndex);
+                                  }}
+                                  className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 transition-colors duration-[240ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800"
+                                >
+                                  ←
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label="Next rule"
+                                  onClick={() => {
+                                    const nextIdx = (activePointPosition + 1) % indexedPoints.length;
+                                    setActiveRuleIndex(indexedPoints[nextIdx].originalIndex);
+                                  }}
+                                  className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 transition-colors duration-[240ms] ease-smooth hover:border-emerald-500/60 hover:bg-emerald-50 hover:text-emerald-800"
+                                >
+                                  →
+                                </button>
+                              </div>
+                            </div>
+
+                            {/* Fixed-height title slot so graphic & text align identically across all 10 rules */}
+                            <div className="mt-3 flex h-[48px] shrink-0 items-center">
+                              <h3 className="line-clamp-2 font-display text-[19px] font-bold leading-[1.25] tracking-[-0.02em] text-ink">
+                                {activePoint.item.title}
+                              </h3>
+                            </div>
+
+                            {/* Fixed-height visual diagram slot */}
+                            <div className="mt-2.5 shrink-0">
+                              <SebiRuleGraphic index={activePoint.originalIndex} compact />
+                            </div>
+
+                            {/* Fixed 2-column non-scrollable explanation fitted cleanly inside 500-540px × 480px */}
+                            <div className="mt-3.5 grid grid-cols-2 items-start gap-5 border-t border-slate-200/85 pt-3">
+                              <div className="min-w-0">
+                                <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-600">
+                                  Rule summary
+                                </p>
+                                <ul className="mt-1.5 space-y-1">
+                                  {toBullets(activePoint.item.what).map((line) => (
+                                    <li key={line} className="text-[13.5px] leading-[1.48] text-slate-800">
+                                      {line}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+
+                              <div className="min-w-0">
+                                <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.08em] text-emerald-800">
+                                  What it means for you
+                                </p>
+                                <ul className="mt-1.5 space-y-1">
+                                  {toBullets(activePoint.item.forYou).map((line) => (
+                                    <li key={line} className="text-[13.5px] font-medium leading-[1.48] text-ink">
+                                      {line}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Fixed bottom source footer */}
+                          <p className="shrink-0 truncate border-t border-slate-200/90 pt-2.5 font-mono text-[11.5px] font-medium text-slate-700">
+                            Source: {activePoint.item.source}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-
-                    <h3 className="mt-5 font-display text-[22px] font-bold tracking-[-0.02em] text-ink">
-                      {activePoint.item.title}
-                    </h3>
-
-                    <div className="mt-5">
-                      <SebiRuleGraphic index={activePoint.originalIndex} />
-                    </div>
-
-                    <div className="mt-6 grid gap-5 border-t border-slate-200/80 pt-5 sm:grid-cols-2">
-                      <div>
-                        <p className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
-                          Rule summary
-                        </p>
-                        <ul className="mt-2 space-y-1.5">
-                          {toBullets(activePoint.item.what).map((line) => (
-                            <li key={line} className="text-[14.5px] leading-relaxed text-slate-700">
-                              {line}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div>
-                        <p className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-700">
-                          What it means for you
-                        </p>
-                        <ul className="mt-2 space-y-1.5">
-                          {toBullets(activePoint.item.forYou).map((line) => (
-                            <li key={line} className="text-[14.5px] font-medium leading-relaxed text-ink">
-                              {line}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <p className="mt-5 border-t border-slate-200/80 pt-4 font-mono text-xs text-slate-500 break-anywhere">
-                      Source: {activePoint.item.source}
-                    </p>
-                  </div>
-                </TiltCard>
+                    );
+                  })()}
+                </div>
               </div>
             ) : null}
           </div>
@@ -674,14 +828,14 @@ export function SebiRulePage() {
                       <span
                         className={cn(
                           'inline-flex w-fit shrink-0 items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider',
-                          isRequired ? 'text-emerald-700' : 'text-slate-500',
+                          isRequired ? 'text-emerald-800' : 'text-slate-600',
                         )}
                       >
                         <span
                           aria-hidden="true"
                           className={cn(
                             'h-2 w-2 rounded-full',
-                            isRequired ? 'bg-emerald-600' : 'bg-slate-400',
+                            isRequired ? 'bg-emerald-600' : 'bg-slate-500',
                           )}
                         />
                         {isRequired ? 'Static IP needed' : 'Not needed'}
@@ -694,7 +848,7 @@ export function SebiRulePage() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'grid h-8 w-8 shrink-0 place-items-center rounded-lg border text-sm font-semibold transition-all duration-200',
+                        'grid h-8 w-8 shrink-0 place-items-center rounded-lg border text-sm font-semibold transition-all duration-[240ms] ease-smooth',
                         isOpen
                           ? 'border-emerald-600 bg-emerald-600 text-white'
                           : 'border-slate-200 bg-white text-slate-600 group-hover:border-slate-300',
@@ -715,7 +869,7 @@ export function SebiRulePage() {
                             Get your static IP →
                           </ButtonLink>
                         ) : (
-                          <span className="shrink-0 font-mono text-xs text-slate-400">
+                          <span className="shrink-0 font-mono text-xs text-slate-600">
                             Applies only if placing orders through broker APIs.
                           </span>
                         )}

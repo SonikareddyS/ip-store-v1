@@ -6,10 +6,10 @@ import { Reveal } from '@/components/ui/Reveal';
 /** Section 12: high-contrast obsidian closing call to action, left-aligned. */
 export function FinalCta() {
   return (
-    <section className="bg-fintech-indigo border-b border-slate-200/80 py-16 sm:py-20">
+    <section className="bg-fintech-sky border-b border-slate-200/80 py-16 sm:py-20">
       <div className="shell">
         <Reveal>
-          <TiltCard maxTilt={2.5} float>
+          <TiltCard maxTilt={2.5} float tone="dark">
             <div className="surface-dark bg-fintech-grid-dark relative overflow-hidden rounded-2xl px-6 py-12 text-white sm:px-12 sm:py-14">
               <div
                 aria-hidden="true"

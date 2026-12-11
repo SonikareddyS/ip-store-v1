@@ -12,6 +12,101 @@
 @layer base {
   :root {
     color-scheme: light;
+
+    /* ================================================================
+     * Centralized Background Gradient Palette Tokens
+     * Update these tokens in one place when applying the team palette.
+     * ================================================================ */
+    --bg-page-body: #f8fafc;
+
+    /* Deep Obsidian-Emerald Anchor Tokens (#05070D to #0D2B26) */
+    --bg-hero-obsidian-base: #05070d;
+    --bg-hero-obsidian-mid: #081221;
+    --bg-hero-obsidian-emerald: #0d2b26;
+    --bg-hero-obsidian-glow: #0b1929;
+    --bg-hero-obsidian:
+      radial-gradient(62% 70% at 82% 28%, rgba(13, 43, 38, 0.72) 0%, rgba(13, 43, 38, 0) 68%),
+      radial-gradient(50% 55% at 14% 92%, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0) 64%),
+      linear-gradient(135deg, var(--bg-hero-obsidian-base) 0%, var(--bg-hero-obsidian-mid) 56%, var(--bg-hero-obsidian-emerald) 100%);
+    --bg-hero-exit-fade: linear-gradient(
+      180deg,
+      rgba(5, 7, 13, 0) 0%,
+      rgba(12, 22, 39, 0.42) 38%,
+      rgba(148, 163, 184, 0.24) 70%,
+      var(--bg-section-indigo-base) 100%
+    );
+    --bg-hero-scrim:
+      radial-gradient(
+        62% 54% at 50% 38%,
+        rgba(5, 7, 13, 0.9) 0%,
+        rgba(5, 7, 13, 0.72) 52%,
+        rgba(5, 7, 13, 0.14) 82%,
+        rgba(5, 7, 13, 0) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(5, 7, 13, 0.72) 0%,
+        rgba(5, 7, 13, 0.24) 44%,
+        rgba(5, 7, 13, 0.04) 76%,
+        rgba(5, 7, 13, 0.36) 100%
+      );
+
+    /* Soft Pastel-Fintech Gradient Bands (#ECFDF5, #F0F9FF, #EEF2FF) */
+    --bg-section-hero-base: #ecfdf5;
+    --bg-section-hero:
+      radial-gradient(ellipse 75% 60% at 15% -5%, rgba(16, 185, 129, 0.12), transparent 65%),
+      radial-gradient(ellipse 65% 55% at 88% 8%, rgba(56, 189, 248, 0.12), transparent 62%),
+      linear-gradient(165deg, #ecfdf5 0%, #f0f9ff 52%, #eef2ff 100%);
+
+    --bg-section-indigo-base: #eef2ff;
+    --bg-section-indigo:
+      radial-gradient(ellipse 70% 50% at 85% 12%, rgba(99, 102, 241, 0.09), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 10% 90%, rgba(16, 185, 129, 0.07), transparent 60%),
+      linear-gradient(180deg, #eef2ff 0%, #f0f9ff 56%, #eef2ff 100%);
+
+    --bg-section-mint-base: #ecfdf5;
+    --bg-section-mint:
+      radial-gradient(ellipse 70% 55% at 12% 10%, rgba(16, 185, 129, 0.12), transparent 62%),
+      radial-gradient(ellipse 60% 45% at 90% 85%, rgba(56, 189, 248, 0.08), transparent 60%),
+      linear-gradient(180deg, #ecfdf5 0%, #f3fdf9 54%, #ecf9f5 100%);
+
+    --bg-section-warm-base: #f0f9ff;
+    --bg-section-warm:
+      radial-gradient(ellipse 65% 50% at 84% 10%, rgba(56, 189, 248, 0.1), transparent 62%),
+      radial-gradient(ellipse 55% 50% at 14% 92%, rgba(16, 185, 129, 0.08), transparent 65%),
+      linear-gradient(180deg, #f0f9ff 0%, #f5f9ff 54%, #eef2ff 100%);
+
+    --bg-section-sky-base: #f0f9ff;
+    --bg-section-sky:
+      radial-gradient(ellipse 70% 50% at 88% 12%, rgba(56, 189, 248, 0.12), transparent 62%),
+      radial-gradient(ellipse 55% 45% at 14% 85%, rgba(16, 185, 129, 0.09), transparent 62%),
+      linear-gradient(180deg, #f0f9ff 0%, #f4faff 54%, #ebf5ff 100%);
+
+    --bg-section-pricing-base: #ecfdf5;
+    --bg-section-pricing:
+      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(16, 185, 129, 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 90% 90%, rgba(99, 102, 241, 0.09), transparent 65%),
+      linear-gradient(180deg, #ecfdf5 0%, #f0f9ff 52%, #eef2ff 100%);
+
+    --bg-section-paper-base: #f0f9ff;
+    --bg-section-paper:
+      radial-gradient(ellipse 70% 45% at 15% 0%, rgba(16, 185, 129, 0.08), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 90% 15%, rgba(56, 189, 248, 0.09), transparent 60%),
+      linear-gradient(180deg, #f0f9ff 0%, #eef2ff 100%);
+
+    /* Dark Card & Dark Section Band Gradients (#05070D to #0D2B26) */
+    --bg-surface-dark-base: #05070d;
+    --bg-surface-dark:
+      radial-gradient(70% 75% at 100% 0%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 70%),
+      radial-gradient(60% 65% at 0% 100%, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 70%),
+      linear-gradient(140deg, #05070d 0%, #091727 52%, #0d2b26 100%);
+    --bg-section-dark-band:
+      radial-gradient(65% 65% at 88% 12%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%),
+      linear-gradient(135deg, #05070d 0%, #091626 52%, #0d2b26 100%);
+
+    /* Architectural Grid Overlay Tokens */
+    --bg-grid-light-line: rgba(15, 23, 42, 0.036);
+    --bg-grid-dark-line: rgba(255, 255, 255, 0.042);
   }
 
   *,
@@ -33,7 +128,8 @@
   }
 
   body {
-    @apply bg-[#F8FAFC] text-slate-700 antialiased;
+    @apply text-slate-700 antialiased;
+    background-color: var(--bg-page-body);
     font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
     max-width: 100%;
@@ -193,13 +289,15 @@
   }
 
   /* ---------------- fintech architectural & layered surfaces ---------------- */
+  .bg-fintech-obsidian {
+    background-color: var(--bg-hero-obsidian-base);
+    background-image: var(--bg-hero-obsidian);
+    color: #f8fafc;
+  }
+
   .bg-fintech-hero {
-    background-color: #ebf3f5;
-    background-image:
-      radial-gradient(ellipse 75% 60% at 15% -5%, rgba(16, 185, 129, 0.14), transparent 65%),
-      radial-gradient(ellipse 65% 55% at 88% 8%, rgba(56, 189, 248, 0.14), transparent 62%),
-      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(99, 102, 241, 0.07), transparent 70%),
-      linear-gradient(165deg, #ecf5f3 0%, #edf2fa 52%, #f1f6fb 100%);
+    background-color: var(--bg-section-hero-base);
+    background-image: var(--bg-section-hero);
     color: #334155;
   }
 
@@ -215,8 +313,8 @@
     z-index: -1;
     pointer-events: none;
     background-image:
-      linear-gradient(to right, rgba(15, 23, 42, 0.038) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.038) 1px, transparent 1px);
+      linear-gradient(to right, var(--bg-grid-light-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid-light-line) 1px, transparent 1px);
     background-size: 44px 44px;
   }
 
@@ -232,73 +330,58 @@
     z-index: -1;
     pointer-events: none;
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, var(--bg-grid-dark-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid-dark-line) 1px, transparent 1px);
     background-size: 44px 44px;
   }
 
   .bg-fintech-indigo {
-    background-color: #eef2ff;
-    background-image:
-      radial-gradient(ellipse 70% 50% at 85% 15%, rgba(99, 102, 241, 0.1), transparent 65%),
-      radial-gradient(ellipse 55% 45% at 10% 90%, rgba(14, 165, 233, 0.09), transparent 60%),
-      linear-gradient(180deg, #eef2ff 0%, #f0f9ff 52%, #e9eeff 100%);
+    background-color: var(--bg-section-indigo-base);
+    background-image: var(--bg-section-indigo);
     color: #334155;
   }
 
   .bg-fintech-mint {
-    background-color: #ecfdf5;
-    background-image:
-      radial-gradient(ellipse 70% 55% at 12% 10%, rgba(16, 185, 129, 0.13), transparent 62%),
-      radial-gradient(ellipse 60% 45% at 90% 85%, rgba(20, 184, 166, 0.09), transparent 60%),
-      linear-gradient(180deg, #ecfdf5 0%, #f2fcf8 52%, #e6f8ef 100%);
+    background-color: var(--bg-section-mint-base);
+    background-image: var(--bg-section-mint);
     color: #334155;
   }
 
   .bg-fintech-warm {
-    background-color: #faf8f4;
-    background-image:
-      radial-gradient(ellipse 65% 50% at 82% 8%, rgba(245, 158, 11, 0.06), transparent 62%),
-      radial-gradient(ellipse 55% 50% at 14% 92%, rgba(16, 185, 129, 0.06), transparent 65%),
-      linear-gradient(180deg, #faf8f4 0%, #f5f2ea 55%, #f9f7f2 100%);
+    background-color: var(--bg-section-warm-base);
+    background-image: var(--bg-section-warm);
     color: #334155;
   }
 
   .bg-fintech-sky {
-    background-color: #f0f9ff;
-    background-image:
-      radial-gradient(ellipse 70% 50% at 88% 12%, rgba(56, 189, 248, 0.13), transparent 62%),
-      radial-gradient(ellipse 55% 45% at 14% 85%, rgba(16, 185, 129, 0.09), transparent 62%),
-      linear-gradient(180deg, #f0f9ff 0%, #f4faff 55%, #e8f3fe 100%);
+    background-color: var(--bg-section-sky-base);
+    background-image: var(--bg-section-sky);
     color: #334155;
   }
 
   .bg-fintech-pricing {
-    background-color: #ecf8f4;
-    background-image:
-      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(16, 185, 129, 0.12), transparent 65%),
-      radial-gradient(ellipse 60% 45% at 90% 90%, rgba(99, 102, 241, 0.09), transparent 65%),
-      linear-gradient(180deg, #ecfdf5 0%, #eef2ff 55%, #e8effd 100%);
+    background-color: var(--bg-section-pricing-base);
+    background-image: var(--bg-section-pricing);
     color: #334155;
   }
 
   .bg-fintech-paper {
-    background-color: #f0f9ff;
-    background-image:
-      radial-gradient(ellipse 70% 45% at 15% 0%, rgba(16, 185, 129, 0.08), transparent 60%),
-      radial-gradient(ellipse 65% 45% at 90% 15%, rgba(56, 189, 248, 0.09), transparent 60%),
-      linear-gradient(180deg, #f0f9ff 0%, #eef2ff 100%);
+    background-color: var(--bg-section-paper-base);
+    background-image: var(--bg-section-paper);
     color: #334155;
+  }
+
+  .bg-fintech-dark-band {
+    background-color: var(--bg-surface-dark-base);
+    background-image: var(--bg-section-dark-band);
+    color: #e2e8f0;
   }
 
   .surface-dark {
     position: relative;
     isolation: isolate;
-    background-color: #070d19;
-    background-image:
-      radial-gradient(70% 75% at 100% 0%, rgba(16, 185, 129, 0.19) 0%, rgba(16, 185, 129, 0) 70%),
-      radial-gradient(60% 65% at 0% 100%, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0) 70%),
-      linear-gradient(140deg, #070d19 0%, #0b1b2b 52%, #0d2b26 100%);
+    background-color: var(--bg-surface-dark-base);
+    background-image: var(--bg-surface-dark);
     border: 1px solid rgba(255, 255, 255, 0.13);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.09),
@@ -306,46 +389,95 @@
     color: #e2e8f0;
   }
 
-  /* High-craft fintech bento card with crisp elevation & smooth 3D-ready hover. */
+  /* High-craft fintech bento card with smooth upward lift on hover/click and clean return down. */
   .fx-card {
     @apply max-w-full rounded-2xl bg-white text-left;
     border: 1px solid rgba(203, 213, 225, 0.78);
     box-shadow:
       0 1px 2px rgba(15, 23, 42, 0.04),
       0 10px 28px -12px rgba(15, 23, 42, 0.09);
+    transform: translate3d(0, 0, 0);
     transition:
-      transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 380ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
   }
 
   .fx-card:hover {
-    transform: translate3d(0, -3px, 0);
+    transform: translate3d(0, -6px, 0);
     border-color: rgba(16, 185, 129, 0.48);
     box-shadow:
-      0 6px 14px -4px rgba(16, 185, 129, 0.1),
-      0 20px 40px -14px rgba(15, 23, 42, 0.14);
+      0 8px 18px -6px rgba(16, 185, 129, 0.12),
+      0 22px 42px -14px rgba(15, 23, 42, 0.14);
   }
 
-  /* Inside TiltCard, prevent vertical hover/click jumps that can shift inner text. */
+  /* Inside TiltCard, let outer .tilt-hover-float handle vertical hover lift cleanly. */
   .tilt-surface .fx-card:hover {
-    transform: none;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .tilt-hover-float {
+    transform: translate3d(0, 0, 0);
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  .tilt-hover-float:hover,
+  .tilt-hover-float[data-lifted='true'] {
+    transform: translate3d(0, -6px, 0);
   }
 
   .fx-card-dark {
     @apply max-w-full rounded-xl text-left;
     border: 1px solid rgba(255, 255, 255, 0.11);
     background: rgba(255, 255, 255, 0.045);
+    transform: translate3d(0, 0, 0);
     transition:
-      transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
   }
 
   .fx-card-dark:hover {
-    transform: translate3d(0, -3px, 0);
+    transform: translate3d(0, -6px, 0);
     border-color: rgba(52, 211, 153, 0.45);
     background: rgba(255, 255, 255, 0.075);
+  }
+
+  /* Distinct SEBI rule card micro-motions (smooth lift/accent + clean return down) */
+  .sebi-rule-item {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .sebi-rule-item:hover .sebi-anim-pulse,
+  .sebi-rule-item[data-active='true'] .sebi-anim-pulse {
+    animation: sebi-beacon 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  .sebi-rule-item:hover .sebi-anim-slide,
+  .sebi-rule-item[data-active='true'] .sebi-anim-slide {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  .sebi-rule-item:hover .sebi-anim-lock,
+  .sebi-rule-item[data-active='true'] .sebi-anim-lock {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24);
+  }
+
+  .sebi-rule-item.sebi-motion-float:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  @keyframes sebi-beacon {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.36);
+    }
+    55% {
+      box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+    }
   }
 
   /* Soft radial ambient glow, clipped by its (overflow-hidden) parent. */
@@ -356,6 +488,222 @@
     filter: blur(68px);
     opacity: 0.52;
   }
+
+  /* ---------------- Quant Bridge Hero Animation Scene ---------------- */
+  .qb-hero-scrim {
+    background: var(--bg-hero-scrim);
+  }
+
+  .qb-hero-stage-blend {
+    background: linear-gradient(180deg, #05070d 0%, rgba(5, 7, 13, 0) 24%);
+  }
+
+  .qb-hero-stage-bottom-blend {
+    background: linear-gradient(180deg, rgba(5, 7, 13, 0) 56%, rgba(5, 7, 13, 0.72) 84%, #05070d 100%);
+  }
+
+  .qb-stage-mask {
+    -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+    mask-image: radial-gradient(ellipse 88% 84% at 50% 52%, #000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+  }
+
+  .qb-stage-vignette {
+    background:
+      radial-gradient(ellipse 82% 76% at 50% 52%, rgba(11, 19, 43, 0) 52%, rgba(11, 19, 43, 0.52) 84%, rgba(6, 11, 25, 0.88) 100%),
+      linear-gradient(180deg, rgba(6, 11, 25, 0.5) 0%, rgba(11, 19, 43, 0) 24%, rgba(11, 19, 43, 0) 78%, rgba(6, 11, 25, 0.65) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .qb-halo-breathe {
+    animation: qb-halo-breathe 7.2s ease-in-out infinite alternate;
+  }
+
+  .qb-dot-ping {
+    animation: qb-dot-ping 6s ease-in-out infinite;
+  }
+
+  @keyframes qb-halo-breathe {
+    0% {
+      opacity: 0.65;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes qb-dot-ping {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.75;
+    }
+    45% {
+      transform: scale(2.15);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(2.15);
+      opacity: 0;
+    }
+  }
+
+  .qb-hero-scene .rim {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.22);
+    stroke-width: 1;
+  }
+  .qb-hero-scene .pad {
+    fill: none;
+    stroke: rgba(94, 234, 212, 0.1);
+    stroke-width: 1;
+  }
+  .qb-hero-scene .edge {
+    fill: none;
+    stroke: rgba(203, 213, 225, 0.2);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .qb-hero-scene .edgeLit {
+    fill: none;
+    stroke: url(#brand);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    opacity: 0.75;
+  }
+  .qb-hero-scene .band {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.1);
+    stroke-width: 1;
+  }
+  .qb-hero-scene .base path {
+    fill: none;
+    stroke: url(#brand);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    opacity: 0.78;
+  }
+  .qb-hero-scene .nodes circle {
+    fill: #0a0e1b;
+    stroke: url(#brand);
+    stroke-width: 1.4;
+  }
+  .qb-hero-scene .pulse {
+    fill: none;
+    stroke: url(#brand);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .qb-hero-scene .glow .pulse {
+    stroke-width: 9;
+  }
+  .qb-hero-scene .pulse.head {
+    stroke: url(#brandLite);
+    stroke-width: 2.4;
+  }
+  .qb-hero-scene .pulse.spark {
+    stroke: #ffffff;
+    stroke-width: 1.2;
+  }
+
+  .qb-hero-scene .p1 { stroke-dashoffset: 0; animation: qb-k1 6.8s ease-in-out -0s infinite; }
+  .qb-hero-scene .p2 { stroke-dashoffset: 0; animation: qb-k2 6.8s ease-in-out -0s infinite; }
+  .qb-hero-scene .p3 { stroke-dashoffset: -80; animation: qb-k3 6.8s ease-in-out -0s infinite; }
+  .qb-hero-scene .p4 { stroke-dashoffset: -124; animation: qb-k4 6.8s ease-in-out -0s infinite; }
+  .qb-hero-scene .p5 { stroke-dashoffset: -90; animation: qb-k5 6.8s ease-in-out -0s infinite; }
+  .qb-hero-scene .p6 { stroke-dashoffset: -140; animation: qb-k6 6.8s ease-in-out -0s infinite; }
+  .qb-hero-scene .p7 { stroke-dashoffset: 0; animation: qb-k7 7.4s ease-in-out -2.6s infinite; }
+  .qb-hero-scene .p8 { stroke-dashoffset: 0; animation: qb-k8 7.4s ease-in-out -2.6s infinite; }
+  .qb-hero-scene .p9 { stroke-dashoffset: -80; animation: qb-k9 7.4s ease-in-out -2.6s infinite; }
+  .qb-hero-scene .p10 { stroke-dashoffset: -124; animation: qb-k10 7.4s ease-in-out -2.6s infinite; }
+  .qb-hero-scene .p11 { stroke-dashoffset: -90; animation: qb-k11 7.4s ease-in-out -2.6s infinite; }
+  .qb-hero-scene .p12 { stroke-dashoffset: -140; animation: qb-k12 7.4s ease-in-out -2.6s infinite; }
+  .qb-hero-scene .p13 { stroke-dashoffset: 0; animation: qb-k13 6.4s ease-in-out -4.5s infinite; }
+  .qb-hero-scene .p14 { stroke-dashoffset: 0; animation: qb-k14 6.4s ease-in-out -4.5s infinite; }
+  .qb-hero-scene .p15 { stroke-dashoffset: -80; animation: qb-k15 6.4s ease-in-out -4.5s infinite; }
+  .qb-hero-scene .p16 { stroke-dashoffset: -124; animation: qb-k16 6.4s ease-in-out -4.5s infinite; }
+  .qb-hero-scene .p17 { stroke-dashoffset: -90; animation: qb-k17 6.4s ease-in-out -4.5s infinite; }
+  .qb-hero-scene .p18 { stroke-dashoffset: -140; animation: qb-k18 6.4s ease-in-out -4.5s infinite; }
+  .qb-hero-scene .p19 { stroke-dashoffset: 0; animation: qb-k19 7.8s ease-in-out -1.4s infinite; }
+  .qb-hero-scene .p20 { stroke-dashoffset: 0; animation: qb-k20 7.8s ease-in-out -1.4s infinite; }
+  .qb-hero-scene .p21 { stroke-dashoffset: -80; animation: qb-k21 7.8s ease-in-out -1.4s infinite; }
+  .qb-hero-scene .p22 { stroke-dashoffset: -124; animation: qb-k22 7.8s ease-in-out -1.4s infinite; }
+  .qb-hero-scene .p23 { stroke-dashoffset: -90; animation: qb-k23 7.8s ease-in-out -1.4s infinite; }
+  .qb-hero-scene .p24 { stroke-dashoffset: -140; animation: qb-k24 7.8s ease-in-out -1.4s infinite; }
+  .qb-hero-scene .p25 { stroke-dashoffset: 0; animation: qb-k25 7.0s ease-in-out -3.8s infinite; }
+  .qb-hero-scene .p26 { stroke-dashoffset: 0; animation: qb-k26 7.0s ease-in-out -3.8s infinite; }
+  .qb-hero-scene .p27 { stroke-dashoffset: -80; animation: qb-k27 7.0s ease-in-out -3.8s infinite; }
+  .qb-hero-scene .p28 { stroke-dashoffset: -124; animation: qb-k28 7.0s ease-in-out -3.8s infinite; }
+  .qb-hero-scene .p29 { stroke-dashoffset: -90; animation: qb-k29 7.0s ease-in-out -3.8s infinite; }
+  .qb-hero-scene .p30 { stroke-dashoffset: -140; animation: qb-k30 7.0s ease-in-out -3.8s infinite; }
+  .qb-hero-scene .p31 { stroke-dashoffset: 0; animation: qb-k31 8.0s ease-in-out -6.2s infinite; }
+  .qb-hero-scene .p32 { stroke-dashoffset: 0; animation: qb-k32 8.0s ease-in-out -6.2s infinite; }
+  .qb-hero-scene .p33 { stroke-dashoffset: -80; animation: qb-k33 8.0s ease-in-out -6.2s infinite; }
+  .qb-hero-scene .p34 { stroke-dashoffset: -124; animation: qb-k34 8.0s ease-in-out -6.2s infinite; }
+  .qb-hero-scene .p35 { stroke-dashoffset: -90; animation: qb-k35 8.0s ease-in-out -6.2s infinite; }
+  .qb-hero-scene .p36 { stroke-dashoffset: -140; animation: qb-k36 8.0s ease-in-out -6.2s infinite; }
+  .qb-hero-scene .p37 { stroke-dashoffset: 0; animation: qb-k37 6.6s ease-in-out -2.1s infinite; }
+  .qb-hero-scene .p38 { stroke-dashoffset: 0; animation: qb-k38 6.6s ease-in-out -2.1s infinite; }
+  .qb-hero-scene .p39 { stroke-dashoffset: -80; animation: qb-k39 6.6s ease-in-out -2.1s infinite; }
+  .qb-hero-scene .p40 { stroke-dashoffset: -124; animation: qb-k40 6.6s ease-in-out -2.1s infinite; }
+  .qb-hero-scene .p41 { stroke-dashoffset: -90; animation: qb-k41 6.6s ease-in-out -2.1s infinite; }
+  .qb-hero-scene .p42 { stroke-dashoffset: -140; animation: qb-k42 6.6s ease-in-out -2.1s infinite; }
+  .qb-hero-scene .p43 { stroke-dashoffset: 0; animation: qb-k43 7.2s ease-in-out -0s infinite; }
+  .qb-hero-scene .p44 { stroke-dashoffset: 0; animation: qb-k44 7.6s ease-in-out -4.2s infinite; }
+  .qb-hero-scene .p45 { stroke-dashoffset: 0; animation: qb-k45 6.8s ease-in-out -1.5s infinite; }
+  .qb-hero-scene .p46 { stroke-dashoffset: 0; animation: qb-k46 7.4s ease-in-out -5.8s infinite; }
+  .qb-hero-scene .p47 { stroke-dashoffset: 0; animation: qb-k47 8.0s ease-in-out -3.1s infinite; }
+  .qb-hero-scene .p48 { stroke-dashoffset: 0; animation: qb-k48 6.4s ease-in-out -0.4s infinite; }
+  .qb-hero-scene .p49 { stroke-dashoffset: 0; animation: qb-k49 7.8s ease-in-out -4.8s infinite; }
+
+  @keyframes qb-k1 { to { stroke-dashoffset: -470; } }
+  @keyframes qb-k2 { to { stroke-dashoffset: -470; } }
+  @keyframes qb-k3 { to { stroke-dashoffset: -550; } }
+  @keyframes qb-k4 { to { stroke-dashoffset: -594; } }
+  @keyframes qb-k5 { to { stroke-dashoffset: -560; } }
+  @keyframes qb-k6 { to { stroke-dashoffset: -610; } }
+  @keyframes qb-k7 { to { stroke-dashoffset: -560; } }
+  @keyframes qb-k8 { to { stroke-dashoffset: -560; } }
+  @keyframes qb-k9 { to { stroke-dashoffset: -640; } }
+  @keyframes qb-k10 { to { stroke-dashoffset: -684; } }
+  @keyframes qb-k11 { to { stroke-dashoffset: -650; } }
+  @keyframes qb-k12 { to { stroke-dashoffset: -700; } }
+  @keyframes qb-k13 { to { stroke-dashoffset: -430; } }
+  @keyframes qb-k14 { to { stroke-dashoffset: -430; } }
+  @keyframes qb-k15 { to { stroke-dashoffset: -510; } }
+  @keyframes qb-k16 { to { stroke-dashoffset: -554; } }
+  @keyframes qb-k17 { to { stroke-dashoffset: -520; } }
+  @keyframes qb-k18 { to { stroke-dashoffset: -570; } }
+  @keyframes qb-k19 { to { stroke-dashoffset: -520; } }
+  @keyframes qb-k20 { to { stroke-dashoffset: -520; } }
+  @keyframes qb-k21 { to { stroke-dashoffset: -600; } }
+  @keyframes qb-k22 { to { stroke-dashoffset: -644; } }
+  @keyframes qb-k23 { to { stroke-dashoffset: -610; } }
+  @keyframes qb-k24 { to { stroke-dashoffset: -660; } }
+  @keyframes qb-k25 { to { stroke-dashoffset: -600; } }
+  @keyframes qb-k26 { to { stroke-dashoffset: -600; } }
+  @keyframes qb-k27 { to { stroke-dashoffset: -680; } }
+  @keyframes qb-k28 { to { stroke-dashoffset: -724; } }
+  @keyframes qb-k29 { to { stroke-dashoffset: -690; } }
+  @keyframes qb-k30 { to { stroke-dashoffset: -740; } }
+  @keyframes qb-k31 { to { stroke-dashoffset: -450; } }
+  @keyframes qb-k32 { to { stroke-dashoffset: -450; } }
+  @keyframes qb-k33 { to { stroke-dashoffset: -530; } }
+  @keyframes qb-k34 { to { stroke-dashoffset: -574; } }
+  @keyframes qb-k35 { to { stroke-dashoffset: -540; } }
+  @keyframes qb-k36 { to { stroke-dashoffset: -590; } }
+  @keyframes qb-k37 { to { stroke-dashoffset: -540; } }
+  @keyframes qb-k38 { to { stroke-dashoffset: -540; } }
+  @keyframes qb-k39 { to { stroke-dashoffset: -620; } }
+  @keyframes qb-k40 { to { stroke-dashoffset: -664; } }
+  @keyframes qb-k41 { to { stroke-dashoffset: -630; } }
+  @keyframes qb-k42 { to { stroke-dashoffset: -680; } }
+  @keyframes qb-k43 { to { stroke-dashoffset: -360; } }
+  @keyframes qb-k44 { to { stroke-dashoffset: -400; } }
+  @keyframes qb-k45 { to { stroke-dashoffset: -440; } }
+  @keyframes qb-k46 { to { stroke-dashoffset: -360; } }
+  @keyframes qb-k47 { to { stroke-dashoffset: -400; } }
+  @keyframes qb-k48 { to { stroke-dashoffset: -440; } }
+  @keyframes qb-k49 { to { stroke-dashoffset: -360; } }
 
   /* Designated horizontal strip: scrolls inside itself, never the page. */
   .h-strip {
@@ -451,6 +799,96 @@
 
   .fade-in {
     animation: fade-slide-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .rule-panel-enter {
+    animation: rule-panel-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sebi-panel-pulse {
+    animation: sebi-panel-pulse-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sebi-panel-slide {
+    animation: sebi-panel-slide-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sebi-panel-lock {
+    animation: sebi-panel-lock-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sebi-panel-float {
+    animation: sebi-panel-float-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sebi-center-popover {
+    animation: sebi-center-popover-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes sebi-center-popover-in {
+    from {
+      opacity: 0;
+      transform: translate3d(-50%, calc(-50% + 8px), 0) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(-50%, -50%, 0) scale(1);
+    }
+  }
+
+  @keyframes rule-panel-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes sebi-panel-pulse-in {
+    from {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes sebi-panel-slide-in {
+    from {
+      opacity: 0;
+      transform: translate3d(10px, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes sebi-panel-lock-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes sebi-panel-float-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 9px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
   }
 
   @keyframes fade-slide-in {
@@ -769,18 +1207,29 @@
     transform: none !important;
   }
   .fx-card:hover,
-  .fx-card-dark:hover {
-    transform: none;
+  .fx-card-dark:hover,
+  .tilt-hover-float:hover,
+  .tilt-hover-float[data-lifted='true'],
+  .sebi-rule-item.sebi-motion-float:hover {
+    animation: none !important;
+    transform: none !important;
   }
   .tilt-surface {
     transform: none !important;
+  }
+  .sebi-rule-item:hover .sebi-anim-pulse,
+  .sebi-rule-item[data-active='true'] .sebi-anim-pulse {
+    animation: none !important;
   }
   .drift-aura,
   .float-subtle,
   .flow-beam,
   .packet-flow,
   .packet-pulse-x,
-  .packet-pulse-y {
+  .packet-pulse-y,
+  .qb-halo-breathe,
+  .qb-dot-ping,
+  .qb-hero-scene .pulse {
     animation: none !important;
   }
   .flow-marquee {
@@ -794,9 +1243,18 @@
   .flow-marquee-duplicate {
     display: none !important;
   }
-  .pop-in > * {
+  .pop-in > *,
+  .rule-panel-enter,
+  .sebi-panel-pulse,
+  .sebi-panel-slide,
+  .sebi-panel-lock,
+  .sebi-panel-float,
+  .sebi-center-popover {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  .sebi-center-popover {
+    transform: translate(-50%, -50%) !important;
   }
 }

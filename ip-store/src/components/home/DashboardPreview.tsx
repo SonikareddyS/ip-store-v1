@@ -33,7 +33,7 @@ export function DashboardPreview() {
   return (
     <section
       id="dashboard-preview"
-      className="bg-fintech-grid-dark relative scroll-mt-[84px] overflow-x-clip bg-gradient-to-br from-[#070D19] via-[#0B1B2B] to-[#0D2B26] py-16 text-white sm:py-24"
+      className="bg-fintech-dark-band bg-fintech-grid-dark relative scroll-mt-[84px] overflow-x-clip py-16 text-white sm:py-24"
     >
       <div className="shell relative">
         <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
@@ -78,7 +78,7 @@ export function DashboardPreview() {
               aria-hidden="true"
               className="ambient-glow drift-aura -right-8 -top-8 h-60 w-60 bg-emerald-400/25"
             />
-            <TiltCard maxTilt={3.5} float className="min-w-0">
+            <TiltCard maxTilt={3.5} float tone="dark" className="min-w-0">
               <div className="surface-dark relative min-w-0 max-w-full overflow-hidden rounded-2xl p-5 sm:p-6">
                 <div
                   aria-hidden="true"

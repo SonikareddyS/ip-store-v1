@@ -7,13 +7,15 @@ interface TiltCardProps {
   maxTilt?: number;
   disabled?: boolean;
   float?: boolean;
+  tone?: 'light' | 'dark';
 }
 
 /**
  * Cursor-reactive 3D tilt container using GPU-only transforms and a subtle
- * pointer-tracked specular light sheen. Clamped to ±4deg, springs cleanly back
- * to 0deg on mouse leave, never shifts inner text on click, and disables on
- * coarse pointers or prefers-reduced-motion.
+ * pointer-tracked specular sheen. Clamped to ±4deg, springs cleanly back
+ * to 0deg on mouse leave, never shifts inner text on click, keeps overlay
+ * opacity low so text stays crisp, and disables on coarse pointers or
+ * prefers-reduced-motion.
  */
 export function TiltCard({
   children,
@@ -21,10 +23,12 @@ export function TiltCard({
   maxTilt = 3.5,
   disabled = false,
   float = false,
+  tone = 'light',
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<number | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  const [lifted, setLifted] = useState(false);
   const [canTilt, setCanTilt] = useState(false);
 
   const clampedMaxTilt = Math.min(4, Math.max(0, maxTilt));
@@ -35,11 +39,38 @@ export function TiltCard({
     setCanTilt(!reduced && !coarse && !disabled && clampedMaxTilt > 0);
   }, [disabled, clampedMaxTilt]);
 
+  const resetPosition = useCallback(() => {
+    if (frameRef.current !== null) {
+      cancelAnimationFrame(frameRef.current);
+      frameRef.current = null;
+    }
+    setLifted(false);
+    setTilt((prev) => (prev.active || prev.rx !== 0 || prev.ry !== 0 ? { ...prev, rx: 0, ry: 0, active: false } : prev));
+  }, []);
+
   useEffect(() => {
+    window.addEventListener('blur', resetPosition);
     return () => {
+      window.removeEventListener('blur', resetPosition);
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
     };
-  }, []);
+  }, [resetPosition]);
+
+  const handlePointerEnter = useCallback(() => {
+    if (disabled) return;
+    setLifted(true);
+  }, [disabled]);
+
+  const handlePointerDown = useCallback(() => {
+    if (disabled) return;
+    setLifted(true);
+  }, [disabled]);
+
+  const handlePointerUp = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') {
+      resetPosition();
+    }
+  }, [resetPosition]);
 
   const handleMouseMove = useCallback(
     (event: React.MouseEvent<HTMLDivElement>) => {
@@ -65,17 +96,23 @@ export function TiltCard({
     [canTilt, clampedMaxTilt],
   );
 
-  const handleMouseLeave = useCallback(() => {
-    if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
-    setTilt((prev) => ({ ...prev, rx: 0, ry: 0, active: false }));
-  }, []);
+  const sheenBackground =
+    tone === 'dark'
+      ? `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.075), rgba(16,185,129,0.055) 44%, transparent 74%)`
+      : `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(16,185,129,0.055), rgba(15,23,42,0.02) 44%, transparent 74%)`;
 
   return (
     <div
       ref={ref}
+      data-lifted={!disabled && lifted ? 'true' : 'false'}
+      onPointerEnter={handlePointerEnter}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={resetPosition}
+      onPointerLeave={resetPosition}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={cn('perspective-1200', float && 'float-subtle', className)}
+      onMouseLeave={resetPosition}
+      className={cn('perspective-1200', !disabled && 'tilt-hover-float', float && 'float-subtle', className)}
     >
       <div
         className="tilt-surface relative h-full"
@@ -84,12 +121,12 @@ export function TiltCard({
             ? {
                 transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translate3d(0, 0, 0)`,
                 transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                transitionDuration: '140ms',
+                transitionDuration: '160ms',
               }
             : {
                 transform: 'rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)',
-                transitionTimingFunction: 'cubic-bezier(0.34, 1.36, 0.64, 1)',
-                transitionDuration: '520ms',
+                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                transitionDuration: '340ms',
               }
         }
       >
@@ -97,10 +134,10 @@ export function TiltCard({
         {canTilt ? (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-300"
+            className="pointer-events-none absolute inset-0 z-10 rounded-2xl transition-opacity duration-300"
             style={{
               opacity: tilt.active ? 1 : 0,
-              background: `radial-gradient(420px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.22), rgba(16,185,129,0.08) 38%, transparent 72%)`,
+              background: sheenBackground,
             }}
           />
         ) : null}

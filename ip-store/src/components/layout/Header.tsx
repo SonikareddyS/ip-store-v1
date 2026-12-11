@@ -25,6 +25,12 @@ export function Header() {
   }, []);
 
   const navItems = header.nav.filter((item) => item.label !== 'Log in');
+  const isHome = location.pathname === routes.home;
+
+  const scrollTop = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  };
 
   return (
     <header
@@ -39,6 +45,11 @@ export function Header() {
         <Logo showTagline />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          {!isHome ? (
+            <Link to={routes.home} onClick={scrollTop} className="nav-link">
+              Home
+            </Link>
+          ) : null}
           {navItems.map((item) => {
             const to = item.to ?? '#';
             if (to.includes('#')) {
@@ -105,6 +116,15 @@ export function Header() {
       {open ? (
         <div id="mobile-nav" className="animate-slide-panel border-t border-slate-200 bg-white px-5 pb-5 pt-3 lg:hidden">
           <nav aria-label="Mobile" className="flex flex-col">
+            {!isHome ? (
+              <Link
+                to={routes.home}
+                onClick={scrollTop}
+                className="border-b border-slate-100 py-3 text-[15px] font-medium text-ink transition-colors duration-150 ease-smooth hover:text-green-700"
+              >
+                Home
+              </Link>
+            ) : null}
             {(status === 'authenticated' ? navItems : header.nav).map((item) => (
               <Link
                 key={item.label}

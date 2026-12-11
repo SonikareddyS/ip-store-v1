@@ -276,10 +276,10 @@ export function BrokerCheck() {
                           isHovered
                             ? 'z-10 -translate-y-1.5 scale-[1.04] border-emerald-400/55 bg-gradient-to-br from-[#070D16] via-[#0B1926] to-[#0C2B27] text-white shadow-[0_18px_36px_-14px_rgba(7,13,22,0.68)]'
                             : hasHover
-                              ? 'scale-[0.97] border-slate-200/70 bg-white/60 text-slate-500 opacity-40 grayscale-[35%] shadow-none'
+                              ? 'scale-[0.98] border-slate-200/80 bg-white/80 text-slate-600 opacity-65 shadow-none'
                               : isSelected
-                                ? 'border-slate-300 bg-white/85 text-slate-700 opacity-90 shadow-xs'
-                                : 'border-slate-200/75 bg-white/75 text-slate-600 opacity-80 shadow-none',
+                                ? 'border-slate-300 bg-white/95 text-slate-700 shadow-xs'
+                                : 'border-slate-200/85 bg-white/90 text-slate-600 shadow-none',
                         )}
                       >
                         <BrokerLogo
@@ -325,93 +325,93 @@ export function BrokerCheck() {
             </div>
           </div>
 
-          {/* Clean horizontal Left -> Right traffic flow pipeline */}
-          <TiltCard maxTilt={2.5} className="mt-4">
-            <div className="fx-card p-5 sm:p-6">
-              <div className="grid items-center gap-4 lg:grid-cols-[1fr_auto_1.15fr_auto_1fr]">
-                {/* Stage 1: Left Origin */}
-                <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 bg-white px-4 py-3.5">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.6" />
-                      <path d="M8 20h8M12 17v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                  <div className="min-w-0">
-                    <span className="block font-display text-sm font-semibold text-ink">Your Algo / Code</span>
-                    <span className="block font-mono text-[11px] text-slate-500">Laptop · Home PC · Server</span>
-                  </div>
-                </div>
-
-                {/* Flow 1 */}
-                <div className="flex items-center justify-center" aria-hidden="true">
-                  <svg width="56" height="18" viewBox="0 0 56 18" fill="none" className="hidden text-emerald-600 lg:block">
-                    <path d="M2 9h48" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
-                    <path d="M2 9h48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
-                    <circle cx="4" cy="9" r="2.8" fill="#10B981" className="packet-pulse-x" />
-                    <path d="m46 5 5 4-5 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Open horizontal Left -> Right traffic routing track (zero card-in-card nesting) */}
+          <div className="mt-5 border-t border-slate-300/65 pt-6">
+            <div className="grid items-center gap-4 lg:grid-cols-[1fr_auto_1.15fr_auto_1fr]">
+              {/* Stage 1: Left Origin */}
+              <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 bg-white/95 px-4 py-3.5 shadow-xs">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M8 20h8M12 17v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
-                  <svg width="18" height="24" viewBox="0 0 18 24" fill="none" className="text-emerald-600 lg:hidden">
-                    <path d="M9 2v18" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
-                    <path d="M9 2v18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
-                    <circle cx="9" cy="3" r="2.6" fill="#10B981" className="packet-pulse-y" />
-                    <path d="m5 16 4 5 4-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                </span>
+                <div className="min-w-0">
+                  <span className="block font-display text-sm font-semibold text-ink">Your Algo / Code</span>
+                  <span className="block font-mono text-[11px] text-slate-500">Laptop · Home PC · Server</span>
                 </div>
-
-                {/* Stage 2: Dedicated Static Exit */}
-                <div className="surface-dark flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-white">
-                  <div className="min-w-0">
-                    <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-400">
-                      IP Store Static IP
-                    </span>
-                    <span className="mt-0.5 block font-mono text-base font-semibold tracking-tight text-white num">
-                      103.x.x.x
-                    </span>
-                  </div>
-                  <span className="shrink-0 font-mono text-[11px] text-slate-300">HTTPS · SOCKS5</span>
-                </div>
-
-                {/* Flow 2 */}
-                <div className="flex items-center justify-center" aria-hidden="true">
-                  <svg width="56" height="18" viewBox="0 0 56 18" fill="none" className="hidden text-emerald-600 lg:block">
-                    <path d="M2 9h48" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
-                    <path d="M2 9h48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
-                    <circle cx="4" cy="9" r="2.8" fill="#059669" className="packet-pulse-x packet-pulse-delay" />
-                    <path d="m46 5 5 4-5 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <svg width="18" height="24" viewBox="0 0 18 24" fill="none" className="text-emerald-600 lg:hidden">
-                    <path d="M9 2v18" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
-                    <path d="M9 2v18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
-                    <circle cx="9" cy="3" r="2.6" fill="#059669" className="packet-pulse-y packet-pulse-delay" />
-                    <path d="m5 16 4 5 4-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-
-                {/* Stage 3: Selected Broker Endpoint */}
-                <SmartLink
-                  key={activeFlowBroker.id}
-                  to={activeFlowBroker.guidePath}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/45 bg-white px-4 py-3.5 shadow-xs transition-all duration-200 hover:border-emerald-600 hover:shadow-sm fade-in"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <BrokerLogo id={activeFlowBroker.id} size="md" />
-                    <div className="min-w-0">
-                      <span className="block truncate font-display text-sm font-semibold text-ink">
-                        {activeFlowBroker.name} API
-                      </span>
-                      <span className="block font-mono text-[11px] font-medium text-emerald-700">
-                        Registered static IP ✓
-                      </span>
-                    </div>
-                  </div>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-emerald-700">
-                    Guide →
-                  </span>
-                </SmartLink>
               </div>
+
+              {/* Flow 1 */}
+              <div className="flex items-center justify-center" aria-hidden="true">
+                <svg width="56" height="18" viewBox="0 0 56 18" fill="none" className="hidden text-emerald-600 lg:block">
+                  <path d="M2 9h48" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
+                  <path d="M2 9h48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
+                  <circle cx="4" cy="9" r="2.8" fill="#10B981" className="packet-pulse-x" />
+                  <path d="m46 5 5 4-5 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <svg width="18" height="24" viewBox="0 0 18 24" fill="none" className="text-emerald-600 lg:hidden">
+                  <path d="M9 2v18" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
+                  <path d="M9 2v18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
+                  <circle cx="9" cy="3" r="2.6" fill="#10B981" className="packet-pulse-y" />
+                  <path d="m5 16 4 5 4-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+
+              {/* Stage 2: Dedicated Static Exit */}
+              <div className="surface-dark flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-white">
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-400">
+                    IP Store Static IP
+                  </span>
+                  <span className="mt-0.5 block font-mono text-base font-semibold tracking-tight text-white num">
+                    103.x.x.x
+                  </span>
+                </div>
+                <span className="shrink-0 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10.5px] text-slate-200">
+                  HTTPS · SOCKS5
+                </span>
+              </div>
+
+              {/* Flow 2 */}
+              <div className="flex items-center justify-center" aria-hidden="true">
+                <svg width="56" height="18" viewBox="0 0 56 18" fill="none" className="hidden text-emerald-600 lg:block">
+                  <path d="M2 9h48" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
+                  <path d="M2 9h48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
+                  <circle cx="4" cy="9" r="2.8" fill="#059669" className="packet-pulse-x packet-pulse-delay" />
+                  <path d="m46 5 5 4-5 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <svg width="18" height="24" viewBox="0 0 18 24" fill="none" className="text-emerald-600 lg:hidden">
+                  <path d="M9 2v18" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" />
+                  <path d="M9 2v18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="packet-flow" />
+                  <circle cx="9" cy="3" r="2.6" fill="#059669" className="packet-pulse-y packet-pulse-delay" />
+                  <path d="m5 16 4 5 4-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+
+              {/* Stage 3: Selected Broker Endpoint */}
+              <SmartLink
+                key={activeFlowBroker.id}
+                to={activeFlowBroker.guidePath}
+                className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/45 bg-white/95 px-4 py-3.5 shadow-xs transition-all duration-200 hover:border-emerald-600 hover:shadow-sm fade-in"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <BrokerLogo id={activeFlowBroker.id} size="md" />
+                  <div className="min-w-0">
+                    <span className="block truncate font-display text-sm font-semibold text-ink">
+                      {activeFlowBroker.name} API
+                    </span>
+                    <span className="block font-mono text-[11px] font-medium text-emerald-700">
+                      Registered static IP ✓
+                    </span>
+                  </div>
+                </div>
+                <span className="shrink-0 font-mono text-xs font-semibold text-emerald-700">
+                  Guide →
+                </span>
+              </SmartLink>
             </div>
-          </TiltCard>
+          </div>
         </Reveal>
       </div>
     </section>

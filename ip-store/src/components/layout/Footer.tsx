@@ -20,26 +20,41 @@ export function Footer() {
             </p>
           </div>
 
-          {footer.groups.map((group) => (
-            <div key={group.title}>
-              <h3 className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-400">
-                {group.title}
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {group.items.map((item) => (
-                  <li key={item.label}>
-                    <SmartLink
-                      to={item.to}
-                      pending={item.pending}
-                      className="text-[14.5px] text-slate-300 transition-colors duration-200 ease-smooth hover:text-emerald-300"
-                    >
-                      {item.label}
-                    </SmartLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {footer.groups.map((group) => {
+            const isLegal = group.title === 'Legal';
+            const isCompany = group.title === 'Company';
+            return (
+              <div key={group.title}>
+                <h3 className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-300">
+                  {group.title}
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {group.items.map((item) => (
+                    <li key={item.label}>
+                      <SmartLink
+                        to={item.to}
+                        pending={item.pending}
+                        title={isLegal || isCompany ? '' : undefined}
+                        className={
+                          isLegal
+                            ? 'inline-block cursor-default select-none text-[14.5px] font-normal text-slate-300'
+                            : isCompany
+                              ? item.pending
+                                ? 'inline-block cursor-default text-[14.5px] font-medium text-white'
+                                : 'inline-block text-[14.5px] font-medium text-white transition-colors duration-200 ease-smooth hover:text-emerald-300'
+                              : item.pending
+                                ? 'inline-block text-[14.5px] text-slate-300'
+                                : 'inline-block text-[14.5px] text-slate-200 transition-colors duration-200 ease-smooth hover:text-emerald-300'
+                        }
+                      >
+                        {item.label}
+                      </SmartLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-6">

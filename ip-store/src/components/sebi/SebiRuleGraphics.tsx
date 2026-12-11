@@ -4,11 +4,15 @@
  * and first-time algo traders at a glance.
  */
 
-export function SebiRuleGraphic({ index }: { index: number }) {
+export function SebiRuleGraphic({ index, compact = false }: { index: number; compact?: boolean }) {
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden rounded-xl border border-slate-200/80 bg-[#F6FAF8] p-4 sm:p-5"
+      className={
+        compact
+          ? 'relative overflow-hidden rounded-xl border border-slate-200/85 bg-[#F6FAF8] px-3 py-2 [&>svg]:mx-auto [&>svg]:max-h-[96px] [&>svg]:w-auto [&>svg]:max-w-full'
+          : 'relative overflow-hidden rounded-xl border border-slate-200/80 bg-[#F6FAF8] p-4 sm:p-5'
+      }
     >
       <RuleSvg index={index} />
     </div>
@@ -30,7 +34,7 @@ function RuleSvg({ index }: { index: number }) {
           <text x="46" y="27" fill="#0F172A" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             Anonymous user
           </text>
-          <text x="46" y="40" fill="#64748B" fontSize="9" fontFamily="DM Sans, sans-serif">
+          <text x="46" y="40" fill="#475569" fontSize="9" fontFamily="DM Sans, sans-serif">
             Unidentified call
           </text>
 
@@ -70,7 +74,7 @@ function RuleSvg({ index }: { index: number }) {
       return (
         <svg viewBox="0 0 360 118" className="h-auto w-full" fill="none">
           <rect x="6" y="10" width="118" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
-          <text x="20" y="29" fill="#64748B" fontSize="9" fontWeight="600" fontFamily="DM Sans, sans-serif">
+          <text x="20" y="29" fill="#475569" fontSize="9" fontWeight="600" fontFamily="DM Sans, sans-serif">
             1. API KEY
           </text>
           <text x="20" y="43" fill="#0F172A" fontSize="10.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
@@ -154,7 +158,7 @@ function RuleSvg({ index }: { index: number }) {
           <text x="77" y="84" textAnchor="middle" fill="#475569" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
             Shared VPN / Café Wi-Fi
           </text>
-          <text x="77" y="97" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="DM Sans, sans-serif">
+          <text x="77" y="97" textAnchor="middle" fill="#475569" fontSize="8.5" fontFamily="DM Sans, sans-serif">
             Mixed with other users
           </text>
           <path d="M152 87h32" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="3 3" />
@@ -170,13 +174,13 @@ function RuleSvg({ index }: { index: number }) {
       return (
         <svg viewBox="0 0 360 118" className="h-auto w-full" fill="none">
           <rect x="6" y="22" width="98" height="74" rx="10" fill="#FFFFFF" stroke="#E2E8F0" />
-          <text x="55" y="42" textAnchor="middle" fill="#64748B" fontSize="9" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+          <text x="55" y="42" textAnchor="middle" fill="#475569" fontSize="9" fontWeight="600" fontFamily="JetBrains Mono, monospace">
             LAYER 1
           </text>
           <text x="55" y="59" textAnchor="middle" fill="#0F172A" fontSize="11" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             OAuth + 2FA
           </text>
-          <text x="55" y="75" textAnchor="middle" fill="#64748B" fontSize="9" fontFamily="DM Sans, sans-serif">
+          <text x="55" y="75" textAnchor="middle" fill="#475569" fontSize="9" fontFamily="DM Sans, sans-serif">
             Broker login
           </text>
 
@@ -215,7 +219,7 @@ function RuleSvg({ index }: { index: number }) {
           <text x="51" y="52" textAnchor="middle" fill="#0F172A" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             Algo order
           </text>
-          <text x="51" y="68" textAnchor="middle" fill="#64748B" fontSize="9" fontFamily="DM Sans, sans-serif">
+          <text x="51" y="68" textAnchor="middle" fill="#475569" fontSize="9" fontFamily="DM Sans, sans-serif">
             Sent via API
           </text>
 
@@ -239,7 +243,7 @@ function RuleSvg({ index }: { index: number }) {
           <text x="314" y="52" textAnchor="middle" fill="#34D399" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             Audit trail
           </text>
-          <text x="314" y="68" textAnchor="middle" fill="#CBD5E1" fontSize="9" fontFamily="DM Sans, sans-serif">
+          <text x="314" y="68" textAnchor="middle" fill="#E2E8F0" fontSize="9" fontFamily="DM Sans, sans-serif">
             Logged ✓
           </text>
         </svg>
@@ -408,7 +412,7 @@ function RuleSvg({ index }: { index: number }) {
                 ) : (
                   <path
                     d={`M${x + 17.5} 68v-2.5a4 4 0 0 1 8 0V68m-9.5 0h11v7h-11z`}
-                    stroke="#94A3B8"
+                    stroke="#64748B"
                     strokeWidth="1.3"
                     strokeLinejoin="round"
                   />
@@ -432,7 +436,7 @@ function RuleSvg({ index }: { index: number }) {
 
           {/* Stop 1 */}
           <rect x="6" y="14" width="98" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0" />
-          <text x="55" y="29" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+          <text x="55" y="29" textAnchor="middle" fill="#475569" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
             4 FEB 2025
           </text>
           <text x="55" y="40" textAnchor="middle" fill="#0F172A" fontSize="9" fontWeight="600" fontFamily="DM Sans, sans-serif">
@@ -442,7 +446,7 @@ function RuleSvg({ index }: { index: number }) {
 
           {/* Stop 2 */}
           <rect x="122" y="68" width="110" height="36" rx="7" fill="#FFFFFF" stroke="#E2E8F0" />
-          <text x="177" y="84" textAnchor="middle" fill="#64748B" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+          <text x="177" y="84" textAnchor="middle" fill="#475569" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
             30 SEP 2025
           </text>
           <text x="177" y="96" textAnchor="middle" fill="#0F172A" fontSize="9" fontWeight="600" fontFamily="DM Sans, sans-serif">

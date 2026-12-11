@@ -40,7 +40,7 @@ export function SmartLink({ to, children, className, pending, title, tabIndex }:
   if (!to || pending) {
     return (
       <span
-        className={cn('cursor-default text-subtle', className)}
+        className={cn('cursor-default', className ?? 'text-subtle')}
         aria-disabled="true"
         title={title ?? footer.pendingNote}
       >

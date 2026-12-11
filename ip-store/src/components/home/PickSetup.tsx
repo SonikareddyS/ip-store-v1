@@ -300,7 +300,7 @@ export function PickSetup() {
   return (
     <section
       id="pick-your-setup"
-      className="bg-fintech-warm scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24"
+      className="bg-fintech-sky scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24"
     >
       <div className="shell">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -312,22 +312,22 @@ export function PickSetup() {
           <button
             type="button"
             onClick={() => setIsPaused((p) => !p)}
-            className="inline-flex items-center gap-2 self-start rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-ink sm:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-emerald-500/50 hover:text-ink sm:self-auto"
           >
             {isPaused ? 'Paused · Resume rotation' : 'Auto-cycling · Pause'}
           </button>
         </div>
 
         <Reveal
-          className="mt-10 grid items-stretch gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8"
+          className="mt-10 grid items-stretch gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12"
         >
-          {/* Left selector list */}
+          {/* Left selector list — open hairline-divided editorial rows */}
           <div
             role="tablist"
             aria-label="Trading setup modes"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="grid gap-3"
+            className="flex flex-col divide-y divide-slate-300/75 border-y border-slate-300/75"
           >
             {pickSetup.personas.map((persona, index) => {
               const active = activeIndex === index;
@@ -335,10 +335,10 @@ export function PickSetup() {
                 <div
                   key={persona.title}
                   className={cn(
-                    'relative overflow-hidden rounded-xl border transition-all duration-200 ease-smooth',
+                    'relative transition-colors duration-200 ease-smooth',
                     active
-                      ? 'border-emerald-600/45 bg-emerald-50/45 shadow-card'
-                      : 'border-slate-200 bg-white hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50/80',
+                      ? 'bg-white/90'
+                      : 'hover:bg-white/55',
                   )}
                 >
                   <button
@@ -346,7 +346,7 @@ export function PickSetup() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => selectPersona(index)}
-                    className="w-full p-5 text-left"
+                    className="w-full px-4 py-5 text-left sm:px-5"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="flex min-w-0 items-center gap-3">
@@ -366,7 +366,7 @@ export function PickSetup() {
                   </button>
 
                   {persona.to && active ? (
-                    <div className="px-5 pb-4">
+                    <div className="px-4 pb-4 sm:px-5">
                       <SmartLink to={persona.to} className="link-underline text-sm">
                         {persona.cta} →
                       </SmartLink>
@@ -391,7 +391,7 @@ export function PickSetup() {
           </div>
 
           {/* Right animated UI Stage Frame */}
-          <TiltCard maxTilt={3.2} float className="min-w-0">
+          <TiltCard maxTilt={3.2} float tone="dark" className="h-full min-w-0">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}

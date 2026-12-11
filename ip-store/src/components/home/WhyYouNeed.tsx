@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { officialDocuments, whyYouNeed } from '@/config/siteConfig';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { Reveal } from '@/components/ui/Reveal';
-import { TiltCard } from '@/components/ui/Card3D';
 import { ScrollableRail } from '@/components/ui/ScrollableRail';
 
 const dynamicIps = ['49.36.12.88', '49.36.91.14', '49.36.44.07'];
@@ -186,41 +185,38 @@ export function WhyYouNeed() {
         </Reveal>
 
         <ScrollableRail
-          className="mt-10 pb-1 md:overflow-visible"
+          className="mt-12 pb-1 md:overflow-visible"
           ariaLabel="Why static IP rules matter"
-          hint="Swipe cards"
+          hint="Swipe points"
         >
-          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-5 md:grid md:grid-cols-3">
+          <Reveal className="reveal-stagger flex items-stretch snap-x snap-mandatory gap-8 border-y border-emerald-950/12 py-8 md:grid md:grid-cols-3 md:gap-0 md:divide-x md:divide-emerald-950/12 md:py-0">
             {whyYouNeed.cards.map((card, index) => (
-              <TiltCard
+              <article
                 key={card.title}
-                maxTilt={3.2}
-                className="h-full w-[84%] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none"
+                className="group flex w-[84%] max-w-[340px] shrink-0 snap-start flex-col justify-between md:w-auto md:max-w-none md:px-7 md:py-9 md:first:pl-0 md:last:pr-0"
               >
-                <article className="group fx-card flex h-full flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold tracking-wider text-emerald-700 num">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span
-                        className={
-                          index === 0
-                            ? 'font-mono text-[11px] font-semibold text-rose-700'
-                            : 'font-mono text-[11px] font-semibold text-emerald-700'
-                        }
-                      >
-                        {index === 0 ? 'Risk · Dynamic IP' : index === 1 ? 'Rule · Traceable' : 'Limit · 1 / week'}
-                      </span>
-                    </div>
-                    <h3 className="h3 mt-3">{card.title}</h3>
-                    <p className="mt-2.5 body-sm">{card.body}</p>
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-display text-4xl font-bold leading-none tracking-[-0.04em] text-emerald-900/20 transition-colors duration-300 ease-smooth group-hover:text-emerald-700/45 num">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className={
+                        index === 0
+                          ? 'inline-flex items-center rounded-full border border-rose-200/90 bg-rose-50/90 px-3 py-1 font-mono text-[11px] font-semibold text-rose-700'
+                          : 'inline-flex items-center rounded-full border border-emerald-200/90 bg-white/80 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-800'
+                      }
+                    >
+                      {index === 0 ? 'Risk · Dynamic IP' : index === 1 ? 'Rule · Traceable' : 'Limit · 1 / week'}
+                    </span>
                   </div>
-                  <div className="mt-auto border-t border-slate-100 pt-1">
-                    <WhyCardVisual index={index} />
-                  </div>
-                </article>
-              </TiltCard>
+                  <h3 className="h3 mt-5">{card.title}</h3>
+                  <p className="mt-2.5 body-sm">{card.body}</p>
+                </div>
+                <div className="mt-6 border-t border-emerald-950/10 pt-2">
+                  <WhyCardVisual index={index} />
+                </div>
+              </article>
             ))}
           </Reveal>
         </ScrollableRail>

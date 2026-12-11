@@ -24,7 +24,7 @@ export function PricingPage() {
         title={pricingCopy.h2}
         intro={<p>{pricingCopy.sub}</p>}
         aside={
-          <TiltCard maxTilt={3.8} float>
+          <TiltCard maxTilt={3.8} float tone="dark">
             <div className="surface-dark relative overflow-hidden rounded-2xl p-6 text-white">
               <div
                 aria-hidden="true"
