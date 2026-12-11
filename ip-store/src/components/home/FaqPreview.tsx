@@ -8,7 +8,7 @@ export function FaqPreview() {
   return (
     <section id="help" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-24">
       <div className="shell">
-        <div className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:gap-16">
           <Reveal className="min-w-0">
             <p className="eyebrow">{helpSection.eyebrow}</p>
             <h2 className="mt-3 h2">{helpSection.h2}</h2>

@@ -148,8 +148,8 @@ export function BrokersPage() {
           </Reveal>
 
           {/* Split Interactive Protocol & Route Simulator */}
-          <Reveal delay={80} className="fx-card bg-white p-6 sm:p-7">
-            <div className="grid items-center gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+          <Reveal delay={80} className="fx-card bg-white p-5 sm:p-7">
+            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
               <div className="min-w-0">
                 <p className="eyebrow">Interactive route simulator</p>
                 <h2 className="h3 mt-2 text-ink">Compare how brokers see each route</h2>

@@ -175,14 +175,14 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1280px] px-5 text-left sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-[1280px] px-4 text-left sm:px-8 lg:px-10;
   }
 
   /* ---------------- type roles ---------------- */
 
   .h1 {
     @apply font-display font-bold leading-[1.06] tracking-[-0.03em] text-ink;
-    font-size: clamp(2.35rem, 1.45rem + 3vw, 3.65rem);
+    font-size: clamp(2rem, 1.35rem + 3vw, 3.65rem);
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: balance;
@@ -1117,6 +1117,10 @@
 
   .flip-card-inner {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     transform-style: preserve-3d;
     transition: transform 920ms cubic-bezier(0.34, 1.36, 0.64, 1);
     will-change: transform;
@@ -1124,6 +1128,9 @@
 
   .flip-card-inner > * {
     grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }

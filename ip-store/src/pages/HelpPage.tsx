@@ -260,7 +260,7 @@ export function HelpPage() {
       </section>
 
       <section id="faq-list" className="bg-fintech-indigo scroll-mt-[84px] py-14 sm:py-16">
-        <div className="shell grid items-start gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-10">
+        <div className="shell grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-10">
           <div key={`${activeTopic}-${searchQuery}-${selectedFaqId ?? ''}`} className="pop-in min-w-0">
             {filteredFaqs.length > 0 ? (
               <div className="fx-card px-5 py-1 sm:px-7">

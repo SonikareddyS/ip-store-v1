@@ -129,7 +129,7 @@ function StageFrame({
   if (activeIndex === 1) {
     return (
       <div key="stage-tool" className="fade-in space-y-4">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-slate-400">
             Algo Tool Connection
           </span>
@@ -140,7 +140,7 @@ function StageFrame({
               setProxyEnabled((v) => !v);
             }}
             className={cn(
-              'inline-flex items-center gap-2 rounded-lg border px-3 py-1 text-xs font-medium transition-colors duration-150',
+              'inline-flex max-w-full items-center gap-2 rounded-lg border px-3 py-1 text-xs font-medium transition-colors duration-150',
               proxyEnabled
                 ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
                 : 'border-amber-400/40 bg-amber-500/15 text-amber-200',
@@ -151,7 +151,7 @@ function StageFrame({
         </div>
 
         <div className="space-y-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
-          <div className="grid grid-cols-2 gap-3 font-mono text-xs num">
+          <div className="grid grid-cols-1 gap-3 font-mono text-xs num min-[380px]:grid-cols-2">
             <div className="rounded-lg border border-white/10 bg-[#050810] px-3 py-2.5">
               <span className="block text-[10px] uppercase text-slate-500">Proxy Host</span>
               <span className="mt-0.5 block text-white">103.87.14.22</span>
@@ -164,13 +164,13 @@ function StageFrame({
 
           <div className="rounded-lg border border-white/10 bg-[#050810] px-3 py-2.5 font-mono text-xs text-slate-300">
             <span className="block text-[10px] uppercase text-slate-500">Credentials</span>
-            <span className="mt-0.5 block">trader_id · ••••••••••••</span>
+            <span className="mt-0.5 block break-anywhere">trader_id · ••••••••••••</span>
           </div>
         </div>
 
         <div
           className={cn(
-            'flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-xs transition-colors',
+            'flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-xs transition-colors',
             proxyEnabled
               ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-200'
               : 'border-rose-400/30 bg-rose-500/15 text-rose-200',
@@ -181,7 +181,7 @@ function StageFrame({
               ? 'Broker sees your registered static IP'
               : 'Dynamic Wi-Fi IP exposed — broker may reject order'}
           </span>
-          <span className="font-mono font-semibold">{proxyEnabled ? '200 OK' : '403 Risk'}</span>
+          <span className="shrink-0 font-mono font-semibold">{proxyEnabled ? '200 OK' : '403 Risk'}</span>
         </div>
       </div>
     );
@@ -319,7 +319,7 @@ export function PickSetup() {
         </div>
 
         <Reveal
-          className="mt-10 grid items-stretch gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12"
+          className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12"
         >
           {/* Left selector list — open hairline-divided editorial rows */}
           <div
@@ -391,11 +391,11 @@ export function PickSetup() {
           </div>
 
           {/* Right animated UI Stage Frame */}
-          <TiltCard maxTilt={3.2} float tone="dark" className="h-full min-w-0">
+          <TiltCard maxTilt={3.2} float tone="dark" className="h-full w-full min-w-0">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
-              className="surface-dark relative h-full min-w-0 overflow-hidden rounded-2xl p-6 text-white sm:p-7"
+              className="surface-dark relative h-full min-w-0 overflow-hidden rounded-2xl p-5 text-white sm:p-7"
             >
               <div
                 aria-hidden="true"

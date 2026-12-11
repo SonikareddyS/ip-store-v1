@@ -31,7 +31,7 @@ export function PageHeader({ eyebrow, title, intro, aside, className }: PageHead
         style={{ animationDelay: '-9s' }}
       />
       <div className="shell relative pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pt-16">
-        <div className={cn('grid gap-10 lg:items-start', aside ? 'lg:grid-cols-[1.25fr_0.75fr]' : '')}>
+        <div className={cn('grid grid-cols-1 gap-10 lg:items-start', aside ? 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]' : '')}>
           <div className="min-w-0 animate-rise-in">
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
             <h1 className="h1 mt-3 max-w-[22ch]">{title}</h1>

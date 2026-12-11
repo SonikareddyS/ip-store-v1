@@ -51,14 +51,14 @@ export function FloatingHomeButton() {
         to={routes.home}
         onClick={handleClick}
         aria-label="Go to IP Store Home page"
-        className="fixed bottom-4 right-4 z-30 inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white/95 px-3.5 text-xs font-semibold text-ink shadow-[0_10px_28px_-6px_rgba(15,23,42,0.18)] backdrop-blur-md transition-transform duration-200 active:scale-95 md:hidden"
+        className="fixed bottom-3 right-3 z-30 inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/95 bg-white/92 pl-2 pr-3 text-[11.5px] font-semibold text-ink shadow-[0_8px_22px_-6px_rgba(15,23,42,0.2)] backdrop-blur-md transition-transform duration-200 active:scale-95 md:hidden"
       >
-        <span className="grid h-6 w-6 place-items-center rounded-lg bg-ink text-emerald-400">
-          <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-emerald-400">
+          <svg width="10" height="10" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path
               d="M3.5 9.2 10 3.5l6.5 5.7v6.8a1 1 0 0 1-1 1H12.2v-4.5a1 1 0 0 0-1-1H8.8a1 1 0 0 0-1 1V17H4.5a1 1 0 0 1-1-1V9.2Z"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="1.9"
               strokeLinejoin="round"
             />
           </svg>

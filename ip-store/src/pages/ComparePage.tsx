@@ -215,18 +215,18 @@ export function ComparePage() {
           <Reveal>
             <h2 className="h2">{comparePage.whatEachInvolves.title}</h2>
           </Reveal>
-          <Reveal className="reveal-stagger mt-7 grid gap-5 md:grid-cols-3">
+          <Reveal className="reveal-stagger mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
             {comparePage.whatEachInvolves.options.map((option, optIdx) => {
               const isFlipped = Boolean(flippedOptions[option.title]);
               const colKey = optIdx === 0 ? 'product' : optIdx === 1 ? 'cloud' : 'isp';
               return (
-                <TiltCard key={option.title} maxTilt={3.2} className="h-full">
+                <TiltCard key={option.title} maxTilt={3.2} className="h-full w-full min-w-0">
                   <FlipCard3D
                     flipped={isFlipped}
                     front={
-                      <div className="fx-card flex h-full flex-col justify-between bg-white p-6">
-                        <div>
-                          <div className="flex items-start justify-between gap-2">
+                      <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 sm:p-6">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
                             <h3 className="h4">{option.title}</h3>
                             <button
                               type="button"
@@ -250,9 +250,9 @@ export function ComparePage() {
                       </div>
                     }
                     back={
-                      <div className="surface-dark flex h-full flex-col justify-between rounded-2xl p-6 text-white">
-                        <div>
-                          <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+                      <div className="surface-dark flex h-full w-full min-w-0 flex-col justify-between rounded-2xl p-5 text-white sm:p-6">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-3">
                             <h3 className="h4 text-white">{option.title}</h3>
                             <button
                               type="button"

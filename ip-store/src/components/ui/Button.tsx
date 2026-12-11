@@ -6,7 +6,7 @@ type Variant = 'primary' | 'accent' | 'outline' | 'ghost' | 'mint' | 'inverse';
 type Size = 'sm' | 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg font-medium transition-all duration-150 ease-smooth active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex max-w-full items-center justify-center gap-2 whitespace-normal text-center sm:whitespace-nowrap shrink-0 rounded-lg font-medium transition-all duration-150 ease-smooth active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
   primary: 'bg-ink text-white shadow-sm hover:bg-slate-800',

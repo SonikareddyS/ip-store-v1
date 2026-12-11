@@ -21,7 +21,7 @@ export function RoutingDiagram({
     <TiltCard maxTilt={3} tone={isDark ? 'dark' : 'light'} className={className}>
       <div
         className={cn(
-          'relative overflow-hidden rounded-2xl p-6 sm:p-7',
+          'relative w-full min-w-0 overflow-hidden rounded-2xl p-4 sm:p-7',
           isDark
             ? 'surface-dark bg-fintech-grid-dark text-white'
             : 'fx-card bg-white',
@@ -53,7 +53,7 @@ export function RoutingDiagram({
         </div>
 
         {/* Horizontal / responsive 3-node routing flow */}
-        <div className="mt-6 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1.2fr_auto_1fr]">
+        <div className="mt-6 grid grid-cols-1 items-stretch gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.2fr)_auto_minmax(0,1fr)]">
           {/* Node 1: Trader setup */}
           <button
             type="button"

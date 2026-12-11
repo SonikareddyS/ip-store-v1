@@ -68,8 +68,8 @@ export function StackedCardDeck({
   };
 
   return (
-    <div className={cn('perspective-1200 select-none', className)}>
-      <div className="preserve-3d relative min-h-[272px] sm:min-h-[260px]">
+    <div className={cn('perspective-1200 w-full min-w-0 select-none', className)}>
+      <div className="preserve-3d relative min-h-[308px] min-[400px]:min-h-[276px] sm:min-h-[260px]">
         {items.map((item, idx) => {
           const offset = (idx - active + items.length) % items.length;
           const isFront = offset === 0;
@@ -156,7 +156,7 @@ export function StackedCardDeck({
       </div>
 
       {/* Tactile step selector controls underneath */}
-      <div className="mt-9 flex items-center justify-between gap-3">
+      <div className="mt-9 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Select stacked card">
           {items.map((item, idx) => {
             const selected = idx === active;

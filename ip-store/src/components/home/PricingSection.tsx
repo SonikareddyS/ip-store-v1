@@ -32,16 +32,16 @@ function Check() {
 /** 3D isometric protocol badge integrated directly into the plan header. */
 function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
   return (
-    <div className="flex min-w-0 items-center gap-2.5">
+    <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
       <span
         aria-hidden="true"
         className={cn(
-          'grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-transform duration-300 ease-spring group-hover:scale-105',
+          'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-transform duration-300 ease-spring group-hover:scale-105 sm:h-10 sm:w-10 sm:rounded-xl',
           isMint ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-ink',
         )}
       >
         {isMint ? (
-          <svg width="21" height="21" viewBox="0 0 28 28" fill="none">
+          <svg width="18" height="18" viewBox="0 0 28 28" fill="none" className="sm:h-[21px] sm:w-[21px]">
             <path
               d="M14 3.5 23 8.7v10.6L14 24.5 5 19.3V8.7L14 3.5Z"
               fill="rgba(16,185,129,0.14)"
@@ -52,7 +52,7 @@ function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
             <path d="M5 8.7 14 14l9-5.3M14 14v10.5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
           </svg>
         ) : (
-          <svg width="21" height="21" viewBox="0 0 28 28" fill="none">
+          <svg width="18" height="18" viewBox="0 0 28 28" fill="none" className="sm:h-[21px] sm:w-[21px]">
             <rect x="4" y="5" width="8.5" height="7.5" rx="2" stroke="currentColor" strokeWidth="1.6" />
             <rect x="15.5" y="5" width="8.5" height="7.5" rx="2" fill="rgba(15,23,42,0.08)" stroke="currentColor" strokeWidth="1.6" />
             <rect x="4" y="15.5" width="8.5" height="7.5" rx="2" fill="rgba(15,23,42,0.08)" stroke="currentColor" strokeWidth="1.6" />
@@ -63,13 +63,13 @@ function IsometricProtocolMark({ isMint }: { isMint: boolean }) {
       <div className="min-w-0">
         <span
           className={cn(
-            'block truncate font-mono text-[11px] font-semibold uppercase tracking-[0.08em]',
+            'block truncate font-mono text-[10px] font-semibold uppercase tracking-[0.07em] sm:text-[11px] sm:tracking-[0.08em]',
             isMint ? 'text-emerald-700' : 'text-slate-600',
           )}
         >
           {isMint ? 'IPv6 · Modern 128-bit' : 'IPv4 · Universal 32-bit'}
         </span>
-        <span className="mt-0.5 block truncate font-mono text-[11px] text-slate-500">
+        <span className="mt-0.5 block truncate font-mono text-[10px] text-slate-500 sm:text-[11px]">
           {isMint ? '2401:4900::/64 · Select brokers' : '103.x.x.x · Every broker'}
         </span>
       </div>
@@ -89,8 +89,8 @@ function TermSelector({
   size?: 'sm' | 'md';
 }) {
   return (
-    <div className={cn('flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between', align === 'end' && 'sm:flex-col sm:items-end')}>
-      <div className="flex flex-wrap items-center gap-3">
+    <div className={cn('flex w-full min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between', align === 'end' && 'sm:flex-col sm:items-end')}>
+      <div className="flex w-full min-w-0 flex-wrap items-center gap-2.5 sm:w-auto sm:gap-3">
         <p className="font-display text-xs font-semibold uppercase tracking-[0.09em] text-slate-600">
           {pricingCopy.termLabel}
         </p>
@@ -155,7 +155,7 @@ function PlanCard({
   const frontFace = (
     <article
       className={cn(
-        'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-white p-5 transition-all duration-300 ease-smooth',
+        'group relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl bg-white p-3.5 transition-all duration-300 ease-smooth sm:p-5',
         'border border-slate-200/90 shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:border-emerald-500/45 hover:shadow-[0_22px_48px_-16px_rgba(15,23,42,0.13)]',
         isMint ? 'border-t-[3px] border-t-emerald-600' : 'border-t-[3px] border-t-ink',
         highlighted && 'ring-2 ring-emerald-600/60',
@@ -165,20 +165,20 @@ function PlanCard({
       <div
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-0 h-20 opacity-50',
+          'pointer-events-none absolute inset-x-0 top-0 h-16 opacity-50 sm:h-20',
           isMint
             ? 'bg-gradient-to-b from-emerald-50/70 to-transparent'
             : 'bg-gradient-to-b from-slate-50/90 to-transparent',
         )}
       />
 
-      <div className="relative depth-layer-1">
-        <div className="flex items-start justify-between gap-2.5">
+      <div className="relative min-w-0 depth-layer-1">
+        <div className="flex items-center justify-between gap-2">
           <IsometricProtocolMark isMint={isMint} />
           <div className="flex shrink-0 items-center gap-2">
             <span
               className={cn(
-                'whitespace-nowrap rounded-full border px-3 py-0.5 font-display text-[11px] font-semibold tracking-tight',
+                'hidden whitespace-nowrap rounded-full border px-3 py-0.5 font-display text-[11px] font-semibold tracking-tight sm:inline-flex',
                 isMint
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                   : 'border-slate-900 bg-ink text-white',
@@ -190,110 +190,123 @@ function PlanCard({
               type="button"
               onClick={() => setFlipped(true)}
               aria-label={`View ${plan.name} cost and rule breakdown`}
-              className="shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-sm transition-all duration-200 ease-smooth hover:border-emerald-600/50 hover:bg-emerald-50/70 hover:text-emerald-800 active:scale-[0.97]"
+              className="shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 shadow-sm transition-all duration-200 ease-smooth hover:border-emerald-600/50 hover:bg-emerald-50/70 hover:text-emerald-800 active:scale-[0.97] sm:px-2.5 sm:text-xs"
             >
               Breakdown ↻
             </button>
           </div>
         </div>
 
-        <div className="mt-3.5 border-b border-slate-200/80 pb-3">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-[20px] font-bold tracking-[-0.02em] text-ink">
-              {plan.name}
-            </h3>
-            <span className={cn('font-mono text-[11px] font-medium', isMint ? 'text-emerald-700' : 'text-slate-600')}>
+        <div className="mt-2.5 border-b border-slate-200/80 pb-2 sm:mt-3.5 sm:pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-display text-[17.5px] font-bold tracking-[-0.02em] text-ink sm:text-[20px]">
+                {plan.name}
+              </h3>
+              <span
+                className={cn(
+                  'inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 font-display text-[10px] font-semibold tracking-tight sm:hidden',
+                  isMint
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                    : 'border-slate-900 bg-ink text-white',
+                )}
+              >
+                {isMint ? 'Lower cost' : 'Popular'}
+              </span>
+            </div>
+            <span className={cn('font-mono text-[10.5px] font-medium sm:text-[11px]', isMint ? 'text-emerald-700' : 'text-slate-600')}>
               {isMint ? 'Check broker support' : 'Every broker supported'}
             </span>
           </div>
-          <p className="mt-1 min-h-[2.6rem] max-w-[38ch] text-[14.5px] leading-snug text-slate-600">
+          <p className="mt-0.5 max-w-[38ch] text-[13px] leading-snug text-slate-600 sm:mt-1 sm:min-h-[2.6rem] sm:text-[14.5px]">
             {plan.tagline}
           </p>
         </div>
 
         {/* Locked-height price, strikethrough benchmark, sleek Save pill & term calculation block */}
-        <div className="mt-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-baseline gap-2">
+        <div className="mt-2.5 min-w-0 sm:mt-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 sm:gap-x-2">
               <span
-                className="font-display text-lg font-semibold text-slate-400 line-through decoration-slate-400/90 decoration-[1.8px] num sm:text-xl"
+                className="font-display text-sm font-semibold text-slate-400 line-through decoration-slate-400/90 decoration-[1.6px] num sm:text-xl sm:decoration-[1.8px]"
                 title={`Typical ${referenceLabel} monthly benchmark`}
               >
                 {formatInr(referenceMonthlyInr)}
               </span>
-              <span className="font-display text-[36px] font-bold leading-none tracking-[-0.035em] text-ink num sm:text-[40px]">
+              <span className="font-display text-[26px] font-bold leading-none tracking-[-0.035em] text-ink num sm:text-[40px]">
                 {formatInr(monthly)}
               </span>
-              <span className="text-sm font-medium text-slate-600">/month + GST</span>
+              <span className="text-xs font-medium text-slate-600 sm:text-sm">/month + GST</span>
             </div>
 
             {savingsPerTermInr > 0 ? (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-600 px-3.5 py-1 font-display text-[11.5px] font-bold tracking-[0.02em] text-white shadow-[0_6px_18px_-6px_rgba(5,150,105,0.55)] num">
+              <span className="inline-flex max-w-full shrink-0 items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 font-display text-[10.5px] font-bold tracking-[0.015em] text-white shadow-[0_6px_18px_-6px_rgba(5,150,105,0.55)] num sm:px-3.5 sm:py-1 sm:text-[11.5px] sm:tracking-[0.02em]">
                 <span>Save {formatInr(savingsPerTermInr)}</span>
                 <span className="font-normal text-emerald-100">{referenceLabel}</span>
               </span>
             ) : null}
           </div>
 
-          <div className="mt-2.5 flex min-h-[3.85rem] flex-col justify-center gap-1 rounded-xl border border-slate-200/85 bg-slate-50/85 px-3.5 py-2 font-mono text-[12px] num">
-            <div className="flex min-h-[1.25rem] items-center justify-between gap-2 text-slate-700">
-              <span className="whitespace-nowrap">
+          <div className="mt-2 flex w-full min-w-0 flex-col justify-center gap-0.5 rounded-xl border border-slate-200/85 bg-slate-50/85 px-2.5 py-1.5 font-mono text-[11px] num sm:mt-2.5 sm:min-h-[3.85rem] sm:gap-1 sm:px-3.5 sm:py-2 sm:text-[12px]">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-slate-700 sm:min-h-[1.25rem]">
+              <span className="sm:whitespace-nowrap">
                 Base ({formatInr(monthly)} × {months} {months === 1 ? 'mo' : 'mos'})
               </span>
-              <span className="min-w-[11ch] whitespace-nowrap text-right font-semibold text-ink">
+              <span className="whitespace-nowrap text-right font-semibold text-ink sm:min-w-[11ch]">
                 <span className="mr-1.5 font-normal text-slate-400 line-through">
                   {formatInr(referenceTermTotalInr)}
                 </span>
                 {formatInr(quote.subtotalInr)}
               </span>
             </div>
-            <div className="flex min-h-[1.25rem] items-center justify-between gap-2 text-slate-600">
-              <span className="whitespace-nowrap">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-slate-600 sm:min-h-[1.25rem]">
+              <span className="sm:whitespace-nowrap">
                 + {pricingConfig.gstPercent}% GST ({formatInr(quote.gstInr)})
               </span>
-              <span className="min-w-[14ch] whitespace-nowrap text-right font-semibold text-emerald-700">
+              <span className="whitespace-nowrap text-right font-semibold text-emerald-700 sm:min-w-[14ch]">
                 Total {formatInr(quote.totalInr)} incl. GST
               </span>
             </div>
           </div>
         </div>
 
-        <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-slate-200/75 pt-3.5">
+        <ul className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5 border-t border-slate-200/75 pt-2.5 sm:mt-4 sm:gap-x-3 sm:gap-y-2 sm:pt-3.5">
           {plan.features.map((feature) => (
-            <li key={feature} className="flex items-center gap-2 text-[13.5px] font-medium text-slate-700">
+            <li key={feature} className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-slate-700 sm:gap-2 sm:text-[13.5px]">
               <Check />
-              <span className="truncate">{feature}</span>
+              <span className="min-w-0 leading-tight sm:leading-snug">{feature}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="relative mt-4 flex flex-col gap-2 pt-1 depth-layer-1">
+      <div className="relative mt-2.5 flex min-w-0 flex-col gap-1.5 pt-0.5 depth-layer-1 sm:mt-4 sm:gap-2 sm:pt-1">
         <ButtonLink
           to={`/get-ip/${plan.id}?months=${months}`}
           variant={isMint ? 'accent' : 'primary'}
           size="md"
           full
+          className="py-2 text-[14px] sm:py-2.5 sm:text-[14.5px]"
         >
           {plan.cta}
         </ButtonLink>
-        <div className="flex min-h-[22px] items-center justify-between gap-2 text-[13px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11.5px] sm:min-h-[22px] sm:text-[13px]">
           {isMint ? (
             <SmartLink
               to={pricingCopy.ipv6SupportLink.to}
-              className="link-underline w-fit text-[13.5px] text-emerald-700 hover:text-emerald-900"
+              className="link-underline w-fit text-[12px] text-emerald-700 hover:text-emerald-900 sm:text-[13.5px]"
             >
               {pricingCopy.ipv6SupportLink.label}
             </SmartLink>
           ) : (
             <SmartLink
               to="/brokers"
-              className="link-underline w-fit text-[13.5px] text-slate-600 hover:text-ink"
+              className="link-underline w-fit text-[12px] text-slate-600 hover:text-ink sm:text-[13.5px]"
             >
               Works with every broker →
             </SmartLink>
           )}
-          <span className="font-mono text-[11px] text-slate-400">
+          <span className="font-mono text-[10.5px] text-slate-400 sm:text-[11px]">
             Click Breakdown for tax view
           </span>
         </div>
@@ -304,7 +317,7 @@ function PlanCard({
   const backFace = (
     <article
       className={cn(
-        'surface-dark relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 text-white',
+        'surface-dark relative flex h-full w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl p-3.5 text-white sm:p-5',
         highlighted && 'ring-2 ring-emerald-400/70',
       )}
     >
@@ -312,13 +325,13 @@ function PlanCard({
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
       />
-      <div className="depth-layer-1">
-        <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3.5">
-          <div>
-            <span className="font-mono text-[11px] font-medium text-emerald-400 num">
+      <div className="min-w-0 depth-layer-1">
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-2.5 sm:gap-2.5 sm:pb-3.5">
+          <div className="min-w-0">
+            <span className="font-mono text-[10.5px] font-medium text-emerald-400 num sm:text-[11px]">
               {plan.name} · {months} {months === 1 ? 'month' : 'months'}
             </span>
-            <h3 className="mt-0.5 font-display text-[20px] font-bold tracking-[-0.02em] text-white">
+            <h3 className="mt-0.5 font-display text-[17px] font-bold tracking-[-0.02em] text-white sm:text-[20px]">
               Cost &amp; account breakdown
             </h3>
           </div>
@@ -326,18 +339,18 @@ function PlanCard({
             type="button"
             onClick={() => setFlipped(false)}
             aria-label={`Return to ${plan.name} front`}
-            className="shrink-0 whitespace-nowrap rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-semibold text-white transition-colors duration-200 ease-smooth hover:bg-white/20"
+            className="shrink-0 whitespace-nowrap rounded-lg border border-white/15 bg-white/10 px-2 py-1 text-[11px] font-semibold text-white transition-colors duration-200 ease-smooth hover:bg-white/20 sm:px-2.5 sm:text-xs"
           >
             ← Front
           </button>
         </div>
 
-        <dl className="mt-4 space-y-2.5 text-sm">
-          <div className="flex items-center justify-between gap-3">
+        <dl className="mt-2.5 space-y-1.5 text-[12.5px] sm:mt-4 sm:space-y-2.5 sm:text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
             <dt className="text-slate-400">Monthly rate (1 broker)</dt>
             <dd className="font-mono font-medium text-white num">{formatInr(monthly)} / mo</dd>
           </div>
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
             <dt className="text-slate-400">
               Term subtotal ({months} {months === 1 ? 'month' : 'months'})
             </dt>
@@ -345,38 +358,39 @@ function PlanCard({
               {formatInr(quote.subtotalInr)}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
             <dt className="text-slate-400">GST ({pricingConfig.gstPercent}%)</dt>
             <dd className="font-mono font-medium text-emerald-400 num">
               + {formatInr(quote.gstInr)}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3 font-semibold text-white">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-t border-white/10 pt-2 font-semibold text-white sm:pt-3">
             <dt>Estimated total (1 IP)</dt>
-            <dd className="font-mono text-lg text-white num">
+            <dd className="font-mono text-base text-white num sm:text-lg">
               {formatInr(quote.totalInr)}
             </dd>
           </div>
         </dl>
 
-        <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3.5 text-[13.5px] leading-relaxed text-slate-300">
+        <ul className="mt-2.5 space-y-1 border-t border-white/10 pt-2.5 text-[11.5px] leading-snug text-slate-300 sm:mt-4 sm:space-y-1.5 sm:pt-3.5 sm:text-[13.5px] sm:leading-relaxed">
           <li>· 1 broker included; extra or switch broker is {formatInr(pricingConfig.extraBrokerMonthlyInr)}/month + GST.</li>
           <li>· Personal accounts hold up to {pricingConfig.personalIpLimit} static IPs for you and your family.</li>
           <li>· Business accounts can add GSTIN details for input tax credit.</li>
         </ul>
       </div>
 
-      <div className="mt-5 flex flex-col gap-2 pt-1 depth-layer-1">
+      <div className="mt-3 flex min-w-0 flex-col gap-1.5 pt-0.5 depth-layer-1 sm:mt-5 sm:gap-2 sm:pt-1">
         <ButtonLink
           to={`/get-ip/${plan.id}?months=${months}`}
           variant="accent"
           size="md"
           full
+          className="py-2 text-[14px] sm:py-2.5 sm:text-[14.5px]"
         >
           {plan.cta}
         </ButtonLink>
-        <div className="flex min-h-[22px] items-center">
-          <span className="font-mono text-[11px] text-slate-400">
+        <div className="flex items-center sm:min-h-[22px]">
+          <span className="font-mono text-[10.5px] text-slate-400 sm:text-[11px]">
             Non-refundable once issued · Instant activation
           </span>
         </div>
@@ -385,7 +399,7 @@ function PlanCard({
   );
 
   return (
-    <TiltCard maxTilt={4} tone={flipped ? 'dark' : 'light'} className="h-full">
+    <TiltCard maxTilt={4} tone={flipped ? 'dark' : 'light'} className="h-full w-full min-w-0">
       <FlipCard3D flipped={flipped} front={frontFace} back={backFace} />
     </TiltCard>
   );
@@ -488,16 +502,16 @@ function OrderCalculator({
   }`;
 
   return (
-    <div className="mt-4 grid items-stretch gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+    <div className="mt-4 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
       {/* Left: Open architectural configurator controls */}
       <div className="min-w-0 divide-y divide-slate-200/90">
         <div className="pb-5">
           <p className="eyebrow text-slate-500">Order estimator</p>
-          <h3 className="mt-1.5 font-display text-[26px] font-bold tracking-[-0.025em] text-ink">
+          <h3 className="mt-1.5 font-display text-[24px] font-bold tracking-[-0.025em] text-ink sm:text-[26px]">
             {pricingCopy.calculator.title}
           </h3>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-            <div>
+            <div className="min-w-0 max-w-full">
               <p className="mb-2 font-display text-[13.5px] font-semibold text-ink">
                 {pricingCopy.calculator.protocolLabel}
               </p>
@@ -606,25 +620,25 @@ function OrderCalculator({
       </div>
 
       {/* Right: Height-locked Obsidian Live Tax Invoice Console (zero layout jump on term switch) */}
-      <TiltCard maxTilt={2.5} tone="dark" className="h-full">
-        <div className="surface-dark relative flex h-full min-h-[404px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-6 text-white sm:p-7 lg:h-[404px]">
+      <TiltCard maxTilt={2.5} tone="dark" className="h-full w-full min-w-0">
+        <div className="surface-dark relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-4 text-white sm:p-7 lg:h-[404px] lg:min-h-[404px]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
           />
-          <div className="depth-layer-1">
-            <div className="flex min-h-[24px] items-center justify-between gap-2">
+          <div className="min-w-0 depth-layer-1">
+            <div className="flex min-h-[24px] flex-wrap items-center justify-between gap-x-2 gap-y-1">
               <p className="font-display text-[11.5px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
                 {pricingCopy.calculator.totalLabel}
               </p>
-              <span className="min-w-[18ch] text-right font-mono text-[11px] text-slate-300 num">
+              <span className="font-mono text-[11px] text-slate-300 num sm:min-w-[18ch] sm:text-right">
                 {protocol.toUpperCase()} · {quantity} {quantity === 1 ? 'IP' : 'IPs'} · {brokerCount}{' '}
                 {brokerCount === 1 ? 'broker' : 'brokers'}
               </span>
             </div>
 
-            <div className="mt-3.5 flex min-h-[46px] items-baseline gap-2.5">
-              <span className="font-mono text-[38px] font-semibold leading-none tracking-[-0.03em] text-white num sm:text-[42px]">
+            <div className="mt-3.5 flex min-h-[46px] flex-wrap items-baseline gap-2.5">
+              <span className="font-mono text-[34px] font-semibold leading-none tracking-[-0.03em] text-white num sm:text-[42px]">
                 {formatInr(quote.totalInr)}
               </span>
               <span className="text-xs font-medium text-slate-300">incl. GST</span>
@@ -637,25 +651,25 @@ function OrderCalculator({
             <dl className="mt-6 space-y-2.5 border-t border-white/10 pt-4 text-sm">
               <div className="flex min-h-[24px] items-center justify-between gap-3">
                 <dt className="text-slate-300">Term</dt>
-                <dd className="min-w-[11ch] whitespace-nowrap text-right font-mono font-medium text-white num">
+                <dd className="whitespace-nowrap text-right font-mono font-medium text-white num sm:min-w-[11ch]">
                   {months} {months === 1 ? 'month' : 'months'}
                 </dd>
               </div>
               <div className="flex min-h-[24px] items-center justify-between gap-3">
                 <dt className="text-slate-300">{pricingCopy.calculator.subtotalLabel}</dt>
-                <dd className="min-w-[11ch] whitespace-nowrap text-right font-mono font-medium text-white num">
+                <dd className="whitespace-nowrap text-right font-mono font-medium text-white num sm:min-w-[11ch]">
                   {formatInr(quote.subtotalInr)}
                 </dd>
               </div>
               <div className="flex min-h-[24px] items-center justify-between gap-3">
                 <dt className="text-slate-300">{pricingCopy.calculator.gstLabel}</dt>
-                <dd className="min-w-[11ch] whitespace-nowrap text-right font-mono font-medium text-emerald-400 num">
+                <dd className="whitespace-nowrap text-right font-mono font-medium text-emerald-400 num sm:min-w-[11ch]">
                   + {formatInr(quote.gstInr)}
                 </dd>
               </div>
               <div className="flex min-h-[40px] items-center justify-between gap-3 border-t border-white/10 pt-3 font-semibold text-white">
                 <dt>{pricingCopy.calculator.totalLabel}</dt>
-                <dd className="min-w-[11ch] whitespace-nowrap text-right font-mono text-lg num">
+                <dd className="whitespace-nowrap text-right font-mono text-lg num sm:min-w-[11ch]">
                   {formatInr(quote.totalInr)}
                 </dd>
               </div>
@@ -726,14 +740,14 @@ export function PricingSection({
     <>
       <section
         id="pricing"
-        className="bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[84px] overflow-hidden border-b border-slate-200/80 py-8 sm:py-10 lg:py-12"
+        className="bg-fintech-pricing bg-fintech-grid-light relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 py-6 sm:scroll-mt-[84px] sm:py-10 lg:py-12"
       >
         <div
           aria-hidden="true"
           className="ambient-glow drift-aura -left-20 top-8 h-72 w-72 bg-emerald-400/18"
         />
         <div className="shell relative">
-          <div className="space-y-3.5 border-b border-slate-200/80 pb-4">
+          <div className="space-y-3 border-b border-slate-200/80 pb-3.5 sm:space-y-3.5 sm:pb-4">
             {showHeading ? (
               <div className="max-w-2xl">
                 <p className="eyebrow">{pricingCopy.eyebrow}</p>
@@ -750,13 +764,13 @@ export function PricingSection({
                 </p>
               </div>
             )}
-            <div id="pricing-term-selector" className="scroll-mt-[96px] border-t border-slate-200/70 pt-3.5">
+            <div id="pricing-term-selector" className="scroll-mt-[84px] border-t border-slate-200/70 pt-3 sm:scroll-mt-[96px] sm:pt-3.5">
               <TermSelector value={months} onChange={setMonths} align="start" />
             </div>
           </div>
 
-          {/* Interactive 3D Tilt + Flip Plan Stage (sized to fit cleanly in one desktop viewport) */}
-          <Reveal className="reveal-stagger mt-5 grid items-stretch gap-5 sm:grid-cols-2 lg:gap-6">
+          {/* Interactive 3D Tilt + Flip Plan Stage (sized to fit cleanly in one viewport) */}
+          <Reveal className="reveal-stagger mt-4 grid grid-cols-1 items-stretch gap-4 sm:mt-5 sm:gap-5 md:grid-cols-2 lg:gap-6">
             <PlanCard protocol="ipv4" months={months} highlighted={highlighted} />
             <PlanCard protocol="ipv6" months={months} highlighted={highlighted} />
           </Reveal>

@@ -35,9 +35,9 @@ export function Layout() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="flex-1">
+      <main id="main" className="min-w-0 w-full flex-1 overflow-x-clip">
         {/* Keyed by path: each route mounts with a short rise-in transition. */}
-        <div key={location.pathname} className="route-enter">
+        <div key={location.pathname} className="route-enter min-w-0 w-full">
           <Outlet />
         </div>
       </main>

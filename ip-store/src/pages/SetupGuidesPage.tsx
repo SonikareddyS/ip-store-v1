@@ -280,7 +280,7 @@ export function SetupGuidesPage() {
           {/* Split Visual-Left (Interactive Stacked Cards) / Live Dynamic Dark Console Preview Right */}
           <Reveal
             delay={90}
-            className="fx-card mt-10 grid items-center gap-8 bg-white p-6 sm:p-8 lg:grid-cols-[1.02fr_0.98fr]"
+            className="fx-card mt-10 grid grid-cols-1 items-center gap-8 bg-white p-4 sm:p-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
           >
             <div className="min-w-0">
               <StackedCardDeck
@@ -364,9 +364,9 @@ export function SetupGuidesPage() {
               <FlipCard3D
                 flipped={toolModeFlipped}
                 front={
-                  <div className="fx-card flex h-full flex-col justify-between bg-white p-6">
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
+                  <div className="fx-card flex h-full w-full min-w-0 flex-col justify-between bg-white p-5 sm:p-6">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-start justify-between gap-2.5">
                         <p className="eyebrow">Code &amp; tools</p>
                         <button
                           type="button"
@@ -385,9 +385,9 @@ export function SetupGuidesPage() {
                   </div>
                 }
                 back={
-                  <div className="surface-dark flex h-full flex-col justify-between rounded-2xl p-6 text-white">
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
+                  <div className="surface-dark flex h-full w-full min-w-0 flex-col justify-between rounded-2xl p-5 text-white sm:p-6">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-start justify-between gap-2.5">
                         <p className="font-display text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
                           No code required
                         </p>

@@ -77,7 +77,7 @@ export function BrokerDetailPage() {
       </section>
 
       <section className="bg-fintech-warm border-b border-slate-200/80 py-14 sm:py-16">
-        <div className="shell grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+        <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
           <div className="min-w-0">
             <Reveal>
               <h2 className="h2">{howItWorks.steps[3].title}</h2>

@@ -36,7 +36,7 @@ export function DashboardPreview() {
       className="bg-fintech-dark-band bg-fintech-grid-dark relative scroll-mt-[84px] overflow-x-clip py-16 text-white sm:py-24"
     >
       <div className="shell relative">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
           <Reveal className="min-w-0">
             <p className="eyebrow text-emerald-400">{dashboardPreview.eyebrow}</p>
             <h2 className="mt-3 h2 text-white">

@@ -175,7 +175,7 @@ export function ReliabilityPage() {
             </h2>
           </Reveal>
 
-          <Reveal className="mt-8 grid items-start gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <Reveal className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             {/* Left interactive 5-safeguard selector */}
             <div
               role="tablist"
@@ -289,7 +289,7 @@ export function ReliabilityPage() {
           </Reveal>
 
           <TiltCard maxTilt={2.2} className="mt-8">
-            <div className="surface-dark grid gap-4 rounded-2xl p-6 text-white sm:grid-cols-[auto_1fr_1fr] sm:items-center sm:gap-6">
+            <div className="surface-dark grid grid-cols-1 gap-4 rounded-2xl p-5 text-white sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-6 sm:p-6">
               <span className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-emerald-400">
                 {reliabilityPage.reliability.whereWeRun.label}
               </span>

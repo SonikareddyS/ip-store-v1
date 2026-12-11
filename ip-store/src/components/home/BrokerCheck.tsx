@@ -99,7 +99,7 @@ export function BrokerCheck() {
   return (
     <section id="brokers" className="bg-fintech-indigo scroll-mt-[84px] border-b border-slate-200/80 py-16 sm:py-20">
       <div className="shell">
-        <Reveal className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-14">
+        <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
           <div className="min-w-0">
             <p className="eyebrow text-slate-500">Broker compatibility</p>
             <h2 className="h2 mt-3">{brokerCheck.label}</h2>
@@ -327,7 +327,7 @@ export function BrokerCheck() {
 
           {/* Open horizontal Left -> Right traffic routing track (zero card-in-card nesting) */}
           <div className="mt-5 border-t border-slate-300/65 pt-6">
-            <div className="grid items-center gap-4 lg:grid-cols-[1fr_auto_1.15fr_auto_1fr]">
+            <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_auto_minmax(0,1fr)]">
               {/* Stage 1: Left Origin */}
               <div className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 bg-white/95 px-4 py-3.5 shadow-xs">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700" aria-hidden="true">

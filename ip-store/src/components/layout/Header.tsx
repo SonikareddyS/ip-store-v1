@@ -41,7 +41,7 @@ export function Header() {
           : 'border-slate-200/70 bg-[#EDF4F6]/90 backdrop-blur-lg',
       )}
     >
-      <div className="shell flex min-h-[68px] items-center justify-between gap-6 py-2">
+      <div className="shell flex min-h-[58px] items-center justify-between gap-4 py-1.5 sm:min-h-[68px] sm:gap-6 sm:py-2">
         <Logo showTagline />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">

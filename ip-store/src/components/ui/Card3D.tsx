@@ -112,10 +112,10 @@ export function TiltCard({
       onPointerLeave={resetPosition}
       onMouseMove={handleMouseMove}
       onMouseLeave={resetPosition}
-      className={cn('perspective-1200', !disabled && 'tilt-hover-float', float && 'float-subtle', className)}
+      className={cn('perspective-1200 w-full min-w-0 max-w-full', !disabled && 'tilt-hover-float', float && 'float-subtle', className)}
     >
       <div
-        className="tilt-surface relative h-full"
+        className="tilt-surface relative h-full w-full min-w-0 max-w-full"
         style={
           canTilt && tilt.active
             ? {
@@ -160,12 +160,12 @@ interface FlipCard3DProps {
  */
 export function FlipCard3D({ flipped, front, back, className }: FlipCard3DProps) {
   return (
-    <div className={cn('perspective-1200 h-full', className)}>
-      <div className="flip-card-inner preserve-3d h-full" data-flipped={flipped}>
+    <div className={cn('perspective-1200 h-full w-full min-w-0 max-w-full', className)}>
+      <div className="flip-card-inner preserve-3d h-full w-full min-w-0 max-w-full" data-flipped={flipped}>
         <div
           aria-hidden={flipped}
           className={cn(
-            'flip-card-front backface-hidden h-full transition-opacity duration-200 ease-out',
+            'flip-card-front backface-hidden h-full w-full min-w-0 max-w-full transition-opacity duration-200 ease-out',
             flipped
               ? 'pointer-events-none select-none opacity-0 delay-150'
               : 'pointer-events-auto opacity-100 delay-200',
@@ -176,7 +176,7 @@ export function FlipCard3D({ flipped, front, back, className }: FlipCard3DProps)
         <div
           aria-hidden={!flipped}
           className={cn(
-            'flip-card-back backface-hidden h-full transition-opacity duration-200 ease-out',
+            'flip-card-back backface-hidden h-full w-full min-w-0 max-w-full transition-opacity duration-200 ease-out',
             flipped
               ? 'pointer-events-auto opacity-100 delay-200'
               : 'pointer-events-none select-none opacity-0 delay-150',

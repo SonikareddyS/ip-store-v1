@@ -299,7 +299,7 @@ export function SebiRulePage() {
             </div>
           </Reveal>
 
-          <Reveal className="mt-9 grid items-stretch gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+          <Reveal className="mt-9 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12">
             <div className="min-w-0">
               <StackedCardDeck
                 activeIndex={activeWhyCard}
@@ -549,7 +549,7 @@ export function SebiRulePage() {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-[minmax(0,1fr)_500px] xl:grid-cols-[minmax(0,1fr)_540px] lg:gap-10">
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1fr)_500px] xl:grid-cols-[minmax(0,1fr)_540px] lg:gap-10">
             {/* Left: Uniformly aligned rule points list with distinct badge shapes & micro-motion */}
             <ol key={clauseGroup} className="rule-panel-enter flex h-full min-w-0 flex-col gap-2.5">
               {indexedPoints.map(({ item, originalIndex }) => {
@@ -578,7 +578,7 @@ export function SebiRulePage() {
                       onClick={() => setActiveRuleIndex(originalIndex)}
                       aria-current={isActive ? 'step' : undefined}
                       className={cn(
-                        'sebi-rule-item group relative flex h-[84px] min-h-[84px] w-full min-w-0 items-center gap-4 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-[260ms] ease-smooth sm:px-5',
+                        'sebi-rule-item group relative flex min-h-[78px] w-full min-w-0 items-center gap-3.5 overflow-hidden rounded-xl border px-3.5 py-3 text-left transition-all duration-[260ms] ease-smooth sm:gap-4 sm:px-5 lg:h-[84px] lg:min-h-[84px]',
                         visual.motion === 'float' && 'sebi-motion-float',
                         isActive
                           ? 'border-emerald-400/60 bg-white/[0.095] shadow-[0_12px_28px_-14px_rgba(16,185,129,0.35)]'
@@ -599,7 +599,7 @@ export function SebiRulePage() {
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 sm:flex-nowrap">
                           <div className="flex min-w-0 items-center gap-2">
                             <span
                               className={cn(
@@ -611,7 +611,7 @@ export function SebiRulePage() {
                             </span>
                             <h3
                               className={cn(
-                                'truncate font-display text-[15px] font-semibold leading-snug transition-colors duration-[240ms] ease-smooth',
+                                'line-clamp-2 font-display text-[14.5px] font-semibold leading-snug transition-colors duration-[240ms] ease-smooth sm:truncate sm:text-[15px]',
                                 isActive ? 'text-white' : 'text-slate-100 group-hover:text-white',
                               )}
                             >
@@ -630,7 +630,7 @@ export function SebiRulePage() {
                         </div>
                         <p
                           className={cn(
-                            'mt-1 truncate text-[13.5px] leading-snug transition-colors duration-[240ms] ease-smooth',
+                            'mt-1 truncate text-[13px] leading-snug transition-colors duration-[240ms] ease-smooth sm:text-[13.5px]',
                             isActive ? 'text-slate-200' : 'text-slate-300/90 group-hover:text-slate-200',
                           )}
                         >
@@ -927,7 +927,7 @@ export function SebiRulePage() {
 
           {/* Open Editorial Boundaries Split — zero boxed wrapper */}
           <Reveal delay={80} className="border-t border-slate-200/90 pt-14">
-            <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start">
               <div>
                 <p className="eyebrow">Scope &amp; boundaries</p>
                 <h2 className="mt-2 h2">{sebiPage.disclaimer.title}</h2>
