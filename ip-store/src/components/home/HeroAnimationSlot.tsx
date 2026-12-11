@@ -98,7 +98,7 @@ function QuantBridgeScene() {
   return (
     <svg
       className="qb-hero-scene h-full w-full"
-      viewBox="60 -40 1320 920"
+      viewBox="0 175 1440 525"
       preserveAspectRatio="xMidYMid slice"
       role="img"
       aria-label="Data pulses travelling between two infrastructure platforms"
